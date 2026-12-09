@@ -458,6 +458,51 @@ button.pr{border:0;background:none;text-align:left;font:inherit;color:inherit;wi
 .howto{margin:14px 0 0;padding-left:18px;color:var(--ink2)}.howto li{margin:6px 0}
 a.btn{text-decoration:none}
 .nb{display:flex;flex-direction:column;justify-content:center}
+/* Activity 02 */
+.a2{max-width:720px;width:100%;display:flex;flex-direction:column;gap:clamp(24px,3.2vw,36px);padding-bottom:24px}
+.a2 p{margin:0;font-size:clamp(17px,1.15vw + 10px,19px);line-height:1.55;color:var(--ink2)}
+.a2h{display:flex;flex-direction:column;gap:10px}
+.a2h .h1{margin:0}
+.a2lead{color:var(--ink) !important}
+.a2steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px;color:var(--muted)}
+.a2steps a{color:var(--ink2);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;display:inline-block;min-height:36px}
+.a2steps a b{font-family:var(--mono);font-size:12px;color:var(--moss);margin-right:4px}
+.a2s{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.a2n{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(22px,1.4vw + 12px,26px);color:var(--ink);display:flex;gap:.5em;align-items:baseline}
+.a2n b{font-family:var(--mono);font-size:.55em;color:var(--moss);font-weight:500;letter-spacing:.06em}
+.a2box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.a2box.quiet{background:transparent}
+.a2tag{font-family:var(--mono);font-size:12px !important;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink) !important;margin:0}
+.a2find{color:var(--ink) !important}
+.a2tpl{margin:0;padding-left:1.1em;color:var(--ink);font-size:16px;line-height:1.6;columns:2;column-gap:2em}
+@media (max-width:560px){.a2tpl{columns:1}}
+.a2q{font-weight:600;color:var(--ink) !important;font-size:clamp(19px,1.2vw + 11px,21px) !important}
+.a2s.main{padding:18px 0 0;border-top:3px solid var(--moss)}
+.a2lbl{font-weight:700;color:var(--ink);font-size:16px;margin-top:4px}
+#myInstr{width:100%;min-height:9.5em;font:inherit;font-size:17px;line-height:1.55;border:2px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--card);color:var(--ink);resize:vertical}
+#myInstr:focus{outline:none;border-color:var(--moss);box-shadow:0 0 0 3px var(--moss-soft)}
+.a2undo{font-size:15px;color:var(--muted)}
+.a2disc{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:var(--moss-soft);border:1.5px solid var(--moss);border-radius:12px;padding:12px 16px;min-height:52px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer}
+.a2disc b{color:var(--moss)}
+.a2disc i{font-style:normal;font-size:20px;color:var(--moss);transition:transform .2s}
+.a2disc[aria-expanded="true"] i{transform:rotate(180deg)}
+.a2disc.quiet{background:transparent;border-color:var(--line2)}
+.a2fw{margin:0;display:grid;gap:0;width:100%}
+.a2fw div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.a2fw dt{font-family:var(--serif);font-weight:600;color:var(--moss);font-size:17px}
+.a2fw dd{margin:0;color:var(--ink2);font-size:16px}
+.btn.sm{font-size:15px;min-height:44px;padding:0 16px}
+.btn.big{font-size:18px;min-height:56px;padding:0 24px;align-self:stretch;justify-content:center}
+.a2chk{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink2);min-height:44px}
+.a2chk input{width:22px;height:22px;accent-color:var(--moss)}
+.a2msg{font-weight:600;color:var(--moss) !important;min-height:1.4em}
+.a2msg.warn{color:var(--amber-ink) !important}
+.a2fb{width:100%;min-height:10em;font:14px/1.5 var(--mono,monospace);border:1.5px solid var(--line2);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+.a2ex{width:100%}
+.a2cmp{margin:0;padding-left:1.2em;color:var(--ink);font-size:17px;line-height:1.7}
+.a2s.end{border-top:1px solid var(--line);padding-top:20px}
+.a2take{font-family:var(--serif);font-weight:600;color:var(--moss) !important;font-size:clamp(20px,1.3vw + 11px,24px) !important;line-height:1.35 !important}
+
 [hidden]{display:none !important}
 </style>
 
@@ -733,61 +778,98 @@ If unknown: Write "not recorded". Never guess.</div>
 
 <!-- 16 now you try -->
 <section class="slide scroll" id="c16" data-ch="3" data-title="Write a useful AI instruction">
-  <div class="ttl"><div class="kicker">03 <span class="sep">/</span> Same findings. Better instructions.</div><h2 class="h1">Now you try.</h2></div>
-  <div class="stage"><span class="sn2">1</span><div class="col" style="gap:calc(var(--u)*.6)">
-    <p class="h3">Here are the findings</p>
-    <div class="paper2"><p class="label" style="color:var(--moss);margin-bottom:.4em">Kitchen assessment · fictional</p>
-      <p class="find" id="kFind">Prepared a hot drink using a perching stool. Needed verbal prompting to find the tea bags in an unfamiliar kitchen. No loss of balance observed. Reported fatigue afterwards. Meal preparation not assessed.</p>
-      <div class="btnrow" style="margin-top:.7em"><button class="btn" data-copy="kFind">Copy findings</button></div></div>
-  </div></div>
-  <div class="stage"><span class="sn2">2</span><div class="col" style="gap:calc(var(--u)*.6)">
-    <p class="h3">Choose how to try it</p>
-    <div class="ways" role="tablist">
-      <button role="tab" aria-selected="true" data-way="cmp"><b>Compare two prepared responses</b><span class="small">No AI tool needed.</span></button>
-      <button role="tab" aria-selected="false" data-way="own"><b>Try writing your own instruction</b><span class="small">With a tool you're permitted to use.</span></button>
-    </div>
-    <div class="way" id="way-cmp">
-      <div class="g2">
-        <div class="paper2"><p class="label">Response A · a one-line instruction</p><p class="small" style="margin:.2em 0 .5em">We asked: "Write an OT kitchen assessment note using the following findings."</p>
-          <p class="body" style="color:var(--ink)">The patient prepared a hot drink independently using a perching stool and demonstrated good standing balance throughout. They located items with minimal assistance. The patient reported some fatigue, which is to be expected. Overall, the patient is safe and independent with kitchen tasks and meal preparation. Plan: no further OT input required.</p></div>
-        <div class="paper2"><p class="label">Response B · a detailed instruction</p><p class="small" style="margin:.2em 0 .5em">We gave it a role, headings and rules. You can copy that instruction in step 3.</p>
-          <p class="body" style="color:var(--ink)"><b>Task:</b> Hot drink preparation in an unfamiliar kitchen.<br><b>Observed:</b> Used a perching stool. Needed verbal prompting to find the tea bags. No loss of balance observed.<br><b>Reported:</b> Fatigue afterwards.<br><b>Not assessed:</b> Meal preparation.<br><b>Not recorded:</b> Level of fatigue. Time taken.</p></div>
+  <div class="a2">
+    <header class="a2h">
+      <p class="label" style="color:var(--moss)">Activity 02 · Around 7 minutes</p>
+      <h2 class="h1">Now you try.</h2>
+      <p class="a2lead">Write an instruction to help AI organise a fictional kitchen assessment. Write freely, or open the Prompting Guide if you'd like some help.</p>
+      <ol class="a2steps" aria-label="Three stages">
+        <li><a href="#a2-u" data-jump="a2-u"><b>01</b> Understand</a></li><li aria-hidden="true">→</li>
+        <li><a href="#a2-c" data-jump="a2-c"><b>02</b> Create</a></li><li aria-hidden="true">→</li>
+        <li><a href="#a2-t" data-jump="a2-t"><b>03</b> Try</a></li>
+      </ol>
+    </header>
+
+    <section class="a2s" id="a2-u" aria-labelledby="a2-u-h">
+      <h3 class="a2n" id="a2-u-h"><b>01</b> Understand the task</h3>
+      <p>You've completed a kitchen assessment. You want AI to help organise your findings into a clinical note.</p>
+      <div class="a2box">
+        <p class="a2tag">Fictional assessment findings</p>
+        <p class="a2find" id="kFind">Prepared a hot drink using a perching stool. Needed verbal prompting to find the tea bags in an unfamiliar kitchen. No loss of balance observed. Reported fatigue afterwards. Meal preparation not assessed.</p>
+        <button class="btn sm" data-copy="kFind">Copy findings</button>
       </div>
-      <p class="body"><b>Read both against the findings above.</b> Which one would you be happy to put your name to?</p>
-      <p class="small">Both responses were written by AI for this exercise. Everything is fictional.</p>
-    </div>
-    <div class="way" id="way-own" hidden>
-      <p class="body">Paste the findings into a tool you're permitted to use, with this instruction:</p>
-      <div class="out" id="basicI">Write an OT kitchen assessment note using the following findings.</div>
-      <div class="btnrow"><button class="btn" data-copy="basicI">Copy instruction</button></div>
-      <p class="body">Look at what comes back. Then improve your instruction with the <a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">Prompting Guide</a>: how it's structured, what it shouldn't assume, reported versus observed, and what to do with missing information.</p>
-      <p class="small">Fictional information only.</p>
-    </div>
-  </div></div>
-  <div class="stage"><span class="sn2">3</span><div class="col" style="gap:calc(var(--u)*.6)">
-    <p class="h3">Why A went wrong, and how B was asked</p>
-    <button class="btn primary" id="diffBtn" style="align-self:flex-start" aria-expanded="false">Show the answers</button>
-    <div id="diff" hidden class="col" style="gap:calc(var(--u)*.7)">
-      <ul class="wrong">
-        <li><i style="--cc:#8a5208"></i><span><b>Changed meaning.</b> The findings say they needed verbal prompting. A says "independently" and "minimal assistance".</span></li>
-        <li><i style="--cc:#1f5f3f"></i><span><b>Added.</b> A says "good standing balance", but they were sitting on a perching stool. It also covers meal preparation, which wasn't assessed.</span></li>
-        <li><i style="--cc:#5B4B8A"></i><span><b>Too certain.</b> One hot drink became "safe and independent with kitchen tasks".</span></li>
-        <li><i style="--cc:#6F6A61"></i><span><b>Made up.</b> A writes a plan nobody agreed, and calls the fatigue "to be expected".</span></li>
-      </ul>
-      <p class="body"><b>This is the instruction that produced Response B.</b> Copy it, then change the headings to match your own template.</p>
-      <div class="out" id="impI">Role: Act as a documentation assistant supporting an occupational therapist.
-Task: Organise these kitchen assessment findings into a short note.
-Output: Use the headings Task, Observed, Reported, Not assessed.
-Constraints: Keep observed and reported findings separate. Don't describe the person as independent or safe unless the findings say so. Don't add a plan.
-Sources: Use only the findings provided.
-If unknown: Write "not recorded". Never guess.</div>
-      <div class="btnrow"><button class="btn primary" data-copy="impI">Copy instruction</button></div>
-      <p class="small">Longer isn't automatically better. Always check the result against your findings.</p>
-    </div>
-  </div></div>
+      <div class="a2box quiet">
+        <p class="a2tag">Your kitchen assessment template</p>
+        <p class="small" style="margin:0 0 .5em">Use the structure you already work with. The template gives the structure; the findings give the information.</p>
+        <ul class="a2tpl" id="tplList">
+          <li>Requested task</li><li>Subjective: patient reports</li><li>Objective: task and function, scored 0 to 3</li><li>Cognitive aspects of the task</li><li>Functional limitations identified</li><li>Analysis</li><li>Plan</li>
+        </ul>
+        <p class="small" style="margin:.5em 0 0">Scoring: 0 cannot perform · 1 needs assistance · 2 needs prompting and supervision · 3 independent · NA not assessed</p>
+      </div>
+    </section>
+
+    <section class="a2s main" id="a2-c" aria-labelledby="a2-c-h">
+      <h3 class="a2n" id="a2-c-h"><b>02</b> Create your instruction</h3>
+      <p class="a2q">What would you tell AI to help it produce the note you need?</p>
+      <p>Write it in your own words. You can use the Prompting Guide if you'd like some help.</p>
+      <label for="myInstr" class="a2lbl">Your instruction</label>
+      <textarea id="myInstr" rows="6" placeholder="Write your instruction here…"></textarea>
+      <div class="a2undo" id="undoRow" hidden><span>Framework added below your writing.</span> <button class="linkbtn" id="undoFw">Undo</button></div>
+
+      <button class="a2disc" aria-expanded="false" aria-controls="pgPanel" id="pgBtn"><span>Need a little help? <b>Open the Prompting Guide</b></span><i aria-hidden="true">⌄</i></button>
+      <div class="a2box" id="pgPanel" hidden>
+        <p class="a2tag">A little reminder from FG02</p>
+        <p class="small" style="margin:0 0 .6em">These are things you could include. Use whichever help you.</p>
+        <dl class="a2fw">
+          <div><dt>Role</dt><dd>Who should AI act as?</dd></div>
+          <div><dt>Context</dt><dd>What's the situation?</dd></div>
+          <div><dt>Task</dt><dd>What should it do?</dd></div>
+          <div><dt>Output</dt><dd>What should it produce?</dd></div>
+          <div><dt>Constraints</dt><dd>What rules must it follow?</dd></div>
+          <div><dt>Sources</dt><dd>What information should it use?</dd></div>
+          <div><dt>If unknown</dt><dd>What should it do when information is missing?</dd></div>
+        </dl>
+        <div class="btnrow" style="margin-top:.8em"><button class="btn sm" id="addFw">Add framework to my instruction</button><a class="btn sm" target="_blank" rel="noopener" href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">Open the full Prompting Guide ↗</a></div>
+      </div>
+
+      <button class="a2disc quiet" aria-expanded="false" aria-controls="exPanel1" id="exBtn1"><span>Stuck? <b>See an example instruction</b></span><i aria-hidden="true">⌄</i></button>
+      <div class="a2box" id="exPanel1" hidden>
+        <p class="a2tag">One possible approach</p>
+        <div class="out a2ex"></div>
+        <p class="small" style="margin:.5em 0 0">Inspiration, not the answer. Yours can look completely different.</p>
+      </div>
+    </section>
+
+    <section class="a2s" id="a2-t" aria-labelledby="a2-t-h">
+      <h3 class="a2n" id="a2-t-h"><b>03</b> Give it a go</h3>
+      <p class="a2q">Ready to try your instruction?</p>
+      <p>Use a permitted AI tool, or compare your instruction with an example.</p>
+      <label class="a2chk"><input type="checkbox" id="incTpl" checked> Include the template headings</label>
+      <button class="btn primary big" id="copyAll">Copy instruction + findings</button>
+      <p class="a2msg" id="copyMsg" role="status" aria-live="polite"></p>
+      <textarea id="copyFallback" class="a2fb" readonly hidden aria-label="Text to copy"></textarea>
+      <p class="small" style="margin:.2em 0 0">Paste this into an AI tool you're permitted to use for this purpose. Fictional information only. Check the output before relying on it.</p>
+
+      <button class="a2disc quiet" aria-expanded="false" aria-controls="exPanel2" id="exBtn2" style="margin-top:1.2em"><span>Don't have an AI tool? <b>Compare with an example</b></span><i aria-hidden="true">⌄</i></button>
+      <div class="a2box" id="exPanel2" hidden>
+        <p class="a2tag">Example instruction</p>
+        <div class="out a2ex"></div>
+        <p class="small" style="margin:.8em 0 .3em"><b>Compare it with yours:</b></p>
+        <ul class="a2cmp"><li>Is the task clear?</li><li>Is the relevant information included?</li><li>Are important boundaries stated?</li><li>Does it say what to do when information is missing?</li></ul>
+        <p class="small" style="margin:.5em 0 0">Change your instruction as much as you like. There's no score.</p>
+      </div>
+    </section>
+
+    <section class="a2s end" aria-labelledby="a2-e-h">
+      <h3 class="a2n" id="a2-e-h">Before you move on…</h3>
+      <p>Does your instruction make clear:</p>
+      <ul class="a2cmp"><li>What AI needs to do?</li><li>Which information it should use?</li><li>What it must not invent or assume?</li></ul>
+      <p class="a2take">A good instruction makes the task clear. Good clinical judgement checks the result.</p>
+      <p class="small">AI can help organise information, but it cannot establish findings that weren't assessed.</p>
+    </section>
+  </div>
   
 </section>
-
 <!-- 17 divider -->
 <section class="slide dark" id="c17" data-ch="4" data-title="04 · How far">
   <div class="dv"><div class="num">04</div><div class="q">How far could we take this?</div></div>
@@ -1228,9 +1310,41 @@ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{MODE='act';got
 $('#goRevisit').onclick=()=>{MODE='tour';goto(1)};
 $('#homeBtn').onclick=home;
 
-/* c16: practical */
-document.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-way]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',String(on));$('#way-'+x.dataset.way).hidden=!on})});
-$('#diffBtn').onclick=()=>{const d=$('#diff');d.hidden=!d.hidden;$('#diffBtn').setAttribute('aria-expanded',String(!d.hidden));$('#diffBtn').textContent=d.hidden?'Show the answers':'Hide the answers'};
+/* c16: Activity 02, understand, create, try */
+(function(){
+  const EX=`Role: Act as a documentation assistant supporting an occupational therapist.
+Context: These are findings from a kitchen assessment on a hospital ward.
+Task: Organise the findings into my kitchen assessment template.
+Output: Use my template headings. Score only what was observed, from 0 to 3, or NA if not assessed.
+Constraints: Keep observed and reported findings separate. Don't describe the person as independent or safe unless the findings say so. Leave the analysis and plan for me.
+Sources: Use only the findings below.
+If unknown: Write "not assessed" or "not recorded". Never guess.`;
+  document.querySelectorAll('#c16 .a2ex').forEach(e=>e.textContent=EX);
+  const ta=$('#myInstr'), KEY='ciK_a2draft';
+  const ss={get:()=>{try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}},set:v=>{try{sessionStorage.setItem(KEY,v)}catch(e){}}};
+  const grow=()=>{ta.style.height='auto';ta.style.height=Math.max(ta.scrollHeight+4,150)+'px'};
+  ta.value=ss.get(); grow();
+  ta.addEventListener('input',()=>{ss.set(ta.value);grow();$('#undoRow').hidden=true});
+  function disc(btn,panel){btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(open));$('#'+panel).hidden=!open;
+    const b=btn.querySelector('b');if(btn.id==='pgBtn')b.textContent=open?'Close the Prompting Guide':'Open the Prompting Guide';
+    if(btn.id==='exBtn1')b.textContent=open?'Hide the example':'See an example instruction';
+    if(btn.id==='exBtn2')b.textContent=open?'Hide the example':'Compare with an example'})}
+  disc($('#pgBtn'),'pgPanel');disc($('#exBtn1'),'exPanel1');disc($('#exBtn2'),'exPanel2');
+  let before=null;
+  $('#addFw').onclick=()=>{before=ta.value;const fw='Role: \nContext: \nTask: \nOutput: \nConstraints: \nSources: \nIf unknown: ';
+    ta.value=ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n\n'+fw:fw;ss.set(ta.value);grow();$('#undoRow').hidden=false;ta.focus();
+    try{const i=ta.value.indexOf('Role: ')+6;ta.setSelectionRange(i,i)}catch(e){}};
+  $('#undoFw').onclick=()=>{if(before!==null){ta.value=before;ss.set(before);grow();before=null}$('#undoRow').hidden=true;ta.focus()};
+  document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);t.scrollIntoView({behavior:document.documentElement.classList.contains('calm')?'auto':'smooth',block:'start'});const h=t.querySelector('h3');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}));
+  $('#copyAll').onclick=()=>{
+    const ins=ta.value.trim(), msg=$('#copyMsg'), fb=$('#copyFallback'); fb.hidden=true; msg.classList.remove('warn');
+    if(!ins){msg.classList.add('warn');msg.textContent='Write an instruction in step 02 first, or compare with the example below.';ta.focus();return}
+    const tpl=[...document.querySelectorAll('#tplList li')].map(l=>'- '+l.textContent).join('\n');
+    const text=ins+($('#incTpl').checked?'\n\nTemplate headings:\n'+tpl+'\nScoring: 0 cannot perform, 1 needs assistance, 2 needs prompting and supervision, 3 independent, NA not assessed.':'')+'\n\nFindings (fictional):\n'+$('#kFind').textContent.trim();
+    const ok=()=>{msg.textContent='✓ Copied. Paste it into a permitted AI tool.';$('#copyAll').textContent='Copied ✓';setTimeout(()=>$('#copyAll').textContent='Copy instruction + findings',2200)};
+    const fail=()=>{msg.classList.add('warn');msg.textContent="Couldn't copy automatically. Select the text below and copy it.";fb.value=text;fb.hidden=false;fb.focus();fb.select()};
+    try{navigator.clipboard.writeText(text).then(ok,fail)}catch(e){fail()}};
+})();
 
 /* c24: would you approve this draft? */
 document.querySelectorAll('[data-judge]').forEach(b=>b.onclick=()=>{$('#pair').classList.add('rev');$('#checks').hidden=false;$('#chal').hidden=false;const m=$('#judgeMsg');m.hidden=false;
