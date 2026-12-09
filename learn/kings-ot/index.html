@@ -456,6 +456,8 @@ button.pr{border:0;background:none;text-align:left;font:inherit;color:inherit;wi
 .linkbox{display:flex;gap:8px;flex-wrap:wrap}
 .linkbox input{flex:1;min-width:0;font:15px var(--mono,monospace);padding:10px 12px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink)}
 .howto{margin:14px 0 0;padding-left:18px;color:var(--ink2)}.howto li{margin:6px 0}
+a.btn{text-decoration:none}
+.nb{display:flex;flex-direction:column;justify-content:center}
 [hidden]{display:none !important}
 </style>
 
@@ -819,12 +821,18 @@ If unknown: Write "not recorded". Never guess.</div>
 <section class="slide" id="c19" data-ch="4" data-title="Reading list that talks back">
   <div class="ttl"><div class="kicker">04 <span class="sep">/</span> How far could we take this?</div><h2 class="h1">What if your reading list could talk back?</h2></div>
   <div class="mid c2r" style="align-items:stretch">
-    <div class="frame" data-slot="nlm" data-label="NotebookLM|Notebook of public OT resources"></div>
+    <div class="paper2 nb">
+      <p class="label" style="color:var(--moss)">Explore the notebook from today's session</p>
+      <p class="h2" style="margin:.3em 0 .4em">Want to try it yourself?</p>
+      <p class="body">Explore the same NotebookLM notebook we used in the session. Ask questions, open the sources, and try different ways to learn from the material.</p>
+      <a class="btn primary" style="align-self:flex-start;margin-top:.6em" href="https://notebooklm.google.com/notebook/32469cb3-404f-4e3f-bfc7-322ea8eef68a">Open the demo notebook ↗</a>
+      <p class="small" style="margin-top:1em"><b>Want to create your own?</b> <a href="https://read.clinicallyintelligent.com/p/issue-02-the-free-tool-that-turns-your-team-s-knowledge-into-instant-answers">Read CI Issue 02: The free tool that turns your team's knowledge into instant answers.</a></p>
+      <p class="priv" style="margin-top:.6em">Always check generated answers against their original sources. Only upload information you're authorised to use.</p>
+    </div>
     <div class="col" style="justify-content:center;gap:calc(var(--gap)*1.2)">
-      <div><p class="h2">Find</p><p class="small">Explore a collection of sources.</p></div>
-      <div><p class="h2">Understand</p><p class="small">Ask, then check the citation.</p></div>
-      <div><p class="h2">Learn</p><p class="small">Try other formats, like audio.</p></div>
-      <a class="res" href="https://read.clinicallyintelligent.com/p/issue-02-the-free-tool-that-turns-your-team-s-knowledge-into-instant-answers"><b>Issue 02</b> Read more on NotebookLM</a>
+      <div><p class="h2">Find</p><p class="small">Ask a question, then open the source it came from.</p></div>
+      <div><p class="h2">Understand</p><p class="small">Ask it to explain or compare across the sources.</p></div>
+      <div><p class="h2">Learn</p><p class="small">Try an audio overview or a quiz.</p></div>
     </div>
   </div>
   
@@ -937,6 +945,7 @@ If unknown: Write "not recorded". Never guess.</div>
     <div class="links">
       <a href="https://clinicallyintelligent.com/field-guides/safety-check/"><div><b>AI Safety Check</b><span>Know when to proceed.</span></div><i>→</i></a>
       <a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/"><div><b>Prompting Guide</b><span>Learn how to instruct AI.</span></div><i>→</i></a>
+      <a href="https://notebooklm.google.com/notebook/32469cb3-404f-4e3f-bfc7-322ea8eef68a"><div><b>Today's NotebookLM notebook</b><span>Ask it questions, open the sources.</span></div><i>↗</i></a>
       <a href="https://read.clinicallyintelligent.com/p/issue-02-the-free-tool-that-turns-your-team-s-knowledge-into-instant-answers"><div><b>NotebookLM</b><span>CI Issue 02</span></div><i>→</i></a>
       <a href="https://read.clinicallyintelligent.com/p/issue16"><div><b>Made with, alongside, or by AI</b><span>CI Issue 16</span></div><i>→</i></a>
       <a href="https://clinicallyintelligent.com/publication/"><div><b>The CI publication</b><span>Every issue, in one place.</span></div><i>→</i></a>
