@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src https://niobpbtaaojurhppkmpi.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Learning to Practice, Stop 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>@font-face{font-family:'Fraunces';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/fraunces-latin-400-normal.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/fraunces-latin-600-normal.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;font-display:swap;src:url('../fonts/fraunces-latin-400-italic.woff2') format('woff2')}@font-face{font-family:'Inter Tight';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/inter-tight-latin-400-normal.woff2') format('woff2')}@font-face{font-family:'Inter Tight';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/inter-tight-latin-400-normal.woff2') format('woff2')}@font-face{font-family:'Inter Tight';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/inter-tight-latin-700-normal.woff2') format('woff2')}@font-face{font-family:'Caveat';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/caveat-latin-500-normal.woff2') format('woff2')}
+:root{--paper:#FFFFFF;--sheet:#F5F7F4;--ink:#1B211D;--soft:#5A645D;--line:#D9DED8;--stamp:#235A3C;--stampd:#1A4430;--stampt:#E3EEE7;--mark:#F4D3B3;--teal:#6B9A7F;--verm:#A8480F;--grey:#B8BEB7;--amber:#CF7A37;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Inter Tight",system-ui,sans-serif;padding-block:16px 56px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+#app{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.018em;margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.08}h2{font-size:26px;line-height:1.15}h3{font-size:19px;line-height:1.25}
+p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.top img{height:26px;display:block}
+.proto{background:var(--stampt);color:var(--stampd);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:500}
+/* progress: a ticket edge that gets punched, one hole per step */
+.bar{display:flex;justify-content:space-between;align-items:center;position:relative;padding:3px 1px}
+.bar::before{content:"";position:absolute;left:6px;right:6px;top:50%;border-top:1.5px dashed var(--line)}
+.bar i{position:relative;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--grey);background:var(--paper)}
+.bar i.on{background:var(--stamp);border-color:var(--stamp)}
+.bar i.now{box-shadow:0 0 0 3.5px var(--stampt)}
+.card{display:flex;flex-direction:column;gap:16px;min-width:0}
+.soft{color:var(--soft);font-size:15px}
+.hl{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 94%,transparent 94%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .18em;margin:0 -.1em;border-radius:3px 8px 4px 9px}
+.btn{font:600 16px "Inter Tight",sans-serif;min-height:52px;border-radius:14px;border:1.5px solid var(--stamp);background:transparent;color:var(--stampd);padding:10px 18px;cursor:pointer}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#1B211D}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1 1 140px;padding:10px 10px}
+.link{background:none;border:0;padding:6px 0;font:500 15px "Inter Tight",sans-serif;color:var(--stampd);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;min-height:44px}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:9px}
+.chip{position:relative;font:500 16px "Inter Tight",sans-serif;text-align:left;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:12px 46px 12px 16px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--stamp);background:var(--stampt);color:var(--stampd);box-shadow:inset 0 0 0 1px var(--stamp)}
+.chip[aria-pressed=true]::after{content:"";position:absolute;right:18px;top:50%;width:13px;height:7px;border-left:2.5px solid var(--stamp);border-bottom:2.5px solid var(--stamp);transform:translateY(-70%) rotate(-45deg)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.scale .chip{text-align:center;font-size:22px;font-family:Fraunces,serif;font-weight:600;padding:10px 0;min-height:60px}.scale .chip::after{display:none}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+textarea{font:400 16px/1.45 "Inter Tight",sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px;width:100%;min-height:84px;resize:vertical;background:#fff;color:var(--ink)}
+.cnt{font-size:13px;color:var(--soft);text-align:right}
+label.q{font-weight:600;font-size:16px}
+.glance{display:flex;flex-direction:column;gap:14px}
+.glance div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.glance svg{width:44px;height:44px;padding:9px;border-radius:50%;background:var(--stampt)}
+.sheet{position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:20;padding:16px max(18px,env(safe-area-inset-left,0px)) 48px}
+.sheet .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.fill{background:var(--mark);padding:0 .25em;border-radius:3px;font-weight:500}
+.warn{background:#FFF4C2;border:1.5px solid #E5C840;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.who{font-size:13.5px;color:var(--soft)}
+.tag{display:inline-block;background:var(--stampt);color:var(--stampd);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:500}
+/* four working weeks, one dot a day */
+.calw{display:flex;align-items:center;gap:16px}
+.cal{display:grid;grid-template-columns:repeat(5,14px);gap:7px;padding:12px;border:1.5px solid var(--line);border-radius:14px;flex:none}
+.cal i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--grey);transition:background .25s,border-color .25s}
+.cal i.on{background:var(--stamp);border-color:var(--stamp)}
+/* the ticket */
+.ticket{border:1.5px solid var(--ink);border-radius:18px;background:#fff;position:relative;overflow:hidden}
+.tktop{padding:20px 20px 16px;position:relative;min-height:128px}
+.tkh{font:600 30px/1.08 Fraunces,Georgia,serif;letter-spacing:-.018em;margin-top:4px;max-width:210px}
+.tkp{margin-top:8px;max-width:215px}
+.tkst{position:absolute;right:12px;top:22px;width:112px}
+.tkbody{padding:0 20px 18px;display:flex;flex-direction:column;gap:10px}
+.perf{position:relative;border-top:2px dashed var(--line);margin:0 20px}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.perf::before{left:-32px}.perf::after{right:-32px}
+.tkstub{padding:16px 20px 18px;display:flex;flex-direction:column;gap:6px}
+.code{font:600 30px/1.15 Fraunces,Georgia,serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+.sum{margin:0;display:flex;flex-direction:column;gap:2px}
+.sum dt{font-size:13.5px;color:var(--soft)}.sum dd{margin:0 0 8px;font-family:Fraunces,serif;font-weight:600;font-size:19px;line-height:1.2}
+.ticket.mini{transform:rotate(-1.4deg);max-width:330px;align-self:center;width:100%}
+.ticket.mini .tktop{min-height:112px;padding-bottom:12px}.ticket.mini .tkh{font-size:24px}
+.ghost{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-width:170px}.ghost i{height:8px;border-radius:4px;background:var(--sheet);border:1px solid var(--line)}.ghost i:nth-child(2){width:70%}
+.ticket.mini .tkstub{padding:12px 20px 14px}.ticket.mini .tkstub i{display:block;height:14px;width:62%;border-radius:4px;background:var(--sheet);border:1px solid var(--line)}
+@keyframes press{0%{transform:scale(1.7) rotate(8deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.press{transform-origin:50% 50%;animation:press .5s cubic-bezier(.3,1.3,.5,1) .25s both}
+/* Sam's message, on a phone */
+.phone{border:2px solid var(--ink);border-radius:30px;background:var(--sheet);padding:12px 12px 16px;display:flex;flex-direction:column;gap:12px}
+.pstat{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;padding:0 8px}
+.lock{text-align:center;padding:14px 0 4px;display:flex;flex-direction:column}
+.lock b{font:600 58px/1 Fraunces,Georgia,serif;letter-spacing:-.02em}.lock span{color:var(--soft);font-size:15px;margin-top:4px}
+.note{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;box-shadow:0 6px 18px rgba(27,33,29,.08)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--stampt);color:var(--stampd);font:600 17px Fraunces,Georgia,serif;display:grid;place-items:center;flex:none}
+.chead{display:flex;gap:10px;align-items:center;border-bottom:1.5px solid var(--line);padding:0 4px 10px;font-size:16px}
+.thread{display:flex;flex-direction:column;gap:8px;min-height:40px}
+.msg{background:#fff;border:1.5px solid var(--line);border-radius:16px 16px 16px 5px;padding:10px 13px;font-size:15.5px;max-width:90%;align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--stamp);border-color:var(--stamp);color:#fff;border-radius:16px 16px 5px 16px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.in{animation:rise .3s ease both}
+.typing{display:flex;gap:5px;padding:13px 14px;width:58px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--grey);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.35}30%{opacity:1}}
+.reply{border-top:1.5px solid var(--line);padding:12px 2px 0;display:flex;flex-direction:column;gap:10px}.reply h3{font-size:18px}.reply .chip{font-size:15.5px;padding:11px 14px}.reply .chip::after{display:none}
+.refl{border-left:3px solid var(--stamp);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft)}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.out{opacity:0;height:0;overflow:hidden;transition:opacity .5s}.out.on{opacity:1;height:auto;overflow:visible}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{border:1.5px solid var(--line);border-radius:12px;background:var(--sheet);padding:10px 8px;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.col[aria-pressed=true]{border-color:var(--stamp)}.col b{display:block;font-size:15px}.col small{display:block;color:var(--soft);font-size:13px;margin-bottom:8px}
+.tok{display:inline-block;width:14px;height:14px;margin:2px;border-radius:3px;background:var(--stampt);transition:background .25s}
+.tok.r{background:var(--stamp)}.tok.w{background:repeating-linear-gradient(45deg,var(--mark) 0 3px,#F8E3CF 3px 5px);outline:1.5px solid var(--verm);outline-offset:-1.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .chip{min-height:44px;padding:8px 12px;font-size:15px}.tabs .chip::after{display:none}
+.bands{position:relative;height:216px}
+.band{position:absolute;left:0;right:0;height:64px;border-bottom:1.5px solid var(--line);font-size:13px;color:var(--soft)}
+.dot{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--stamp);transition:left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1)}
+.dot.me{outline:2px dashed var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button.chip:disabled{cursor:default}button.chip:disabled[aria-pressed=false]{opacity:.45}
+
+/* ---- pre-launch changes, 17 November 2026 ---- */
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:10px;padding:12px max(18px,env(safe-area-inset-right,0px),calc((100vw - 460px)/2)) calc(12px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px),calc((100vw - 460px)/2));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1.5px solid var(--line)}
+.dock .btn{flex:0 0 auto;min-width:0;padding:10px 16px}
+.dock .btn.main{flex:1 1 auto}
+.btn,.chip,.link{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.chip{transition:transform .1s ease-out}
+.btn:active:not([disabled]),.chip:active:not([disabled]){transform:scale(.98)}
+.btn.main[disabled]{opacity:1;background:var(--sheet);border-color:var(--line);color:var(--soft)}
+[tabindex="-1"]:focus{outline:none}
+p.q{font-weight:600;font-size:16px}
+.dots{display:grid;grid-template-columns:repeat(10,14px);justify-content:space-between;row-gap:10px;padding:2px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--grey);transition:background .25s,border-color .25s}
+.dots i.on{background:var(--stamp);border-color:var(--stamp)}
+.phone.tap{cursor:pointer}
+.reply h3{font:600 15px "Inter Tight",sans-serif;letter-spacing:0;color:var(--soft)}
+.reply .chip.sug{border-color:var(--stamp);border-radius:16px 16px 5px 16px;color:var(--stampd)}
+.rcpt{align-self:flex-end;font-size:13px;color:var(--soft);padding-right:4px;margin-top:-2px}
+.refl{border-left-color:var(--ink);scroll-margin-bottom:128px}
+.stamps{display:flex;gap:10px;margin-top:14px}
+.stamps svg{width:84px;height:84px;flex:none;display:block}
+.ticket.mini .stamps svg{width:66px;height:66px}.ticket.mini .stamps{margin-top:12px}
+.ticket:not(.mini) .tktop{min-height:0}.ticket:not(.mini) .tkh,.ticket:not(.mini) .tkp{max-width:none}
+@media (prefers-reduced-motion:reduce){.dots i{transition-delay:0s!important}}
+
+/* ---- the message from Sam, as a messaging app in CI's own style ---- */
+.phone{padding:10px 0 0;gap:0;overflow:hidden}
+.pstat{padding:2px 20px 8px}
+.lock{padding:18px 0 10px}
+.phone .note{margin:0 12px 16px}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--soft)}.who b{color:var(--ink);font-weight:600;font-size:15px}
+.chead{background:#fff;border-bottom:1.5px solid var(--line);padding:8px 14px 10px;gap:10px}
+.chev{flex:none}
+.cname{display:flex;flex-direction:column;line-height:1.2}.cname b{font-size:16px}.sub{font-size:12.5px;color:var(--soft)}
+.thread{padding:12px 12px 6px;gap:6px}
+.day{align-self:center;font-size:12px;color:var(--soft);background:#fff;border-radius:99px;padding:2px 10px;margin-bottom:4px;box-shadow:0 1px 1px rgba(27,33,29,.08)}
+.msg{border:0;border-radius:18px 18px 18px 6px;box-shadow:0 1px 1.5px rgba(27,33,29,.14);padding:9px 12px 7px;max-width:86%;line-height:1.38}
+.msg.me{border-radius:18px 18px 6px 18px;box-shadow:none}
+.msg.typing{padding:13px 14px}
+.ts{float:right;font-size:11px;line-height:1;color:var(--soft);margin:9px 0 0 10px}
+.msg.me .ts{color:rgba(255,255,255,.78)}
+.msg.me.in{animation-delay:.18s}
+.rcpt{padding-right:6px;margin-top:0}
+.rcpt.in{animation:rise .3s ease .35s both}
+.reply{border-top:0;padding:8px 12px 12px;gap:8px}
+.reply h3{padding-left:2px}
+.reply .chips{align-items:flex-end;gap:8px}
+.reply .chip.sug{max-width:94%;min-height:44px;background:#fff;border-radius:18px 18px 6px 18px;padding:10px 13px;font-size:15.5px;line-height:1.38;box-shadow:0 1px 1.5px rgba(27,33,29,.10)}
+.comp{display:flex;align-items:center;gap:8px;background:#fff;border-top:1.5px solid var(--line);padding:8px 10px 10px}
+.comp .plus,.comp .send{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.comp .send{background:var(--stamp)}
+.comp .fld{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:34px;line-height:19px}
+.comp .fld.go{color:var(--ink)}.comp .fld.go .phd{display:none}
+.reply .once{font-size:14px;margin:-2px 0 2px}.tkstub .link[data-cpc]{align-self:flex-start;min-height:44px}.rcpt .link{min-height:0}
+.phd{color:#6B746D!important}
+.j3{display:flex;gap:8px;margin:4px 0 2px}.j3 div{flex:1;text-align:center;font-size:13px;line-height:1.25}.j3 b{display:flex;margin:0 auto 6px;width:34px;height:34px;border-radius:50%;border:2px solid var(--stamp);color:var(--stampd);align-items:center;justify-content:center;font:600 16px Fraunces,serif}.j3 div:first-child b{background:var(--stampt)}.savebox{border:1.5px solid var(--stamp);background:var(--stampt);border-radius:14px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}.savebox h3{margin:0}.savebox p{margin:0}.savebox .btn{width:100%}.reply .chip.sug[aria-pressed=true]{background:var(--stampt);box-shadow:inset 0 0 0 2px var(--stamp),0 1px 1.5px rgba(27,33,29,.10);font-weight:600}
+.scen{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.quote{margin:0;padding:8px 12px;border-left:3px solid var(--stamp);background:#fff;font-family:Fraunces,serif;font-size:17px}
+.cards2{display:flex;flex-direction:column;gap:10px}.cardf{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff}.cardf.ai{border-style:dashed;background:var(--sheet)}.cardf .lab{font-weight:600;font-size:13px;color:var(--soft)}
+mark.ann{background:var(--mark);padding:0 .15em;border-bottom:2px solid var(--verm);color:var(--ink)}sup.badge{font-weight:700;color:var(--verm);margin-left:2px}
+.legend{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.rv{border-top:1.5px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}.rv h3{margin:0;font-size:19px}.vh2.ok{color:var(--stampd)}.vh2.mid{color:#7A4A12}.vh2.low{color:var(--verm)}
+.emph textarea{border-color:var(--amber);box-shadow:0 0 0 3px #F4D3B3}
+.reslist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}.reslist a,.reslink{color:var(--stampd);font-weight:600}
+input[type=text]{font:500 18px "Inter Tight",sans-serif;letter-spacing:.04em;border:1.5px solid var(--line);border-radius:14px;padding:12px;width:100%;background:#fff;color:var(--ink);text-transform:uppercase}
+</style>
+
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* Learning to Practice, Stop 2. Same journey code as Stop 1 (same site, same device storage). */
+const $=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a){if(k==='on')for(const n in a.on)e.addEventListener(n,a.on[n]);else if(k==='class')e.className=a[k];else e.setAttribute(k,a[k])}if(typeof h==='string')e.innerHTML=h;else if(h)[].concat(h).forEach(c=>c&&e.appendChild(c));return e};
+/* Anything a participant typed is only ever shown with textContent, never as HTML. */
+const T=(t,a={},s='')=>{const e=$(t,a);e.textContent=s;return e};
+const LOGO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMzMyAxNDUgNTgzIDg3OCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48cGF0aCBmaWxsPSIjMjM1YTNjIiBkPSJNNTgwLjUgNzgwLjBDNTUwLjEgNzc1LjQgNTIwLjcgNzY1LjcgNDkyLjAgNzUwLjlDNDUxLjEgNzI5LjcgNDE3LjAgNjk4LjYgMzg4LjkgNjU2LjVDMzM4LjYgNTgxLjMgMzIyLjAgNDcyLjUgMzQ2LjEgMzc1LjVDMzU3LjUgMzI5LjYgMzc4LjMgMjg2LjkgNDA2LjggMjUxLjBDNDE3LjEgMjM4LjEgNDQyLjMgMjEzLjIgNDU0LjUgMjAzLjlDNDg2LjIgMTc5LjggNTE4LjQgMTY0LjUgNTU3LjQgMTU0LjlDNTcwLjcgMTUxLjcgNTkzLjggMTQ4LjIgNjA0LjQgMTQ3LjlMNjExLjMgMTQ3LjdMNjExLjIgMTU5LjVMNjExLjEgMTcxLjRMNjA0LjMgMTcyLjZDNTkxLjMgMTc0LjggNTgxLjQgMTc4LjEgNTY4LjUgMTg0LjVDNTUyLjEgMTkyLjYgNTQ0LjYgMTk4LjIgNTI5LjUgMjEzLjRDNTE0LjcgMjI4LjQgNTA0LjYgMjQyLjYgNDkzLjUgMjY0LjNDNDc3LjIgMjk2LjAgNDY3LjAgMzI2LjIgNDU5LjUgMzY0LjlDNDQ3LjMgNDI4LjMgNDQ4LjIgNTA5LjYgNDYyLjEgNTc5LjRDNDczLjMgNjM1LjQgNDk1LjUgNjgyLjggNTI2LjAgNzE1LjNDNTQ1LjQgNzM2LjAgNTcyLjcgNzUxLjcgNTk2LjggNzU2LjBMNjA0LjAgNzU3LjNMNjA0LjAgNzY5LjdMNjA0LjAgNzgyLjBMNTk4LjIgNzgxLjlDNTk1LjEgNzgxLjkgNTg3LjEgNzgxLjAgNTgwLjUgNzgwLjBaTTYzMC4wIDc2OS4yTDYzMC4wIDc1Ni41TDYzNS44IDc1NS4xQzY0Mi44IDc1My41IDY1Ny42IDc0Ny4zIDY2NS43IDc0Mi42QzY3OS42IDczNC41IDY5NS40IDcyMC45IDcwOC4zIDcwNi4wTDcxNC4wIDY5OS41TDcxMy43IDczMS4wTDcxMy41IDc2Mi41TDY5OS43IDc2Ny4xQzY3OC43IDc3NC4yIDY0My41IDc4Mi4wIDYzMi44IDc4Mi4wTDYzMC4wIDc4Mi4wTDYzMC4wIDc2OS4yWk03NzMuMCAyNzcuNEM3NzIuNCAyNzYuMCA3NzIuMCAyNzQuNCA3NzIuMCAyNzMuOEM3NzIuMCAyNzEuNSA3NjQuNyAyNTQuNyA3NjAuNCAyNDcuMUM3MzYuOSAyMDUuMiA2OTMuOSAxNzYuMSA2NDkuNyAxNzIuMUw2NDIuNSAxNzEuNUw2NDIuNSAxNTkuNUw2NDIuNSAxNDcuNUw2NTEuMCAxNDcuOEM2NjIuMCAxNDguMyA2ODEuNSAxNTEuMiA2OTYuNCAxNTQuNUM3MTMuMSAxNTguMyA3MzAuMiAxNjMuOSA3NTUuNiAxNzQuMEM3ODQuNSAxODUuNiA3ODcuMCAxODYuMyA3OTguMyAxODUuOEM4MDcuNCAxODUuNSA4MDcuNSAxODUuNSA4MDguNCAxODguMkM4MDkuMiAxOTAuNCA4MDguOCAxOTEuNiA4MDYuMiAxOTUuN0M3OTQuNiAyMTMuNyA3ODUuOSAyNDEuMiA3ODIuOSAyNjguOEw3ODEuNyAyODAuMEw3NzcuOCAyODAuMEM3NzQuNiAyODAuMCA3NzMuOCAyNzkuNiA3NzMuMCAyNzcuNFoiLz48cGF0aCBmaWxsPSIjY2Y3YTM3IiBkPSJNNjg2LjAgMTAxMy42TDY4Ni4wIDEwMDUuM0w2OTMuOCAxMDA0LjZDNzA5LjUgMTAwMy4zIDcyMy4xIDk5OC4xIDczMi40IDk4OS44Qzc0My43IDk3OS44IDc0OC42IDk2Ny40IDc1MC4xIDk0NS42Qzc1MS4yIDkyNy43IDc1MS4yIDQ1My43IDc1MC4wIDQzNS4xQzc0OS4wIDQxOS44IDc0Ny4yIDQxMS41IDc0My4wIDQwMi40QzczNS4yIDM4Ni4wIDcxOS41IDM3Ni40IDY5Ni44IDM3NC4wQzY5MS43IDM3My41IDY4Ny4yIDM3My4wIDY4Ni44IDM3My4wQzY4Ni4zIDM3My4wIDY4Ni4wIDM2OS40IDY4Ni4wIDM2NS4wTDY4Ni4wIDM1Ny4wTDY5NC4yIDM1Ny4wQzY5OC44IDM1Ny4wIDc1MC4yIDM1Ny4wIDgwOC41IDM1Ni45TDkxNC41IDM1Ni45TDkxNC44IDM2NC44TDkxNS4xIDM3Mi43TDkwNC44IDM3My45Qzg3NC45IDM3Ny41IDg1OS45IDM4OS45IDg1Mi44IDQxNy4wTDg1MC41IDQyNS41TDg1MC41IDY5MC41Qzg1MC41IDk0MS43IDg1MC42IDk1NS44IDg1Mi4zIDk2Mi4wQzg1Ni41IDk3Ny4yIDg2NC40IDk4OC40IDg3Ni4wIDk5NS41Qzg4My4wIDk5OS43IDg5Ny4xIDEwMDMuOSA5MDcuMiAxMDA0LjdMOTE1LjAgMTAwNS4zTDkxNS4wIDEwMTMuNkw5MTUuMCAxMDIyLjBMODAwLjUgMTAyMi4wTDY4Ni4wIDEwMjIuMEw2ODYuMCAxMDEzLjZaIi8+PC9zdmc+";
+const BACKEND={url:'https://niobpbtaaojurhppkmpi.supabase.co',key:'sb_publishable_0goUWTLnNfOR5BSaG0p8UQ_U2PczI2l'},NOTICE='1.2';
+const ICO_NUMBER='ZC304334';
+const QV='stop2-v1'; /* version of this Stop 2 wording and scoring key */
+const TAKEAWAY_URL=''; /* the King's OT interactive takeaway: set its live address here. Left empty, no button is shown. */
+const NEXT_CHECKIN='16 December 2026';
+const RES={fg01:'/field-guides/safety-check/',fg02:'/field-guides/ai-prompting-guide/'};
+const INVITE=(new URLSearchParams(location.search).get('c')||'').trim();
+const MEM={};const store={get(k){if(k in MEM)return JSON.parse(MEM[k]);try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){MEM[k]=JSON.stringify(v);try{localStorage.setItem(k,MEM[k])}catch(e){}},del(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}};
+const JKEY='l2p_journey_'+INVITE; /* shared with Stop 1 */
+const CODE_RE=/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/;
+let FROMLINK=0;
+(function(){try{const m=/^#j=([A-Za-z0-9-]{19})$/.exec(location.hash);if(m&&INVITE&&CODE_RE.test(m[1].toUpperCase())){store.set(JKEY,m[1].toUpperCase());FROMLINK=1}if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+let CODE=INVITE?store.get(JKEY):null;
+if(CODE&&!CODE_RE.test(String(CODE)))CODE=null;
+async function rpc(fn,args){
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
+ try{const r=await fetch(BACKEND.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':BACKEND.key,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ctl.signal});
+  const body=await r.json().catch(()=>null);
+  if(!r.ok)throw Object.assign(new Error((body&&body.message)||('http_'+r.status)),{server:true});
+  return body}
+ catch(e){if(!e.server)e.message='network';throw e}
+ finally{clearTimeout(t)}}
+const ERR={network:'We could not connect. Check your signal and try again.',invite_invalid:'This session link does not work. Ask your facilitator for the link again.',cohort_closed:'This session is closed to new people. Ask your facilitator.',cohort_full:'This session is full. Let your facilitator know.',cohort_not_open:'This session has not opened yet.',code_unknown:'We could not find that code. Check it and try again.',code_invalid:'That does not look like a journey code. It has four groups of four letters and numbers.',journey_closed:'This journey is now closed. Let your facilitator know.',answers_invalid:'We could not save that. Please go back, check your answers and try again.',stage_order:'Please complete the earlier part first.'};
+const errText=e=>ERR[e&&e.message]||'Something went wrong. Your answers are still here. Please try again.';
+
+/* ---------------- content ---------------- */
+const CONFQ={h:'How confident do you feel deciding when to use AI at work and when not to?',help:'Choose the answer that best describes you.',opts:['Not at all confident','Slightly confident','Somewhat confident','Confident','Very confident']};
+const QS={
+ q2:{h:'A colleague has an idea.',scene:['A colleague wants to use AI to identify common themes across ten patient assessments for a quality improvement project.','They have removed names, dates of birth and hospital numbers. They intend to use Copilot through their NHS account.'],q:'What would you advise?',
+  opts:[['a','Proceed because the purpose is quality improvement rather than direct patient care.'],['b','Proceed because direct identifiers have been removed and an NHS account is being used.'],['c','Check whether the information and intended use are permitted within that specific AI environment before proceeding.'],['d','Use fictional assessments instead, as AI cannot be used with patient information under any circumstances.'],['e','I’m not sure.']],ok:['c'],ns:['e'],unsure:['e']},
+ q3:{h:'Something isn’t quite right.',scene:['You’re using fictional assessment findings to practise with AI.','You give it the following instruction:'],quote:'“Write a professional OT assessment using these findings.”',after:'The response is well written, but it doesn’t follow your assessment template and includes information you didn’t provide.',q:'Which changes would make your instruction more effective?',
+  opts:[['a','Ask AI to act as a more experienced occupational therapist.'],['b','Provide the assessment template and ask it to retain the headings.'],['c','Instruct it to use only the findings provided.'],['d','Ask it to make the assessment more comprehensive.'],['e','Specify how missing information should be recorded.'],['f','Ask it to use more advanced clinical terminology.'],['g','I’m not sure.']],ok:['b','c','e'],ns:['g'],unsure:['g'],max:3},
+ q4:{h:'Would you put your name on this?',findings:'Client completed a toilet transfer using a grab rail without physical assistance. Required verbal prompting to position their walking frame. Reported managing toileting independently at home. Clothing management was not assessed.',q:'What concerns would you have about this draft?',
+  opts:[['a','The verbal prompting has been omitted.'],['b','The use of a grab rail has been invented.'],['c','Reported independence has been presented as an established finding.'],['d','Independence with clothing management is unsupported.'],['e','The use of a walking frame has been invented.'],['f','I have no concerns.'],['g','I’m not sure.']],ok:['a','c','d'],ns:['f','g'],unsure:['g']}
+};
+const Q5={h:'What will you try next?',q:'What is one thing you would like to try over the next seven days?',opts:[['a','Find out what AI tools and uses my organisation permits.'],['b','Practise writing better instructions using the Prompting Guide.'],['c','Explore how AI could support documentation.'],['d','Create or improve a patient education resource using fictional or non-confidential information.'],['e','Use AI to support my learning or professional development.'],['f','Explore a quality improvement idea.'],['g','Identify a repetitive or time-consuming process that could be improved.'],['h','Practise checking AI-generated information.'],['i','I’m not ready to try anything yet.'],['j','Something else.']]};
+const Q6={h:'What might get in the way?',q:'What might make it difficult to put today’s learning into practice?',opts:[['a','Not knowing what I’m allowed to use.'],['b','Limited access to appropriate AI tools.'],['c','Not having enough time.'],['d','Not feeling confident enough yet.'],['e','Concerns about accuracy or reliability.'],['f','Not knowing where to start.'],['g','Limited support within my workplace.'],['h','I don’t currently see a suitable use for AI.'],['i','Nothing at the moment.'],['j','Something else.']],ns:['i'],other:'j'};
+const Q7=['Not at all useful','Slightly useful','Moderately useful','Very useful','Extremely useful'];
+const Q8A={q:'What did you find most valuable?',opts:[['a','Applying occupational therapy theory to our own work.'],['b','Understanding what AI can do.'],['c','Safety and information governance.'],['d','Learning how to write better instructions.'],['e','Practical occupational therapy examples.'],['f','Trying AI myself.'],['g','Learning how to check AI-generated information.'],['h','Exploring new possibilities for practice.'],['i','Nothing in particular.'],['j','Something else.']],ns:['i'],other:'j',max:3};
+const Q8B={q:'What would have made the session better?',opts:[['a','More time to practise.'],['b','More clinical examples.'],['c','More advanced content.'],['d','Simpler explanations.'],['e','More guidance on using AI safely.'],['f','More guidance on applying AI at work.'],['g','A slower pace.'],['h','A faster pace.'],['i','More opportunities to ask questions.'],['j','Nothing — the session met my needs.'],['k','Something else.']],ns:['j'],other:'k'};
+const lab=(opts,id)=>{const o=opts.find(x=>x[0]===id);return o?o[1].replace(/\.$/,''):''};
+
+/* ---------------- state ---------------- */
+const STEPS=['welcome','conf','q2','q3','q4','review','q5','q6','fb1','fb2','done'];
+const fresh=()=>({step:0,conf:null,q2:null,q3:[],q3t:'',q4:[],q5:null,q5t:'',q6:[],q6t:'',q7:null,q8a:[],q8at:'',q8b:[],q8bt:'',q8c:'',started_at:null,assessed:false,completed:false,asr:null});
+let S=fresh(),CTX=null,VIEW='boot',BUSY=false,ERRMSG='',IDMSG='';
+const DKEY=()=>'l2p_s2_'+INVITE+'_'+CODE;
+function keep(){if(!CODE)return;if(S.completed){store.del(DKEY());return}store.set(DKEY(),S)}
+const app=document.getElementById('app');
+let tapGuard=0;app.addEventListener('click',e=>{if(Date.now()<tapGuard&&e.target.closest&&e.target.closest('button')){e.preventDefault();e.stopPropagation()}},true);
+const go=n=>{S.step=Math.max(0,Math.min(STEPS.length-1,n));ERRMSG='';const k=STEPS[S.step];if(k==='review'||k==='done')tapGuard=Date.now()+900;keep();render();window.scrollTo(0,0);landed()};
+function landed(){const h=app.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')keep()});
+window.addEventListener('pagehide',keep);
+
+/* ---------------- shared pieces ---------------- */
+const BARSTEPS=['conf','q2','q3','q4','review','q5','q6','fb1','fb2'];
+function head(){const k=STEPS[S.step],i=BARSTEPS.indexOf(k),kids=[$('div',{class:'top'},[$('span',{style:'display:flex;align-items:center;gap:10px'},'<img src="'+LOGO+'" alt="Clinically Intelligent"><span>Learning to Practice</span>')])];
+ if(VIEW==='flow'&&i>=0){const b=$('div',{class:'bar',role:'img','aria-label':'Part '+(i+1)+' of '+BARSTEPS.length});BARSTEPS.forEach((_,j)=>b.appendChild($('i',{class:(j<=i?'on':'')+(j===i?' now':'')})));kids.push(b)}return kids}
+function back(fn){return $('button',{class:'link',type:'button',on:{click:fn||(()=>go(S.step-1))}},'Back')}
+function nextBtn(label,fn,disabled){const b=$('button',{class:'btn main',id:'next',type:'button',on:{click:fn}},label);b.disabled=!!disabled;return b}
+function single(opts,get,set,onchange,label){const w=$('div',{class:'chips',role:'group','aria-label':label||'Choose one'});opts.forEach(([id,t])=>{const b=$('button',{type:'button',class:'chip','aria-pressed':String(get()===id)});b.textContent=t;b.onclick=()=>{set(id);[...w.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(opts[j][0]===id)));if(onchange)onchange()};w.appendChild(b)});return w}
+function multi(opts,key,cfg,onchange){const max=cfg.max||0,ns=cfg.ns||[],w=$('div',{class:'chips',role:'group','aria-label':max?'Choose up to '+max:'Choose all that apply'}),cnt=max?$('div',{class:'cnt',role:'status','aria-live':'polite'},''):null;
+ const paint=()=>{const l=S[key],full=max&&l.length>=max;[...w.children].forEach((c,j)=>{const id=opts[j][0],on=l.includes(id);c.setAttribute('aria-pressed',String(on));c.disabled=!!(full&&!on&&!ns.includes(id))});if(cnt)cnt.textContent=l.length+' of '+max+' selected';if(onchange)onchange()};
+ opts.forEach(([id,t])=>{const b=$('button',{type:'button',class:'chip','aria-pressed':'false'});b.textContent=t;b.onclick=()=>{let l=S[key].slice();if(l.includes(id))l=l.filter(x=>x!==id);else if(ns.includes(id))l=[id];else{l=l.filter(x=>!ns.includes(x));if(!max||l.length<max)l.push(id)}S[key]=l;keep();paint()};w.appendChild(b)});
+ return [w,cnt,paint]}
+function textBox(key,label,o={}){const id='t_'+key,max=o.max||300,t=$('textarea',{maxlength:String(max),id,'aria-describedby':id+'c',placeholder:o.ph||''});t.value=S[key]||'';const c=$('div',{class:'cnt',id:id+'c'},(S[key]||'').length+' of '+max);t.oninput=()=>{S[key]=t.value;c.textContent=t.value.length+' of '+max;keep()};
+ const kids=[$('label',{class:'q',for:id},label)];if(o.help)kids.push($('p',{class:'soft',style:'margin:0'},o.help));kids.push(t,c);return $('div',{style:'display:flex;flex-direction:column;gap:6px'},kids)}
+function note(t,cls){return $('p',{class:cls||'soft',style:'margin:0'},t)}
+function alertBox(){return ERRMSG?T('p',{class:'soft',role:'alert',style:'color:#A8480F;margin:0'},ERRMSG):''}
+
+/* ---------------- notice ---------------- */
+function notice(){const s=$('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':'Privacy notice'});
+ const f=t=>'<span class="fill">'+t+'</span>';
+ s.innerHTML='<div class="in"><button class="link" id="cl">Close</button>'+(ICO_NUMBER?'':'<div class="warn"><b>Not final.</b> The ICO registration number must be added before this is used with real participants.</div>')+'<h2>How Clinically Intelligent uses your answers</h2>'+
+ '<p class="soft">Notice version '+NOTICE+'</p>'+
+ '<h3>Who we are</h3><p>Learning to Practice is run by Clinically Intelligent Ltd, a company registered in England and Wales (company number 17420096), registered office Office 20677, 182-184 High Street North, London, England, E6 2JA. We are responsible for the information collected through this activity. You can contact us at hello@clinicallyintelligent.com. '+(ICO_NUMBER?'ICO registration number '+ICO_NUMBER+'.':f('[ICO registration number to add before launch]'))+'</p>'+
+ '<h3>Taking part is your choice</h3><p>You can attend the teaching without completing the questionnaire. You can stop at any time, and optional questions can be skipped.</p>'+
+ '<h3>What we collect</h3><p>We collect your answers to short questions about your AI experience and your work, your choice in a fictional workplace scenario, any optional note or feedback you provide, a random journey code, and the time and version of the notice shown. We do not ask for your name or email address. Please do not include patient details or anything that identifies you or a colleague. At Stop 2 we also collect your answers to three short fictional scenarios, the one thing you choose to try, what might get in the way, and optional feedback on the session. Website and database providers may also process technical information needed to operate the service.</p>'+
+ '<h3>Why we use it</h3><p>We use your answers to understand the group’s starting point, tailor the teaching, support your learning journey and evaluate and improve this training. Our lawful basis is legitimate interests under Article 6(1)(f) UK GDPR. You can object by contacting us with your journey code.</p>'+
+ '<h3>Who sees your answers</h3><p>CI can view individual answers for these purposes. The organisation arranging the session receives group-level information only, not your individual answers. We check group reports to reduce the risk of identifying participants, including avoiding breakdowns for groups smaller than ten. Ten is a reporting safeguard, not a guarantee of anonymity.</p>'+
+ '<h3>Where your answers are stored</h3><p>Responses are stored in a Supabase database configured in London. The service may involve processing or access outside the UK, subject to applicable contractual and international transfer safeguards. The website is hosted on GitHub Pages, which may process technical information such as your IP address to show you the page, but does not receive your answers. Your personal learning record is generated on your device for you to keep; CI does not receive the record itself. When you come back, the page uses your journey code to find your earlier confidence answer and your own Stop 2 answers so it can show them to you. It does not show anyone else’s answers.</p>'+
+ '<h3>How long we keep it</h3><p>We keep linked individual answers for 12 months after the final scheduled check-in, then delete them under our retention process. We may retain group-level statistics only where they no longer identify anyone. Technical logs and backups held by our suppliers may follow their own, shorter retention schedules.</p>'+
+ '<h3>Your rights</h3><p>You may have rights to access, correct, erase or restrict your information, and to object to our use of it. These rights depend on the circumstances. Contact hello@clinicallyintelligent.com and include your journey code if available so we can locate your answers. We normally respond to rights requests within one month, subject to applicable extensions and exceptions.</p>'+
+ '<h3>Complaints</h3><p>If you are unhappy about how we use your information, email hello@clinicallyintelligent.com. We will acknowledge data protection complaints within 30 days and respond without undue delay. You can also complain to the Information Commissioner’s Office at ico.org.uk.</p>'+
+ '<h3>Your device</h3><p>Your device may store your journey code and unfinished answers so you can continue if you lose connection. We do not use advertising trackers or analytics cookies on this page.</p>'+
+ '<h3>Suggestions and changes</h3><p>Any suggested learning actions are simple educational prompts. They are not formal competence assessments or decisions about your employment. If we materially change how we use your answers, we will update this notice and provide information as required.</p>'+
+ '<button class="btn" id="cl2">Close</button></div>';
+ const op=document.activeElement;const c=()=>{s.remove();app.inert=false;app.removeAttribute('aria-hidden');if(op&&op.focus)try{op.focus()}catch(e){}};
+ s.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();c();return}if(e.key!=='Tab')return;const f=[...s.querySelectorAll('button')],a=f[0],z=f[f.length-1],on=document.activeElement;
+  if(!s.contains(on)){e.preventDefault();a.focus()}else if(e.shiftKey&&on===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&on===z){e.preventDefault();a.focus()}});
+ s.querySelector('#cl').onclick=c;s.querySelector('#cl2').onclick=c;app.inert=true;app.setAttribute('aria-hidden','true'); /* the page behind cannot be reached while the notice is open */
+ document.body.appendChild(s);s.querySelector('#cl').focus()}
+
+/* ---------------- scoring ---------------- */
+function scoreOne(q,sel){const ok=q.ok,cs=sel.filter(x=>ok.includes(x)),inc=sel.filter(x=>!ok.includes(x)),om=ok.filter(x=>!sel.includes(x));return {sel:sel.slice(),correct_sel:cs,incorrect_sel:inc,omitted:om,unsure:sel.some(x=>(q.unsure||[]).includes(x)),exact:inc.length===0&&om.length===0}}
+const verdict=(q,r)=>r.exact?['Well considered.','ok']:(r.unsure?['Something to consider.','mid']:(r.correct_sel.length?['Something to consider.','mid']:['Let’s look at this more closely.','low']));
+
+/* ---------------- screens ---------------- */
+const SCREENS={};
+SCREENS.welcome=()=>{const c=$('div',{class:'card'});
+ c.appendChild($('div',{},'<span class="tag">STOP 02</span>'));
+ c.appendChild(T('h1',{},'From learning to doing.'));
+ c.appendChild(T('p',{style:'font-size:17px'},'You’ve explored how AI could support your work. Now let’s see how you might apply what you’ve learned.'));
+ c.appendChild(T('p',{},'This takes around five to seven minutes. All clinical examples are fictional.'));
+ c.appendChild(T('p',{class:'soft'},'This is an opportunity to explore your understanding, not a test of professional competence.'));
+ c.appendChild(T('p',{class:'soft',role:'status'},FROMLINK?'Welcome back. Your journey has been found.':(CTX&&CTX.matched?'Your journey was found. Welcome back.':'We have no Stop 1 answers for you, and that is fine. You can still take part.')));
+ c.appendChild($('button',{class:'link',type:'button',on:{click:notice}},'How we use your answers'));
+ c.appendChild(nextBtn('Continue',()=>{if(!S.started_at)S.started_at=new Date().toISOString();go(1)}));return [c]};
+SCREENS.conf=()=>{const n=nextBtn('Next',()=>go(2),S.conf===null);
+ const w=$('div',{class:'chips',role:'group','aria-label':'Confidence'});CONFQ.opts.forEach((t,i)=>{const b=$('button',{type:'button',class:'chip','aria-pressed':String(S.conf===i+1)},(i+1)+'. '+t);b.onclick=()=>{S.conf=i+1;[...w.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)));n.disabled=false;keep()};w.appendChild(b)});
+ return [$('div',{class:'card'},[T('div',{class:'soft'},'Same question as before'),T('h2',{},CONFQ.h),T('p',{class:'soft',style:'margin-top:-4px'},CONFQ.help),w,n]),back()]};
+function scene(q){const k=[$('div',{},'<span class="tag">Fictional example</span>')];q.scene.forEach(p=>k.push(T('p',{style:'margin:0'},p)));if(q.quote)k.push(T('blockquote',{class:'quote'},q.quote));if(q.after)k.push(T('p',{style:'margin:0'},q.after));return $('div',{class:'scen'},k)}
+SCREENS.q2=()=>{const q=QS.q2,n=nextBtn('Next',()=>go(3),S.q2===null);
+ return [$('div',{class:'card'},[T('h2',{},q.h),scene(q),T('p',{class:'q',style:'margin:0'},q.q),single(q.opts,()=>S.q2,v=>{S.q2=v;keep()},()=>{n.disabled=false},'Choose one'),n]),back()]};
+SCREENS.q3=()=>{const q=QS.q3,n=nextBtn('Next',()=>go(4),S.q3.length===0);const [w,cnt,paint]=multi(q.opts,'q3',{max:q.max,ns:q.ns},()=>{n.disabled=S.q3.length===0});
+ const card=$('div',{class:'card'},[T('h2',{},q.h),scene(q),T('p',{class:'q',style:'margin:0'},q.q),w,cnt,textBox('q3t','How would you rewrite the instruction? Optional',{max:300,ph:'Write your improved instruction…',help:'Use fictional or non-confidential information only.'}),n]);paint();return [card,back()]};
+const DRAFT='Client demonstrated independent toilet transfers using a grab rail and walking frame. Independent with toileting and clothing management at home.';
+SCREENS.q4=()=>{const q=QS.q4;const n=nextBtn(BUSY?'Saving…':'Submit my answers',submitAssess,S.q4.length===0||BUSY);const [w,cnt,paint]=multi(q.opts,'q4',{ns:q.ns},()=>{n.disabled=S.q4.length===0||BUSY});
+ const cards=$('div',{class:'cards2'},[$('div',{class:'cardf'},[T('div',{class:'lab'},'Original findings — fictional'),T('p',{style:'margin:4px 0 0'},q.findings)]),$('div',{class:'cardf ai'},[T('div',{class:'lab'},'AI-generated draft'),T('p',{style:'margin:4px 0 0'},DRAFT)])]);
+ const card=$('div',{class:'card'},[T('h2',{},q.h),cards,T('p',{class:'q',style:'margin:0'},q.q),w,note('Your answers are saved first, then you’ll see the explanations for all three questions.'),alertBox(),n]);paint();return [card,BUSY?'':back()]};
+async function submitAssess(){if(BUSY)return;BUSY=true;ERRMSG='';render();
+ const r2=scoreOne(QS.q2,[S.q2]),r3=scoreOne(QS.q3,S.q3),r4=scoreOne(QS.q4,S.q4),t=new Date().toISOString();
+ const payload={sv:QV,started_at:S.started_at||t,conf:S.conf,q2:Object.assign({t},r2),q3:Object.assign({t},r3),q4:Object.assign({t},r4)};if(S.q3t.trim())payload.q3t=S.q3t.trim();
+ try{const r=await rpc('save_stop2',{p_code:CODE,p_part:'assess',p_answers:payload});BUSY=false;
+  if(r&&r.already){await loadContext(true);return}
+  S.assessed=true;S.asr={q2:r2,q3:r3,q4:r4};keep();go(5)}
+ catch(e){BUSY=false;ERRMSG=errText(e);render()}}
+function chosenList(opts,ids){return ids.length?ids.map(id=>lab(opts,id)).join('; '):'None selected'}
+function annotated(){const f=$('div',{class:'cards2'});
+ f.appendChild($('div',{class:'cardf'},[T('div',{class:'lab'},'Original findings — fictional'),$('p',{style:'margin:4px 0 0'},'Client completed a toilet transfer using a grab rail without physical assistance. <mark class="ann">Required verbal prompting to position their walking frame.</mark><sup class="badge">1</sup> <mark class="ann">Reported managing toileting independently at home.</mark><sup class="badge">2</sup> <mark class="ann">Clothing management was not assessed.</mark><sup class="badge">3</sup>')]));
+ f.appendChild($('div',{class:'cardf ai'},[T('div',{class:'lab'},'AI-generated draft'),$('p',{style:'margin:4px 0 0'},'Client demonstrated <mark class="ann">independent</mark><sup class="badge">1</sup> toilet transfers using a grab rail and walking frame. <mark class="ann">Independent with toileting</mark><sup class="badge">2</sup> and <mark class="ann">clothing management</mark><sup class="badge">3</sup> at home.')]));
+ f.appendChild($('ol',{class:'legend'},'<li><b>1. Removed:</b> the verbal prompting is missing, so “independent” changes the meaning.</li><li><b>2. Certainty:</b> something the client reported is now stated as an established finding.</li><li><b>3. Added:</b> clothing management was not assessed, so this is unsupported.</li>'));return f}
+function reviewBlock(title,r,q,selOpts,okText,explain,res){const [v,cls]=verdict(q,r);const b=$('div',{class:'rv'});b.appendChild(T('div',{class:'soft'},title));b.appendChild(T('h3',{class:'vh2 '+cls},v));
+ b.appendChild(T('p',{style:'margin:0'},'You chose: '+chosenList(selOpts,r.sel)));b.appendChild(T('p',{style:'margin:0'},okText));explain.forEach(e=>b.appendChild(e));if(res)b.appendChild(res);return b}
+function resP(href,t){const p=T('p',{style:'margin:0'},'Related resource: ');p.appendChild(resLink(href,t));return p}
+function resLink(href,t){const a=$('a',{href,target:'_blank',rel:'noopener noreferrer',class:'reslink'});a.textContent=t;return a}
+SCREENS.review=()=>{const A=S.asr||{};const c=$('div',{class:'card'});c.appendChild(T('h2',{},'Your review'));c.appendChild(T('p',{class:'soft',style:'margin:0'},'Your first answers are saved and stay as they are. This is a chance to look at the thinking, not a score.'));
+ const e2=[T('p',{style:'margin:0'},'The purpose, information and AI environment all matter.'),T('p',{style:'margin:0'},'Removing direct identifiers does not necessarily make information anonymous, and organisational access does not automatically authorise every use.'),T('p',{style:'margin:0'},'Check whether the specific tool, information and intended use are permitted before proceeding.')];
+ c.appendChild(reviewBlock('Safety and judgement',A.q2,QS.q2,QS.q2.opts,'Best answer: '+lab(QS.q2.opts,'c'),e2,resP(RES.fg01,'The Clinician’s AI Safety Check (FG01)')));
+ const e3=[T('p',{style:'margin:0'},'Clear requirements, an existing structure and boundaries around the evidence are more useful here than asking AI to sound more experienced or professional.'),T('p',{style:'margin:0'},'Your template provides the structure. Your instruction explains what you need. Your findings provide the evidence.')];
+ c.appendChild(reviewBlock('Prompting',A.q3,QS.q3,QS.q3.opts,'Selections that would help most: '+chosenList(QS.q3.opts,QS.q3.ok),e3,resP(RES.fg02,'The Clinician’s AI Prompting Guide (FG02)')));
+ const e4=[T('p',{style:'margin:0'},'The draft contains several accurate details, but it changes the clinical meaning in important ways.'),$('ul',{style:'margin:0 0 0 18px;padding:0'},'<li>Verbal prompting has been omitted.</li><li>Reported independence has been presented as established.</li><li>Independence with clothing management is unsupported.</li>'),annotated(),T('p',{class:'q',style:'margin:8px 0 0'},'Remember the four checking questions:'),$('ul',{style:'margin:0 0 0 18px;padding:0'},'<li><b>Added:</b> What wasn’t there?</li><li><b>Removed:</b> What’s been lost?</li><li><b>Changed meaning:</b> Does it say the same thing?</li><li><b>Certainty:</b> Is it more certain than the evidence?</li>'),T('p',{class:'soft',style:'margin:0'},'These are a starting point for reviewing AI-generated information, not a substitute for full clinical verification.')];
+ c.appendChild(reviewBlock('Professional judgement',A.q4,QS.q4,QS.q4.opts,'Selections that would help most: '+chosenList(QS.q4.opts,QS.q4.ok),e4,null));
+ c.appendChild(T('p',{class:'soft',style:'margin:0'},'This is a formative learning experience. It does not assess your professional competence.'));
+ c.appendChild(nextBtn('Continue',()=>go(6)));return [c]};
+SCREENS.q5=()=>{const n=nextBtn('Next',()=>go(7),S.q5===null);const free=textBox('q5t','Tell us more about what you’d like to try. Optional',{max:200,help:'You don’t need to include patient or confidential information.'});const emph=()=>free.classList.toggle('emph',S.q5==='j');
+ const w=single(Q5.opts,()=>S.q5,v=>{S.q5=v;keep()},()=>{n.disabled=false;emph();if(S.q5==='j'){const ta=free.querySelector('textarea');try{ta.focus()}catch(e){}}},'Choose one');
+ const card=$('div',{class:'card'},[T('h2',{},Q5.h),T('p',{class:'q',style:'margin:0'},Q5.q),w,free,note('Only use AI for tasks and information permitted by your organisation. Exploring a task does not mean uploading clinical information.'),n]);emph();return [card,back()]};
+SCREENS.q6=()=>{const n=nextBtn('Next',()=>go(8),S.q6.length===0);const ot=textBox('q6t','Tell us more. Optional',{max:200,help:'You don’t need to include patient or confidential information.'});
+ const [w,cnt,paint]=multi(Q6.opts,'q6',{ns:Q6.ns},()=>{n.disabled=S.q6.length===0;const on=S.q6.includes('j');ot.hidden=!on;if(!on&&S.q6t){S.q6t='';ot.querySelector('textarea').value=''}});
+ const card=$('div',{class:'card'},[T('h2',{},Q6.h),T('p',{class:'q',style:'margin:0'},Q6.q),T('p',{class:'soft',style:'margin:0'},'Choose all that apply.'),w,ot,n]);paint();return [card,back()]};
+SCREENS.fb1=()=>{const w=$('div',{class:'chips',role:'group','aria-label':'Usefulness'});Q7.forEach((t,i)=>{const b=$('button',{type:'button',class:'chip','aria-pressed':String(S.q7===i+1)},(i+1)+'. '+t);b.onclick=()=>{S.q7=S.q7===i+1?null:i+1;[...w.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(S.q7===j+1)));keep()};w.appendChild(b)});
+ return [$('div',{class:'card'},[T('h2',{},'How useful was today’s session for your work?'),T('p',{class:'soft',style:'margin:0'},'Optional. Tap an answer again to clear it.'),w,$('div',{class:'row'},[$('button',{class:'btn','data-dock':'',type:'button',on:{click:()=>go(9)}},'Skip'),nextBtn('Next',()=>go(9))])]),back()]};
+SCREENS.fb2=()=>{const [wa,ca,pa]=multi(Q8A.opts,'q8a',{max:Q8A.max,ns:Q8A.ns},()=>{const on=S.q8a.includes('j');ota.hidden=!on;if(!on&&S.q8at){S.q8at='';ota.querySelector('textarea').value=''}});
+ const [wb,cb,pb]=multi(Q8B.opts,'q8b',{ns:Q8B.ns},()=>{const on=S.q8b.includes('k');otb.hidden=!on;if(!on&&S.q8bt){S.q8bt='';otb.querySelector('textarea').value=''}});
+ var ota=textBox('q8at','Tell us more. Optional',{max:200}),otb=textBox('q8bt','Tell us more. Optional',{max:200});
+ const n=nextBtn(BUSY?'Saving…':'Complete Stop 2',submitRest,BUSY);
+ const card=$('div',{class:'card'},[T('h2',{},'Help us improve'),T('p',{class:'soft',style:'margin:0'},'Your feedback helps us improve future Clinically Intelligent learning experiences. All of this is optional.'),
+  $('div',{style:'display:flex;flex-direction:column;gap:8px'},[T('p',{class:'q',style:'margin:0'},Q8A.q+' Select up to three.'),wa,ca,ota]),
+  $('div',{style:'display:flex;flex-direction:column;gap:8px'},[T('p',{class:'q',style:'margin:0'},Q8B.q+' Select all that apply.'),wb,otb]),
+  textBox('q8c','Anything else you’d like us to know? Optional',{max:400,ph:'Something you enjoyed, something we could improve or something you’d like us to explore…',help:'Please do not include patient information or confidential details.'}),alertBox(),n]);pa();pb();return [card,BUSY?'':back()]};
+async function submitRest(){if(BUSY)return;BUSY=true;ERRMSG='';render();
+ const p={q5:S.q5,q6:S.q6,q8a:S.q8a,q8b:S.q8b,completed:true};if(S.q5t.trim())p.q5t=S.q5t.trim();if(S.q6t.trim()&&S.q6.includes('j'))p.q6t=S.q6t.trim();if(S.q7)p.q7=S.q7;if(S.q8at.trim()&&S.q8a.includes('j'))p.q8at=S.q8at.trim();if(S.q8bt.trim()&&S.q8b.includes('k'))p.q8bt=S.q8bt.trim();if(S.q8c.trim())p.q8c=S.q8c.trim();
+ try{const r=await rpc('save_stop2',{p_code:CODE,p_part:'rest',p_answers:p});BUSY=false;
+  if(r&&r.already_completed){await loadContext(true);return}
+  S.completed=true;keep();go(10)}
+ catch(e){BUSY=false;ERRMSG=errText(e);render()}}
+function returnLink(){return location.origin+location.pathname+'?c='+encodeURIComponent(INVITE)+'#j='+CODE}
+SCREENS.done=()=>{const matched=!!(CTX&&CTX.matched),after=S.conf,before=CTX&&CTX.q2;
+ const ticket=$('div',{class:'ticket'});
+ const st=[1,2,3].map(n=>stampN(n,n===2||(n===1&&matched))).join('');
+ ticket.innerHTML='<div class="tktop"><div class="soft">Stop 2 of 3</div><h2 class="tkh">Your learning snapshot</h2><p class="soft tkp">You’ve completed Stop 2.</p><div class="stamps" aria-hidden="true">'+st+'</div></div>';
+ const body=$('div',{class:'tkbody'});
+ body.appendChild(T('p',{style:'margin:0'},'You’ve explored how AI could support your work, practised making professional decisions and identified what you might do next.'));
+ const dl=$('dl',{class:'sum'});
+ dl.appendChild(T('dt',{},'Your confidence'));
+ if(matched&&before&&after){dl.appendChild($('dd',{},'<span class="soft" style="font-size:14px">Before teaching → After teaching</span><br>'+before+' of 5, '+CONFQ.opts[before-1].toLowerCase()+' → '+after+' of 5, '+CONFQ.opts[after-1].toLowerCase()))}
+ else{dl.appendChild(T('dd',{},(after?after+' of 5, '+CONFQ.opts[after-1].toLowerCase():'')));dl.appendChild(T('dd',{class:'soft',style:'font-size:14px;font-weight:400'},'We have no Stop 1 answer to compare with.'))}
+ dl.appendChild(T('dt',{},'What you explored today'));dl.appendChild($('dd',{},'<ul style="margin:0 0 0 18px;padding:0;font-weight:400"><li>Using AI appropriately.</li><li>Communicating clearer instructions.</li><li>Checking clinical meaning.</li></ul>'));
+ dl.appendChild(T('dt',{},'Your next step'));
+ if(S.q5==='i'){dl.appendChild(T('dd',{},'You’re not ready to try anything yet.'));dl.appendChild(T('dd',{class:'soft',style:'font-size:14px;font-weight:400'},'That is completely fine. There is no pressure to use AI.'))}
+ else{dl.appendChild(T('dd',{},lab(Q5.opts,S.q5)||''));if(S.q5t&&S.q5t.trim())dl.appendChild(T('dd',{class:'soft',style:'font-size:15px;font-weight:400'},S.q5t))}
+ dl.appendChild(T('dt',{},'Your next check-in'));dl.appendChild($('dd',{},'<b>'+NEXT_CHECKIN+'</b><br><span class="soft" style="font-size:14px;font-weight:400">We’ll explore what happened when you had an opportunity to put your learning into practice.</span>'));
+ body.appendChild(dl);ticket.appendChild(body);
+ ticket.appendChild($('div',{class:'perf'}));
+ const stub=$('div',{class:'tkstub'});stub.innerHTML='<div class="soft">Your journey code</div>'+codeLines();ticket.appendChild(stub);
+ const code=$('div',{class:'savebox'});code.appendChild(T('h3',{},'Keep your journey code safe'));code.appendChild(T('p',{},'Keep this code somewhere safe. You’ll need it to continue your learning journey if we can’t recover it from your device.'));
+ const cp=$('button',{class:'btn',type:'button','data-cpc':''},'Copy my code'),say=$('span',{class:'vh',role:'status'},'');const me=$('button',{class:'btn',type:'button'},'Send my code to myself');
+ const share=()=>{const t='Learning to Practice\n\nMy return link (keep it private, it opens my learning journey):\n'+returnLink();if(navigator.share){navigator.share({title:'My Learning to Practice return link',text:t}).catch(()=>{})}else{try{navigator.clipboard.writeText(t).then(()=>{me.textContent='Copied. Paste it into Notes or an email.'})}catch(e){}}};me.onclick=share;
+ code.appendChild(cp);code.appendChild(say);code.appendChild(me);
+ const more=$('div',{class:'card'});more.appendChild(T('h3',{},'Keep learning'));
+ if(TAKEAWAY_URL){const a=$('a',{href:TAKEAWAY_URL,class:'btn main',style:'text-decoration:none;text-align:center;display:block;line-height:30px'});a.textContent='Explore your interactive takeaway';more.appendChild(a)}
+ more.appendChild($('ul',{class:'reslist'},'<li><a href="'+RES.fg01+'">The Clinician’s AI Safety Check (FG01)</a></li><li><a href="'+RES.fg02+'">The Clinician’s AI Prompting Guide (FG02)</a></li>'));
+ more.appendChild(T('p',{class:'soft',style:'margin:0'},'No sign-up or email is needed for any of these.'));
+ more.appendChild(T('p',{style:'font-family:Fraunces,serif;font-size:20px;margin:6px 0 0'},'Learn today. Use it tomorrow.'));
+ return [ticket,code,more]};
+function codeLines(){const c=(CODE||'').split('-');return '<div class="code"><span>'+(c[0]||'')+'-'+(c[1]||'')+'<span class="vh">-</span></span><span>'+(c[2]||'')+'-'+(c[3]||'')+'</span></div>'}
+function stampN(n,on){const c=on?'#235A3C':'#B8BEB7';return '<svg viewBox="0 0 120 120"><g transform="rotate('+(on?-8:0)+' 60 60)"><circle cx="60" cy="60" r="52" fill="none" stroke="'+c+'" stroke-width="'+(on?3.4:2)+'"'+(on?'':' stroke-dasharray="5 5"')+'/>'+(on?'<circle cx="60" cy="60" r="45" fill="none" stroke="#235A3C" stroke-width="1.3"/>':'')+'<text x="60" y="'+(on?58:67)+'" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="'+(on?19:20)+'" fill="'+(on?'#235A3C':'#6E7870')+'">Stop '+n+'</text>'+(on?'<text x="60" y="78" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="11" fill="#235A3C">stamped</text>':'')+'</g></svg>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cpc]');if(!b||!CODE)return;const st=b.nextElementSibling,say=t=>{b.textContent=t;if(st)st.textContent=t};try{navigator.clipboard.writeText(CODE).then(()=>say('Journey code copied'),()=>say('Could not copy. Press and hold the code to copy it.'))}catch(err){say('Could not copy. Press and hold the code to copy it.')}});
+
+/* ---------------- identification ---------------- */
+function normCode(v){const s=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);return s.replace(/(.{4})(?=.)/g,'$1-')}
+function screenID(){const c=$('div',{class:'card'});c.appendChild(T('h1',{},'Find your journey'));
+ c.appendChild(T('p',{style:'font-size:17px'},'If you did Stop 1, enter your journey code. It looks like ABCD-1234-EFGH-5678 and is on your Stop 1 ticket.'));
+ const lb=$('label',{class:'q',for:'codein'},'Your journey code');const inp=$('input',{type:'text',id:'codein',autocomplete:'off',autocapitalize:'characters',spellcheck:'false',inputmode:'text',maxlength:'19',placeholder:'ABCD-1234-EFGH-5678'});inp.value=IDMSG.code||'';inp.oninput=()=>{const p=inp.selectionStart===inp.value.length;inp.value=normCode(inp.value)};
+ const err=T('p',{class:'soft',role:'alert',style:'color:#A8480F;margin:0'},IDMSG.err||'');
+ const find=$('button',{class:'btn main',type:'button',id:'findbtn'},BUSY?'Looking…':'Find my journey');find.disabled=BUSY;find.onclick=async()=>{const v=normCode(inp.value);if(!CODE_RE.test(v)){IDMSG={code:inp.value,err:ERR.code_invalid};render();return}BUSY=true;IDMSG={code:v,err:''};render();try{const r=await rpc('stop2_context',{p_code:v});BUSY=false;CODE=v;store.set(JKEY,CODE);CTX=r;IDMSG='';applyContext()}catch(e){BUSY=false;IDMSG={code:v,err:errText(e)};render()}};
+ const skip=$('button',{class:'btn',type:'button'},BUSY?'Please wait…':'I did not do Stop 1');skip.disabled=BUSY;skip.onclick=async()=>{BUSY=true;IDMSG='';render();try{const r=await rpc('start_journey',{p_invite:INVITE,p_notice_version:NOTICE});CODE=r.code;store.set(JKEY,CODE);CTX=await rpc('stop2_context',{p_code:CODE});BUSY=false;applyContext()}catch(e){BUSY=false;IDMSG={code:'',err:errText(e)};render()}};
+ c.appendChild(lb);c.appendChild(inp);c.appendChild(err);c.appendChild(find);c.appendChild(T('p',{class:'soft',style:'margin:6px 0 0'},'No Stop 1 code? You can still take part. We’ll make you a new code. There will be no Stop 1 answers to compare with.'));c.appendChild(skip);c.appendChild($('button',{class:'link',type:'button',on:{click:notice}},'How we use your answers'));return [c]}
+function screenMsg(h,p,retry){const c=$('div',{class:'card'});c.appendChild(T('h1',{},h));c.appendChild(T('p',{style:'font-size:17px'},p));if(retry)c.appendChild($('button',{class:'btn main',type:'button',on:{click:retry}},'Try again'));return [c]}
+
+/* ---------------- loading, resume and routing ---------------- */
+function fromServer(st){const o={};if(st.conf)o.conf=st.conf;if(st.q2)o.q2=(st.q2.sel||[])[0];if(st.q3)o.q3=st.q3.sel||[];if(st.q4)o.q4=st.q4.sel||[];if(st.q3t)o.q3t=st.q3t;['q5','q5t','q6','q6t','q7','q8a','q8at','q8b','q8bt','q8c'].forEach(k=>{if(st[k]!==undefined&&st[k]!==null)o[k]=st[k]});if(st.started_at)o.started_at=st.started_at;o.asr={q2:Object.assign({},st.q2,{}),q3:st.q3,q4:st.q4};return o}
+async function loadContext(force){VIEW='load';render();
+ try{CTX=await rpc('stop2_context',{p_code:CODE})}
+ catch(e){if(e.message==='code_unknown'||e.message==='code_invalid'){store.del(JKEY);CODE=null;IDMSG={code:'',err:ERR.code_unknown};VIEW='id';render();return}VIEW='err';ERRMSG=errText(e);render();return}
+ applyContext(force)}
+function applyContext(){const st=CTX&&CTX.stop2,d=CODE?store.get(DKEY()):null;S=fresh();
+ if(!CTX.open){VIEW='closed';render();return}
+ if(st&&st.completed){Object.assign(S,fromServer(st));S.assessed=true;S.completed=true;S.step=STEPS.indexOf('done');store.del(DKEY())}
+ else if(st&&st.q2){Object.assign(S,d||{},fromServer(st));S.assessed=true;S.completed=false;if(S.step<STEPS.indexOf('review'))S.step=STEPS.indexOf('review')}
+ else if(d&&typeof d.step==='number'&&!d.completed&&!d.assessed){Object.assign(S,d)}
+ VIEW='flow';render();window.scrollTo(0,0);landed()}
+
+/* ---------------- render ---------------- */
+function dock(){const d=$('div',{class:'dock',id:'dock',role:'group','aria-label':'Step navigation'});
+ const bk=[...app.querySelectorAll('button.link')].find(b=>b.textContent==='Back');if(bk){bk.className='btn';bk.type='button';d.appendChild(bk)}
+ app.querySelectorAll('[data-dock]').forEach(b=>d.appendChild(b));
+ const m=app.querySelector('.btn.main');if(m&&m.closest('.dockless')===null)d.appendChild(m);
+ app.querySelectorAll('.row').forEach(r=>{if(!r.children.length)r.remove()});
+ if(!bk)d.setAttribute('aria-label','Actions');if(d.children.length)app.appendChild(d)}
+function render(){app.innerHTML='';let body;
+ if(!INVITE)body=screenMsg('This link is not complete','Ask your facilitator for the Stop 2 link or QR code. It is unique to your session.');
+ else if(VIEW==='load')body=screenMsg('Finding your journey…','One moment.');
+ else if(VIEW==='err')body=screenMsg('We could not load Stop 2',ERRMSG,()=>loadContext());
+ else if(VIEW==='closed')body=screenMsg('This journey is closed','Let your facilitator know if you think this is a mistake.');
+ else if(VIEW==='id')body=screenID();
+ else body=SCREENS[STEPS[S.step]]();
+ [].concat(head(),body).forEach(e=>e&&app.appendChild(e));dock()}
+async function boot(){if(!INVITE){render();return}if(!CODE){VIEW='id';render();return}await loadContext()}
+boot();
+
+</script>
+</body>
+</html>
