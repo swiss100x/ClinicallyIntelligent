@@ -193,7 +193,7 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   <div class="lead">
     <div class="l-camp" hidden>
       <h2 class="camp">There’s a lot of AI talk.<em>Let’s make sense of it.</em></h2>
-      <p class="sub camp-sub"><b>Written by a practising occupational therapist.</b> One useful idea every Wednesday, in plain English.</p>
+      <p class="sub camp-sub"><b>Written by a practising occupational therapist.</b> One useful idea in every issue, in plain English.</p>
     </div>
     <div class="l-norm">
     <h2>The publication.</h2>
@@ -320,7 +320,7 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
     out.innerHTML='<figure>'+cover+'</figure><div class="txt"><p class="meta">'+meta+'</p><h3></h3>'+(item.subtitle?'<p class="dek"></p>':'')+(item.idea?'<dl class="three"><div><dt>The idea</dt><dd></dd></div><div><dt>Try this</dt><dd></dd></div><div><dt>Watch out for</dt><dd></dd></div></dl>':'')+
       '<p><a class="btn" href="'+(esc(item.url)||PUB)+'">'+(guide?'Open the guide':(specific(item.url)?'Read this issue':'Read on the publication'))+'</a>'+(item.id!==latest.id?'<button class="back" type="button">Back to the latest</button>':'')+'</p></div>';
     if(animate && !guide && !joined()){ var sl=document.createElement('form'); sl.className='slip2'; sl.setAttribute('data-join','slip'); sl.noValidate=true;
-      sl.innerHTML='<p class="jq">Want the next one? It lands on Wednesday.</p><div class="jrow"><input type="email" inputmode="email" autocomplete="email" placeholder="you@youremail.com" aria-label="Email address" required><button class="jbtn" type="submit">Subscribe free</button></div><p class="jmsg" role="status" aria-live="polite"></p>';
+      sl.innerHTML='<p class="jq">Want the next one? It’ll come straight to your inbox.</p><div class="jrow"><input type="email" inputmode="email" autocomplete="email" placeholder="you@youremail.com" aria-label="Email address" required><button class="jbtn" type="submit">Subscribe free</button></div><p class="jmsg" role="status" aria-live="polite"></p>';
       out.querySelector('.txt').appendChild(sl); }
     out.querySelector('h3').textContent=item.title;
     var fb=out.querySelector('.cover-fallback b'); if(fb) fb.textContent=item.title;
