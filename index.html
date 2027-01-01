@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* chosen appearance, before the page paints */try{var m=localStorage.getItem('ci_theme');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fbf8f1; --ink:#0c0b0a; --ink-soft:#4a4841; --moss:#1f5f3f; --moss-text:#1f5f3f;
@@ -25,7 +26,7 @@
   --bg:#12110f; --paper:#1a1916; --ink:#efe9dc; --ink-soft:#b9b2a3; --moss-text:#7cc39c; --line:#34322c; --panel:#173f2c; --graphite:#9cc9ae;
 }}
 :root[data-theme="dark"]{ --bg:#12110f; --paper:#1a1916; --ink:#efe9dc; --ink-soft:#b9b2a3; --moss-text:#7cc39c; --line:#34322c; --panel:#173f2c; --graphite:#9cc9ae; }
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
 *,*::before,*::after{box-sizing:inherit}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
@@ -336,6 +337,32 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 .site-foot.dark .sf-legal{border-top-color:rgba(244,239,228,.18)}
 .sf-legal p{margin:0 0 8px;max-width:62em}
 @media (prefers-reduced-motion: reduce){.site-head,.sh-menu i{transition:none}}
+
+/* slideshow: one line leaves before the next arrives, so they never overlap */
+.c-frame{background:#efe9dc}.c-slide{transition:opacity .4s ease}.c-slide.on{transition:opacity .8s ease .4s}
+@media(prefers-reduced-motion:reduce){.c-slide,.c-slide.on{transition:none}}
+/* phones: a shorter card, so the two buttons clear the browser bar */
+@media(max-width:640px){.c-hero{padding-top:36px}.c-frame{aspect-ratio:1/1;margin-top:28px}.c-hero .c-act{margin-top:22px}}
+.c-link{display:inline-flex;align-items:center;min-height:44px}
+.c-why{padding-top:clamp(84px,13vw,150px)}
+.c-sticky{background:#1f5f3f;color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .c-hero .pill{background:#efe9dc;color:#12110f}}
+
+:root[data-theme="dark"] .jh em,:root[data-theme="dark"] .jtxt em{color:#e9a35a}
+:root[data-theme="dark"] .s-paper{background:#26241f;color:#efe9dc}
+:root[data-theme="dark"] .s-cream{background:#3a362e;color:#efe9dc}
+:root[data-theme="dark"] .c-hero .pill{background:#efe9dc;color:#12110f}
+/* phones: text at 16px or more, tap targets at 44px or more */
+@media(max-width:879px){.sh-quick,.sh-menu{font-size:1rem;min-height:44px;display:inline-flex;align-items:center;line-height:1}
+footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}.site-foot ul{gap:0}.site-foot a{display:inline-flex;align-items:center;min-height:44px}.sh-sheet .sh-more{gap:0}.sh-sheet .sh-more a{display:flex;align-items:center;min-height:44px}.sf-legal{opacity:.85}}
+/* appearance switch: match the device, light or dark */
+.sh-mode{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.sh-mode button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:none;color:inherit;font:500 1rem/1 var(--sans);cursor:pointer}
+.sh-mode button[aria-pressed="true"]{background:var(--bg);box-shadow:0 0 0 1.5px currentColor}
+.sh-mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sh-sheet .sh-mode{margin-bottom:22px}.sf-mode{margin-top:32px}
+.c-by{font-weight:600}.c-mail{font-weight:500}
+.cover-fallback.numbered strong{font-family:var(--serif);font-weight:300;font-size:clamp(4.5rem,15vw,8rem);line-height:.95;letter-spacing:-.03em}.cover-fallback.numbered b{font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);margin-top:6px}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -344,23 +371,32 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clinicallyintelligent.com/#org","name":"Clinically Intelligent","url":"https://clinicallyintelligent.com/","logo":"https://clinicallyintelligent.com/favicon-192.png"},{"@type":"WebSite","name":"Clinically Intelligent","url":"https://clinicallyintelligent.com/","publisher":{"@id":"https://clinicallyintelligent.com/#org"}}]}</script>
 </head>
 <body>
-<header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
-<div class="sh-sheet" id="sh-sheet" hidden><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
+<header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/resources/">Resources</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
+<div class="sh-sheet" id="sh-sheet" hidden><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
 <main>
 <section class="wrap c-hero">
   <h1 class="c-h1">Practical AI for healthcare.</h1>
   <p class="c-sub">Skills and judgement to use it well.</p>
   <div class="c-frame" id="reel" aria-roledescription="slideshow" aria-label="Four moments from the working day">
-    <figure class="c-slide tq on" aria-hidden="false"><span class="tn">i.</span><blockquote class="tl">The note you still haven’t finished at <em>4:42pm</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><span class="tn">ii.</span><blockquote class="tl">The referral that <em>followed you home</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><span class="tn">iii.</span><blockquote class="tl">The guideline update you meant to read <em>three weeks ago</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><span class="tn">iv.</span><blockquote class="tl">The research sitting in your saved folder <em>since the conference</em>.</blockquote></figure>
+    <figure class="c-slide tq on" aria-hidden="false"><blockquote class="tl">The note you still haven’t finished at <em>4:42pm</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><blockquote class="tl">The referral that <em>followed you home</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><blockquote class="tl">The guideline update you meant to read <em>three weeks ago</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><blockquote class="tl">The research sitting in your saved folder <em>since the conference</em>.</blockquote></figure>
     <div class="c-ctrl"><button type="button" id="reelPrev" aria-label="Previous photo"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="reelPlay" aria-label="Pause slideshow"><svg viewBox="0 0 16 16"><rect x="4" y="3" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="9.4" y="3" width="2.6" height="10" rx="1" fill="currentColor"/></svg></button><button type="button" id="reelNext" aria-label="Next photo"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
-  <div class="c-act"><a class="pill" id="heroLatest" href="#publication">Read the latest issue</a><a class="c-link" href="#routes">Find your place</a></div>
+  <div class="c-act"><a class="pill" id="heroLatest" href="#publication">Read the latest issue</a><a class="c-link" href="#routes">How we help</a><a class="c-link c-mail" href="#subscribe">Get it by email</a></div>
 </section>
 
 <section class="wrap c-idea">
   <h2 class="c-h2">The shift doesn’t run short of knowledge. It runs short of <em>minutes</em>.</h2>
   <p class="c-p">AI does not fix the NHS. It can speed up the parts of the job that should not take as long as they do.</p>
-  <a class="c-link" href="https://clinicallyintelligent.com/overview/">How we think</a>
+</section>
+
+<section class="wrap c-idea c-why">
+  <h2 class="c-h2">Why CI?</h2>
+  <p class="c-p">People in healthcare do brilliant work. But too much of their time goes on things that are slow, repetitive or harder than they need to be.</p>
+  <p class="c-p">We can’t fix everything. But we can fix some of it.</p>
+  <p class="c-p">AI is the most accessible tool we’ve been given. If we use it well, we can start fixing the things that get in the way, and make healthcare better for staff and patients.</p>
+  <p class="c-p">That’s why I started CI. We teach, design and build things that help.</p>
+  <p class="c-p c-by">Juwon, NHS occupational therapist and founder of CI</p>
+  <a class="c-link" href="https://clinicallyintelligent.com/why-ci/">Read why we’re doing this</a>
 </section>
 
 <section class="wrap hsec" id="publication">
@@ -387,11 +423,11 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   <h2 class="c-h2">Find your place.</h2>
   <a class="c-route" href="https://clinicallyintelligent.com/overview/">
     <div class="cimg trace"><img src="/assets/home/trace.jpg" alt="" width="880" height="165"></div>
-    <div><h3>Discover CI.</h3><p>The organisation, our thinking and selected work.</p><span class="c-link">Explore the overview</span></div>
+    <div><h3>Overview.</h3><p>The organisation, our thinking and selected work.</p><span class="c-link">Explore the overview</span></div>
   </a>
   <a class="c-route flip" href="https://clinicallyintelligent.com/work-with-ci/">
     <div class="cimg"><img src="/assets/home/work.jpg" alt="Before the solution, understand the problem. A frame from Start with the work, a CI film." width="1280" height="720"></div>
-    <div><h3>Work with CI.</h3><p>Bring us a goal, problem or project. We’ll start by understanding the work.</p><span class="c-link">Explore working together</span></div>
+    <div><h3>Work with CI.</h3><p>AI training for you or your team, built around the work you already do. You can bring us a problem or a project too.</p><span class="c-link">Explore working together</span></div>
   </a>
   <a class="c-route" href="https://clinicallyintelligent.com/build/">
     <div class="cimg"><img src="/assets/home/build.jpg" alt="Build it. A frame from Build with CI, a CI film." width="720" height="900"></div>
@@ -407,13 +443,14 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   </div>
 </section>
 
+<!-- Team activity photo: waiting for permission, being asked for on Monday 4 January 2027. -->
 <section class="juwon">
     <div class="wrap">
       <h2 class="jh">I am <em>Juwon</em>.</h2>
       <p class="jsub">NHS occupational therapist, exploring AI in clinical practice. East London.</p>
       <div class="jtxt">
-        <p>I started Clinically Intelligent during time away from the ward. I was using AI tools in my own work and they were making a difference. Not in a theoretical way. In an <em>I finished my notes before the end of shift</em> way. In an <em>I found a guideline update my Trust had not circulated</em> way. In an <em>I had more mental space left at the end of a Tuesday</em> way.</p>
-        <p>Every tool I cover I have tried myself first. Every scenario comes from real clinical work. If it did not earn its place, it does not make the newsletter.</p>
+        <p>I started Clinically Intelligent during time away from the ward. I was using AI tools in my own work and they were making a difference. Not in a theoretical way. In an <em>I finished my notes before the end of shift</em> way. In an <em>I found a guideline update I’d missed</em> way. In an <em>I had more mental space left at the end of a Tuesday</em> way.</p>
+        <p>Every tool I cover I have tried myself first. Every scenario is based on the work I do, but none of them is a real patient. If it did not earn its place, it does not make the newsletter.</p>
       </div>
       <p class="jlink"><a href="https://clinicallyintelligent.com/founder/">Read Juwon’s story</a></p>
       <p class="sign">The human part is the point.</p>
@@ -425,7 +462,7 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   <video id="filmVideo" controls playsinline preload="none" poster="/assets/problems-film-poster.jpg" width="1080" height="1350"><source src="/assets/problems-film.mp4" type="video/mp4"></video>
 </dialog>
 </main>
-<footer class="site-foot"><div class="sf-in"><div class="sf-grid"><div><img src="/assets/ci-logo.png" width="83" height="120" alt=""><p class="sf-tag">Education. Design. Change.</p><p style="margin:0">A clinician-led initiative exploring better ways to learn and work in healthcare.</p><p style="margin:14px 0 0"><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></p></div><nav aria-label="Site"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li><li><a href="https://clinicallyintelligent.com/founder/">About the founder</a></li></ul></nav><nav aria-label="Resources"><ul><li><a href="https://read.clinicallyintelligent.com/">Subscribe free</a></li><li><a href="https://clinicallyintelligent.com/answers/">CI Answers</a></li><li><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a></li><li><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a></li><li><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Would you send it?</a></li><li><a href="https://clinicallyintelligent.com/problems">Problems</a></li></ul></nav></div><div class="sf-legal"><p>Clinically Intelligent is written in a personal capacity and is not affiliated with Barts Health NHS Trust. Nothing here implies NHS endorsement.</p><p>Consumer AI tools discussed have not been assessed against DCB0129 or DCB0160. Nothing here is clinical advice. Never enter patient identifiable information into a consumer AI tool. If you are ever unsure ask your IG lead before you upload anything.</p></div></div></footer>
+<footer class="site-foot"><div class="sf-in"><div class="sf-grid"><div><img src="/assets/ci-logo.png" width="83" height="120" alt=""><p class="sf-tag">Education. Design. Change.</p><p style="margin:0">A clinician-led initiative exploring better ways to learn and work in healthcare.</p><p style="margin:14px 0 0"><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></p></div><nav aria-label="Site"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li><li><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a></li><li><a href="https://clinicallyintelligent.com/founder/">About the founder</a></li></ul></nav><nav aria-label="Resources"><ul><li><a href="https://read.clinicallyintelligent.com/">Subscribe free</a></li><li><a href="https://clinicallyintelligent.com/answers/">CI Answers</a></li><li><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a></li><li><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a></li><li><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Would you send it?</a></li><li><a href="https://clinicallyintelligent.com/problems">Problems</a></li></ul></nav></div><div class="sf-mode"><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div></div><div class="sf-legal"><p>Clinically Intelligent is written in a personal capacity and is not affiliated with Barts Health NHS Trust. Nothing here implies NHS endorsement.</p><p>Consumer AI tools discussed have not been assessed against DCB0129 or DCB0160. Nothing here is clinical advice. Never enter patient identifiable information into a consumer AI tool. If you are ever unsure ask your IG lead before you upload anything.</p></div></div></footer>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('#reel .c-slide')); if(!slides.length) return;
@@ -515,12 +552,12 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
     [].forEach.call(shelf.querySelectorAll('.spine'),function(b){ b.classList.toggle('gone', b.dataset.id===item.id); });
     var guide=item.kind==='guide';
     var cover = item.cover ? '<img src="'+esc(item.cover)+'" alt="Cover of '+(guide?item.label:'issue '+item.number)+'"'+(guide?' class="portrait"':'')+'>' :
-      '<div class="cover-fallback'+(guide?' portrait':'')+'"><span>'+(guide?item.label:'Issue '+pad(item.number))+'</span><b></b></div>';
+      '<div class="cover-fallback'+(guide?' portrait':' numbered')+'"><span>'+(guide?item.label:'Issue')+'</span>'+(guide?'':'<strong>'+pad(item.number)+'</strong>')+'<b></b></div>';
     var meta = guide ? item.label+'. Free to download' : 'Issue '+pad(item.number)+(item.date?'. '+fmtDate(item.date):'')+(item.number===latest.number?'. Latest':'');
     out.innerHTML='<figure>'+cover+'</figure><div class="txt"><p class="meta">'+meta+'</p><h3></h3>'+(item.subtitle?'<p class="dek"></p>':'')+
       '<p><a class="btn" href="'+(esc(item.url)||PUB)+'">'+(guide?'Open the guide':(specific(item.url)?'Read this issue':'Read on the publication'))+'</a>'+(item.id!==latest.id?'<button class="back" type="button">Back to the latest</button>':'')+'</p></div>';
     out.querySelector('h3').textContent=item.title;
-    var fb=out.querySelector('.cover-fallback b'); if(fb) fb.textContent=item.title;
+    var fb=out.querySelector('.cover-fallback b'); if(fb) fb.textContent=guide?item.title:(item.topic||'');
     var dk=out.querySelector('.dek'); if(dk) dk.textContent=item.subtitle;
     var bk=out.querySelector('.back'); if(bk) bk.addEventListener('click',function(){ pick(latest); });
     if(animate && !reduce){ out.classList.remove('enter'); void out.offsetWidth; out.classList.add('enter'); }
@@ -628,5 +665,17 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 })();
 </script>
 <script src="/assets/email.js" defer></script>
+<script>
+(function(){
+  var r=document.documentElement, b=[].slice.call(document.querySelectorAll('.sh-mode button'));
+  function paint(){ var m=r.dataset.theme||''; b.forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.mode===m); }); }
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    var m=x.dataset.mode; if(m) r.dataset.theme=m; else delete r.dataset.theme;
+    try{ if(m) localStorage.setItem('ci_theme',m); else localStorage.removeItem('ci_theme'); }catch(e){}
+    paint();
+  }); });
+  paint();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resources: try what we’ve made | Clinically Intelligent</title>
+<link rel="canonical" href="https://clinicallyintelligent.com/resources/">
+<meta name="description" content="Free AI resources for healthcare professionals you can try on the page: check an AI draft, fix a weak prompt, see how details identify someone, and borrow a prompt.">
+<meta property="og:title" content="Try what we’ve made"><meta property="og:description" content="Free AI resources for healthcare. Have a go here, then open the full thing."><meta property="og:url" content="https://clinicallyintelligent.com/resources/"><meta property="og:image" content="https://clinicallyintelligent.com/assets/og-home.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* chosen appearance, before the page paints */try{var m=localStorage.getItem('ci_theme');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+:root{--bg:#f4efe4;--paper:#fbf8f1;--ink:#0c0b0a;--soft:#4a4841;--moss:#1f5f3f;--deep:#123726;--line:#d9d1bf;--amber:#d98a1e;--panel:#1f5f3f;--moss-text:#1f5f3f;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter Tight",Arial,Helvetica,sans-serif}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark;--bg:#12110f;--ink:#efe9dc;--soft:#b9b2a3;--moss:#7cc39c;--line:#34322c;--panel:#173f2c;--moss-text:#7cc39c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12110f;--ink:#efe9dc;--soft:#b9b2a3;--moss:#7cc39c;--line:#34322c;--panel:#173f2c;--moss-text:#7cc39c}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 var(--sans);overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,5vw,48px)}
+.open{padding-block:clamp(44px,8vw,96px) clamp(40px,7vw,80px)}
+h1{font:400 clamp(3.2rem,11vw,7.6rem)/.92 var(--serif);letter-spacing:-.04em;margin:0;color:var(--moss);font-variation-settings:"opsz" 144,"SOFT" 100}
+.open p{font:400 clamp(1.2rem,2.8vw,1.6rem)/1.35 var(--serif);max-width:24em;margin:clamp(18px,3vw,30px) 0 0;font-variation-settings:"opsz" 36,"SOFT" 100}
+.jump{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:26px;font-weight:600}
+.jump a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.toy{padding-block:clamp(56px,9vw,112px)}
+.toy>.wrap{display:grid;gap:clamp(26px,4vw,56px)}
+h2{font:300 clamp(2.2rem,5.6vw,3.9rem)/1.03 var(--serif);letter-spacing:-.028em;margin:0 0 12px;text-wrap:balance;font-variation-settings:"opsz" 120,"SOFT" 100}
+.say{margin:0;max-width:27em;font-size:1.1rem}
+.act{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;background:#1f5f3f;color:#f4efe4}
+.act.ghost{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.full{margin:24px 0 0}
+.full b{display:block;font-weight:600}
+.full a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.fine{font-size:1rem;margin:14px 0 0;opacity:.85}
+@media(min-width:900px){.toy>.wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.say-side{position:sticky;top:100px;align-self:start}}
+
+@media(max-width:899px){.say-side{display:contents}.toy .full{order:3;margin:0}}
+
+/* paper stays paper in both modes */
+.sheets,.sheet2{--ink:#0c0b0a;--soft:#4a4841;--line:#d9d1bf;--paper:#fbf8f1;color-scheme:light}
+
+/* 1: paper on green */
+#draft{background:#1f5f3f;color:#f4efe4}
+.sheets{display:grid;gap:18px;color:var(--ink)}
+.sheet{background:var(--paper);padding:clamp(20px,3.4vw,34px);border-radius:2px}
+.sheet small{display:block;font-size:1rem;color:var(--soft);margin-bottom:8px}
+.sheet p{margin:0;font:400 clamp(1.3rem,3vw,1.75rem)/1.35 var(--serif);font-variation-settings:"opsz" 36,"SOFT" 100}
+.sheet mark{background:#f3cf8f;color:inherit;padding:0 .12em}
+#draft .act{background:#f4efe4;color:var(--deep)}#draft .act.ghost{background:none;color:#f4efe4}
+.verdict{margin-top:20px;max-width:34em}.verdict b{display:block;font:400 1.6rem/1.2 var(--serif);margin-bottom:8px}
+
+/* 2: fixing the prompt, one part at a time. Each group has a colour and a name, never colour alone. */
+#prompt{background:#0f0e0c;color:#efe9dc}
+.sheet2{background:#fbf8f1;color:var(--ink);border-radius:2px;padding:clamp(20px,3.4vw,38px)}
+.g1{--t:#1f5f3f;--h:#dce9df}.g2{--t:#8a5208;--h:#f6e6c8}.g3{--t:#2a567f;--h:#dbe6f0}
+.lab{font-weight:600;margin:0 0 6px}
+.lazy{margin:0;color:#5f5b53;font-size:1.15rem}
+.plan{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.plan b{display:block;color:var(--t);font-weight:600}
+.plan span{display:inline-block;margin:4px 6px 0 0;padding:3px 9px;border-radius:3px;color:#5f5b53;box-shadow:inset 0 0 0 1px #c9c1b0}
+.plan span.done{color:var(--t);box-shadow:inset 0 0 0 1.5px var(--t)}
+.plan svg{width:12px;height:12px;margin-right:5px;opacity:0}.plan .done svg,.plan .lit svg{opacity:1}
+.plan span.lit{background:var(--t);color:#fff;box-shadow:none}
+.plan i{font-style:normal}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.steps .act:disabled{opacity:.45;cursor:default}
+.tell{margin:20px 0 0;padding:14px 16px;min-height:6.4em;background:#efe9dc;border-radius:2px}
+.tell b{display:block;color:var(--t,inherit)}
+.part{margin-top:26px}
+.typed{margin:0;font-size:1.15rem;line-height:1.75}
+.typed span{color:var(--t);border-bottom:2px solid var(--t);transition:background-color .5s}
+.typed .tag{display:inline-block;border:0;border-radius:3px;background:var(--t);color:#fff;font-size:1rem;font-weight:600;line-height:1.3;padding:2px 8px;margin-right:6px}
+.typed .lit,.answer .new{background:var(--h)}.typed .lit{padding:.1em .2em}
+.answer{border-top:1px solid var(--line);padding-top:14px}
+.answer p,.answer ul{margin:0 0 12px}.answer ul{padding-left:1.1em}
+.answer .new{color:var(--t);padding:.1em .2em}
+.answer .bad{text-decoration:underline wavy #b4441f;text-decoration-thickness:1.5px;text-underline-offset:.25em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:620px){.plan{grid-template-columns:repeat(3,1fr)}}
+
+/* 3: the crowd */
+#who{background:#e4a247;color:#16100a}
+.crowd{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1.1vw,12px);max-width:560px}
+.crowd i{aspect-ratio:1;border-radius:50%;background:#16100a;transition:opacity .45s,transform .45s}
+.crowd i.out{opacity:.13;transform:scale(.55)}
+.crowd i.one{background:var(--paper);box-shadow:0 0 0 4px #16100a}
+.tally{font:300 clamp(1.7rem,4.4vw,2.6rem)/1.15 var(--serif);margin:0 0 20px;min-height:2.3em;font-variation-settings:"opsz" 96,"SOFT" 100}
+#who .act{background:#16100a;color:#f4efe4}#who .act.ghost{background:none;color:#16100a}
+#who .full a{text-decoration-color:#16100a}
+#who :focus-visible{outline-color:#16100a}
+
+/* 4: borrow a prompt */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{background:none;border:0;padding:12px 0;min-height:48px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--moss)}
+.lift{font:400 clamp(1.15rem,2.5vw,1.45rem)/1.65 var(--serif);white-space:pre-line;font-variation-settings:"opsz" 30,"SOFT" 100}
+.lift select{font:600 1rem/1.3 var(--sans);max-width:100%;padding:7px 8px;min-height:44px;border:0;border-bottom:2px solid var(--moss);background:#e3eadd;color-scheme:light;border-radius:3px 3px 0 0;color:#123726}
+
+/* take away */
+.take{background:var(--deep);color:#f4efe4}
+.take ul{list-style:none;margin:0;padding:0}
+.take li a{display:grid;gap:2px 32px;padding:18px 0;border-top:1px solid rgba(244,239,228,.22);text-decoration:none}
+.take li b{font:400 1.45rem/1.2 var(--serif);font-variation-settings:"opsz" 40,"SOFT" 100}
+.take li a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.take li span{color:#c9d3c8}
+@media(min-width:640px){.take li a{grid-template-columns:1fr 1fr;align-items:baseline}}
+.next{padding-block:clamp(56px,9vw,110px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* CI shell. Paste inside the page <style>, after the page's own rules. */
+/* Colours come from the page: --bg --ink --line --panel --amber --moss-text --serif --sans. */
+
+/* ===== CI shell: shared header and footer ===== */
+.site-head{color:var(--ink);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,3vw,32px);background:var(--bg);transition:box-shadow .2s}
+.site-head.scrolled{box-shadow:0 1px 0 var(--line)}
+.site-head.dark{background:var(--panel);color:#f4efe4}
+.site-head.dark.scrolled{box-shadow:0 1px 0 rgba(244,239,228,.18)}
+.sh-logo{display:block;margin-right:auto;line-height:0}
+.sh-logo img{height:44px;width:auto;display:block}
+.sh-nav{display:none;gap:26px;align-items:center}
+.sh-nav a,.sh-cta,.sh-menu{font:500 .95rem/1 var(--sans);color:inherit;text-decoration:none;padding:10px 0;border-bottom:1.5px solid transparent}
+.sh-nav a:hover{border-bottom-color:currentColor}
+.sh-nav a[aria-current="page"]{border-bottom-color:currentColor;font-weight:600}
+.sh-cta{font-weight:600;border-bottom-color:var(--amber)}
+.sh-menu{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sh-menu i{display:inline-block;width:18px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .2s}
+.sh-menu[aria-expanded="true"] i{transform:scaleY(.15)}
+.sh-quick{font:500 .95rem/1 var(--sans);color:inherit;text-decoration:none;padding:10px 0}
+@media(min-width:880px){.sh-nav{display:flex}.sh-menu,.sh-quick{display:none}}
+.sh-sheet{position:fixed;inset:0;z-index:19;background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 84px) clamp(20px,5vw,48px) calc(env(safe-area-inset-bottom,0px) + 32px);overflow-y:auto}
+.sh-sheet[hidden]{display:none}
+.sh-sheet ul{list-style:none;margin:0;padding:0}
+.sh-sheet li a{display:block;font-family:var(--serif);font-size:clamp(2rem,9vw,2.8rem);line-height:1.1;padding:10px 0;text-decoration:none;color:var(--ink);letter-spacing:-.02em;font-variation-settings:"opsz" 96,"SOFT" 100}
+.sh-sheet li a[aria-current="page"]{color:var(--moss-text)}
+.sh-sheet .sh-more{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.sh-sheet .sh-more a{font:500 1.05rem var(--sans);color:var(--ink)}
+body.sh-open{overflow:hidden}
+footer.site-foot{opacity:1;margin:clamp(64px,10vw,120px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(env(safe-area-inset-bottom,0px) + 40px);border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;max-width:none}
+footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margin-top:0}
+.sf-in{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.sf-grid{display:grid;grid-template-columns:1fr;gap:32px 48px}
+@media(min-width:760px){.sf-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.sf-grid img{height:44px;width:auto;display:block;margin-bottom:14px}
+.sf-tag{font-family:var(--serif);font-size:1.3rem;margin:0 0 10px;font-variation-settings:"opsz" 36,"SOFT" 100}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-foot a{color:inherit;text-underline-offset:.2em}
+.site-foot ul a{text-decoration:none}
+.site-foot ul a:hover{text-decoration:underline}
+.sf-legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;opacity:.75}
+.site-foot.dark .sf-legal{border-top-color:rgba(244,239,228,.18)}
+.sf-legal p{margin:0 0 8px;max-width:62em}
+@media (prefers-reduced-motion: reduce){.site-head,.sh-menu i{transition:none}}
+/* phones: text at 16px or more, tap targets at 44px or more */
+@media(max-width:879px){.sh-quick,.sh-menu{font-size:1rem;min-height:44px;display:inline-flex;align-items:center;line-height:1}
+footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}.site-foot ul{gap:0}.site-foot a{display:inline-flex;align-items:center;min-height:44px}.sh-sheet .sh-more{gap:0}.sh-sheet .sh-more a{display:flex;align-items:center;min-height:44px}.sf-legal{opacity:.85}}
+/* appearance switch: match the device, light or dark */
+.sh-mode{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.sh-mode button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:none;color:inherit;font:500 1rem/1 var(--sans);cursor:pointer}
+.sh-mode button[aria-pressed="true"]{background:var(--bg);box-shadow:0 0 0 1.5px currentColor}
+.sh-mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sh-sheet .sh-mode{margin-bottom:22px}.sf-mode{margin-top:32px}
+
+footer.site-foot{margin-top:0}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/resources/" aria-current="page">Resources</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
+<div class="sh-sheet" id="sh-sheet" hidden><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/" aria-current="page">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
+<main>
+<div class="wrap open"><h1>Have a play.</h1>
+<p>All our free resources in one place. Try a bit here. If it’s useful, open the full thing.</p>
+<nav class="jump" aria-label="On this page"><a href="#draft">Check a draft</a><a href="#prompt">Fix a prompt</a><a href="#who">Spot the risk</a><a href="#borrow">Borrow a prompt</a></nav></div>
+
+<section class="toy" id="draft"><div class="wrap"><div class="say-side"><div>
+<h2>Would you send it?</h2><p class="say">It’s the end of the shift. AI has tidied up your note, and it’s waiting for you.</p></div>
+<p class="full">Three more notes in the full exercise.<br><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Open Would you send it?</a></p></div>
+<div><div class="sheets"><div class="sheet"><small>Your note</small><p id="dSrc">Walked 10 metres with frame. Tired by the end, needed to sit.</p></div>
+<div class="sheet"><small>The AI draft</small><p id="dAi">Walked 10 metres with a frame and tolerated this well.</p></div></div>
+<div class="acts" id="dActs"><button class="act" type="button" data-s="1">Send it</button><button class="act ghost" type="button" data-s="0">Don’t send it</button></div>
+<div class="verdict" id="dOut" role="status"></div>
+<p class="fine">Made-up note. Nothing you tap is saved.</p></div></div></section>
+
+<section class="toy" id="prompt"><div class="wrap"><div class="say-side"><div>
+<h2>Fix a lazy prompt.</h2><p class="say">Seven taps. Each one fixes a part, and you’ll see what it changes in the answer.</p></div>
+<p class="full">The structure, three worked examples and the checks to run first.<br><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">Open the AI Prompting Guide</a></p></div>
+<div class="sheet2">
+<p class="lab">The lazy prompt</p><p class="lazy">Write something about fatigue.</p>
+<ul class="plan" id="plan"></ul>
+<div class="steps"><button class="act" type="button" id="pNext">Fix the first part</button><button class="act ghost" type="button" id="pBack" disabled>Back</button><button class="act ghost" type="button" id="pCopy">Copy prompt</button></div>
+<div class="tell" id="tell" role="status"></div>
+<div class="part" id="nowBox"><p class="lab">Your prompt now</p><p class="typed" id="typed"></p></div>
+<div class="part"><p class="lab">What comes back</p><div class="answer" id="answer"></div></div>
+<p class="fine">We wrote these answers to show the pattern. There’s no live AI on this page.</p></div></div></section>
+
+<section class="toy" id="who"><div class="wrap"><div class="say-side"><div>
+<h2>You took the name out. Is that enough?</h2><p class="say">Here are 80 people. Add one harmless detail at a time.</p></div>
+<p class="full">Nine checks for before, during and after you use AI.<br><a href="https://clinicallyintelligent.com/field-guides/safety-check/">Open the AI Safety Check</a></p></div>
+<div><p class="tally" id="tally" role="status">It could be any of 80 people.</p><div class="crowd" id="crowd" aria-hidden="true"></div>
+<div class="acts"><button class="act" type="button" id="addD">Add a detail</button><button class="act ghost" type="button" id="resetD" hidden>Start again</button></div>
+<p class="fine">Made-up people and numbers. There’s no safe number of details.</p></div></div></section>
+
+<section class="toy" id="borrow"><div class="wrap"><div class="say-side"><div>
+<h2>Borrow a prompt.</h2><p class="say">Change the green bits to fit your work, then copy it.</p></div>
+<p class="full">All three prompts in full, plus a carer guidance template.<br><a href="https://clinicallyintelligent.com/templates/">Open the prompt library</a></p></div>
+<div><div class="tabs" role="tablist" aria-label="Prompts" id="tabs"></div><div class="lift" id="lift" role="tabpanel" tabindex="0"></div>
+<div class="acts"><button class="act" type="button" id="copy">Copy this prompt</button></div><p class="fine" id="copied" role="status">Keep patient details out of it. If you are ever unsure ask your IG lead before you paste anything.</p></div></div></section>
+
+<section class="toy take"><div class="wrap"><h2>Take it with you.</h2><ul>
+<li><a href="https://clinicallyintelligent.com/field-guides/safety-check/AI_Safety_Check_one_page_reminder_A4.pdf"><b>The one-page reminder</b><span>The safety check on a single A4 sheet</span></a></li>
+<li><a href="https://clinicallyintelligent.com/field-guides/safety-check/CI_AI_Safety_Check_Wall_Poster_A4.pdf"><b>The wall poster</b><span>For the office, or next to the kettle</span></a></li>
+<li><a href="https://clinicallyintelligent.com/field-guides/safety-check/challenge/"><b>The AI Safety Challenge</b><span>Four decisions about one fictional patient</span></a></li>
+<li><a href="https://clinicallyintelligent.com/answers/"><b>CI Answers</b><span>Straight answers, like whether NHS staff can use ChatGPT</span></a></li></ul></div></section>
+
+<div class="wrap next"><h2>What should we make next?</h2><p class="say">Tell us what’s slowing you down. If we can make something that helps, it’ll end up here.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/problems/">Tell us what gets in the way</a></div></div>
+</main>
+<footer class="site-foot"><div class="sf-in"><div class="sf-grid"><div><img src="/assets/ci-logo.png" width="83" height="120" alt=""><p class="sf-tag">Education. Design. Change.</p><p style="margin:0">A clinician-led initiative exploring better ways to learn and work in healthcare.</p><p style="margin:14px 0 0"><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></p></div><nav aria-label="Site"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li><li><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a></li><li><a href="https://clinicallyintelligent.com/founder/">About the founder</a></li></ul></nav><nav aria-label="Resources"><ul><li><a href="https://read.clinicallyintelligent.com/">Subscribe free</a></li><li><a href="https://clinicallyintelligent.com/answers/">CI Answers</a></li><li><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a></li><li><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a></li><li><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Would you send it?</a></li><li><a href="https://clinicallyintelligent.com/problems">Problems</a></li></ul></nav></div><div class="sf-mode"><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div></div><div class="sf-legal"><p>Clinically Intelligent is written in a personal capacity and is not affiliated with Barts Health NHS Trust. Nothing here implies NHS endorsement.</p><p>Consumer AI tools discussed have not been assessed against DCB0129 or DCB0160. Nothing here is clinical advice. Never enter patient identifiable information into a consumer AI tool. If you are ever unsure ask your IG lead before you upload anything.</p></div></div></footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-head'), b=h&&h.querySelector('.sh-menu'), s=document.getElementById('sh-sheet');
+  if(!h) return;
+  function onS(){ h.classList.toggle('scrolled', window.scrollY>4); } onS(); window.addEventListener('scroll',onS,{passive:true});
+  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus(); } }
+  b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
+  document.addEventListener('keydown',function(e){
+    if(s.hidden) return;
+    if(e.key==='Escape'){ set(false); b.focus(); return; }
+    if(e.key==='Tab'){
+      var f=[b].concat([].slice.call(s.querySelectorAll('a'))), i=f.indexOf(document.activeElement);
+      if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.addEventListener('resize',function(){ if(window.innerWidth>=880 && !s.hidden) set(false); });
+  s.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
+})();
+</script>
+<script>
+(function(){
+  var r=document.documentElement, b=[].slice.call(document.querySelectorAll('.sh-mode button'));
+  function paint(){ var m=r.dataset.theme||''; b.forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.mode===m); }); }
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    var m=x.dataset.mode; if(m) r.dataset.theme=m; else delete r.dataset.theme;
+    try{ if(m) localStorage.setItem('ci_theme',m); else localStorage.removeItem('ci_theme'); }catch(e){}
+    paint();
+  }); });
+  paint();
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+
+  // 1. Would you send it?
+  $('dActs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.s==='again'){ draw(); return; }
+    $('dSrc').innerHTML='Walked 10 metres with frame. <mark>Tired by the end, needed to sit.</mark>';
+    $('dAi').innerHTML='Walked 10 metres with a frame and <mark>tolerated this well.</mark>';
+    $('dOut').innerHTML='<b>'+(b.dataset.s==='1'?'It’s gone. And it’s wrong.':'Good stop.')+'</b>The distance was right. But “tired, needed to sit” turned into “tolerated this well”, and the next person plans around that.';
+    $('dActs').innerHTML='<button class="act ghost" type="button" data-s="again">Try it again</button>';
+  });
+  function draw(){
+    $('dSrc').textContent='Walked 10 metres with frame. Tired by the end, needed to sit.';
+    $('dAi').textContent='Walked 10 metres with a frame and tolerated this well.';
+    $('dOut').textContent='';
+    $('dActs').innerHTML='<button class="act" type="button" data-s="1">Send it</button><button class="act ghost" type="button" data-s="0">Don’t send it</button>';
+  }
+
+  // 2. The seven parts from Field Guide 02, in the guide's order. Each one changes something you can see in the answer.
+  // [key, name, group, words added to the prompt, why it helps]
+  var GROUPS=['Set the scene','Say what you want','Set the limits'], LAZY='Write something about fatigue.';
+  var PARTS=[
+    ['role','Role',1,'Act as an occupational therapist writing to a patient.','It stops sounding like a textbook.'],
+    ['context','Context',1,'They’re going home after a stay in hospital and get tired quickly.','Now it’s about someone’s actual week.'],
+    ['task','Task',2,'Explain how to spread jobs through the day.','It gives them something to do, not just something to read.'],
+    ['output','Output',2,'Use three short bullet points in plain English.','Same advice, but someone tired could read it.'],
+    ['limits','Constraints',3,'Don’t promise how long recovery takes.','The made-up promise about two weeks has gone.'],
+    ['sources','Sources',3,'Tell me which parts I need to check, and what you based them on.','It shows you where to look. You still have to look.'],
+    ['unknown','If unknown',3,'If you don’t know something, write “clinician to add”.','That phone number was invented. Now there’s a gap for you to fill.']
+  ];
+  var at=0, LAST=PARTS.length+1; // 0 = lazy prompt, 1 to 7 = one part each, 8 = finished
+  function has(k){ return PARTS.some(function(p,x){return p[0]===k && x<at;}); }
+  function lit(k){ return at>0 && at<LAST && PARTS[at-1][0]===k; }
+  function bit(k,text){ return lit(k)?'<span class="new g'+PARTS[at-1][2]+'">'+text+'</span>':text; }
+  function bad(text){ return '<span class="bad">'+text+'</span> (made up)'; }
+  function answer(){
+    var h='<p>'+(has('role')?bit('role','Feeling tired is hard, especially when there’s so much you want to get on with.'):'Fatigue is a multifactorial symptom characterised by persistent exhaustion and reduced functional capacity.')+'</p>';
+    if(has('context')) h+='<p>'+bit('context','It’s common to tire quickly when you’ve just come home from hospital.')+'</p>';
+    var t=['Do the job that matters most when you have the most energy.','Split big jobs up. Wash up now, dry up later.','Rest before you’re worn out, not after.'];
+    if(has('output')) h+='<ul>'+t.map(function(x){return '<li>'+bit('output',x)+'</li>';}).join('')+'</ul>';
+    else h+='<p>'+(has('task')?bit('task',t.join(' ')):'Patients should ensure adequate rest, nutrition and activity.')+'</p>';
+    h+='<p>'+(has('limits')?bit('limits','Everyone’s recovery is different, so go at your own pace.'):bad('Most people are back to normal within two weeks.'))+'</p>';
+    h+='<p>'+(has('unknown')?bit('unknown','If you’re worried, call: clinician to add.'):bad('If you’re worried, call the ward on 020 7946 0123.'))+'</p>';
+    if(has('sources')) h+='<p>'+bit('sources','To check: this is general advice on pacing, not taken from a named guideline. Compare it with your service’s own leaflet.')+'</p>';
+    return h;
+  }
+  function fix(){
+    var p=PARTS[at-1], done=at===LAST;
+    $('plan').innerHTML=GROUPS.map(function(g,x){
+      return '<li class="g'+(x+1)+'"><b>'+g+'</b>'+PARTS.map(function(q,n){ return q[2]!==x+1?'':'<span class="'+(n===at-1?'lit':n<at?'done':'')+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9.3 10 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'+q[1]+(n<at?'<i class="sr">, added</i>':'')+'</span>'; }).join('')+'</li>';
+    }).join('');
+    $('nowBox').hidden=at===0;
+    $('typed').innerHTML=LAZY+' '+PARTS.slice(0,at).map(function(q,n){
+      return '<span class="g'+q[2]+(done||n===at-1?' lit':'')+'">'+(!done&&n===at-1?'<span class="tag">'+q[1]+'</span>':'')+q[3]+'</span>';
+    }).join(' ');
+    $('answer').innerHTML=answer();
+    $('tell').className='tell'+(p?' g'+p[2]:'');
+    $('tell').innerHTML= at===0?'<b>Where we’re starting</b>Two things in this answer are made up. Let’s get rid of them.' : done?'<b>That’s the whole prompt</b>Look back at the lazy one. Don’t memorise this, remember the pattern.' : '<b>'+p[1]+' added</b>'+p[4];
+    $('pNext').textContent= done?'Start again':at===PARTS.length?'See the finished prompt':at===0?'Fix the first part':'Fix the next part';
+    $('pBack').disabled=at===0; $('pCopy').textContent='Copy prompt';
+  }
+  $('pNext').addEventListener('click',function(){ at=at===LAST?0:at+1; fix(); });
+  $('pBack').addEventListener('click',function(){ if(at>0) at--; fix(); if(at===0) $('pNext').focus({preventScroll:true}); });
+  $('pCopy').addEventListener('click',function(){
+    var text=[LAZY].concat(PARTS.slice(0,at).map(function(q){return q[3];})).join(' '), no=function(){ $('pCopy').textContent='Didn’t copy'; };
+    if(!navigator.clipboard) return no();
+    navigator.clipboard.writeText(text).then(function(){ $('pCopy').textContent='Copied'; },no);
+  });
+  fix();
+
+  // 3. The crowd. Each step keeps fewer people.
+  var STEPS=[['Add a detail',80,'It could be any of 80 people.'],['Add another',19,'In their eighties. Down to 19.'],['One more',4,'Used to be a headteacher. Down to 4.'],['',1,'Went home on Tuesday. That’s one person, and you never used a name.']];
+  var order=[],i; for(i=0;i<80;i++) order.push((i*37+34)%80); // fixed shuffle: same people each time
+  $('crowd').innerHTML=new Array(81).join('<i></i>'); var dots=$('crowd').children, step=0;
+  function people(){
+    var keep=STEPS[step][1];
+    order.forEach(function(d,rank){ dots[d].className= rank>=keep?'out':keep===1?'one':''; });
+    $('tally').textContent=STEPS[step][2]; $('addD').hidden=step===3; $('addD').textContent=STEPS[step][0]; $('resetD').hidden=step===0;
+  }
+  $('addD').addEventListener('click',function(){ step++; people(); if(step===3) $('resetD').focus({preventScroll:true}); });
+  $('resetD').addEventListener('click',function(){ step=0; people(); $('addD').focus({preventScroll:true}); });
+
+  // 4. Borrow a prompt. {a|b|c} becomes a menu. Choices only, so nobody types patient details here.
+  var JOB='{occupational therapist|nurse|physiotherapist|dietitian|speech and language therapist|doctor|pharmacist}';
+  var LIB=[
+    ['Practise a conversation','You are {the daughter|the husband|a close friend} of someone facing {life after a stroke|a dementia diagnosis|a move into a care home}. You have no medical background. You are tired and worried. I am the '+JOB+' involved in their care.\n\nAsk me the questions you would actually have. Tell me when I use words you do not understand. Tell me when an instruction is not clear enough to follow at home. Push back if my answers are too clinical.\n\nKeep going until you feel you understand what is happening and what you need to do.'],
+    ['Find the evidence','Find the most relevant studies on {preventing falls at home|getting people moving early in hospital|reducing missed appointments|safer discharge from hospital}.\n\nThen translate the findings into NHS operational impact. For each insight include:\nwhat the study found\nwhat it means in practice for NHS services\nimpact on {cost, staffing, or patient flow|staff time|patient experience}\nwhether it is realistically implementable\n\nInclude citations.'],
+    ['Write clear guidance','Act as a clinical documentation assistant helping a '+JOB+' build a reusable {swallowing|fatigue management|falls prevention|wound care} guidance template.\n\nUse clear headings, short paragraphs, plain English at reading age eleven, and a warm tone written directly to the patient and the family member supporting them.\n\nDo not invent patient specific details. If something has not been provided write ‘to be personalised by clinician’ in that field.']
+  ];
+  var cur=0, NOTE=$('copied').textContent;
+  function tab(n,focus){
+    cur=n; $('copied').textContent=NOTE;
+    $('tabs').innerHTML=LIB.map(function(p,x){return '<button type="button" role="tab" id="t'+x+'" aria-controls="lift" aria-selected="'+(x===n)+'" tabindex="'+(x===n?0:-1)+'">'+p[0]+'</button>';}).join('');
+    $('lift').setAttribute('aria-labelledby','t'+n);
+    $('lift').innerHTML=LIB[n][1].replace(/\{([^}]+)\}/g,function(_,o){return '<select aria-label="Choose what fits">'+o.split('|').map(function(x){return '<option>'+x+'</option>';}).join('')+'</select>';});
+    if(focus) $('t'+n).focus();
+  }
+  $('tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tab(+b.id.slice(1),true); });
+  $('tabs').addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ e.preventDefault(); tab((cur+d+LIB.length)%LIB.length,true); } });
+  $('copy').addEventListener('click',function(){
+    var s=$('lift').querySelectorAll('select'), k=0, text=LIB[cur][1].replace(/\{[^}]+\}/g,function(){return s[k++].value;});
+    var bad=function(){ $('copied').textContent='That didn’t copy. Press and hold the text to copy it yourself.'; };
+    if(!navigator.clipboard) return bad();
+    navigator.clipboard.writeText(text).then(function(){ $('copied').textContent='Copied. Keep patient details out of it when you paste. If you are ever unsure ask your IG lead first.'; },bad);
+  });
+  tab(0);
+})();
+</script>
+<script src="/assets/email.js" defer></script>
+</body>
+</html>

@@ -18,3 +18,15 @@
   s.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
 })();
 </script>
+<script>
+(function(){
+  var r=document.documentElement, b=[].slice.call(document.querySelectorAll('.sh-mode button'));
+  function paint(){ var m=r.dataset.theme||''; b.forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.mode===m); }); }
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    var m=x.dataset.mode; if(m) r.dataset.theme=m; else delete r.dataset.theme;
+    try{ if(m) localStorage.setItem('ci_theme',m); else localStorage.removeItem('ci_theme'); }catch(e){}
+    paint();
+  }); });
+  paint();
+})();
+</script>
