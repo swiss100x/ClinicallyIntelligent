@@ -218,6 +218,15 @@
   "watch": "It’s easy to put a patient’s details in a task name without thinking. Keep it vague and link to the document instead."
  },
  {
+  "number": 18,
+  "title": "If AI gets it wrong, whose name is on it?",
+  "date": "2026-11",
+  "url": "https://read.clinicallyintelligent.com/p/issue18",
+  "subtitle": "44 recommendations accepted. What changes for clinicians?",
+  "cover": "/publication/covers/issue-18.jpg",
+  "topic": "Accountability"
+ },
+ {
   "number": 19,
   "title": "I stopped typing my notes (mostly).",
   "date": "2026-11",
