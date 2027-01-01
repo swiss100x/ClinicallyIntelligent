@@ -216,5 +216,23 @@
   "idea": "We’ve all left a meeting with a list of actions that nobody picks up. Sending the minutes doesn’t get anything done.",
   "try": "Open Planner on your Trust account. Put in three actions from your last meeting and give each one a name and a date.",
   "watch": "It’s easy to put a patient’s details in a task name without thinking. Keep it vague and link to the document instead."
+ },
+ {
+  "number": 19,
+  "title": "I stopped typing my notes (mostly).",
+  "date": "2026-11",
+  "url": "https://read.clinicallyintelligent.com/p/issue19",
+  "subtitle": "I tried talking instead of typing my notes. Does it really save time.",
+  "cover": "/publication/covers/issue-19.jpg",
+  "topic": "Dictation"
+ },
+ {
+  "number": 20,
+  "title": "Where we go next.",
+  "date": "2026-12",
+  "url": "https://read.clinicallyintelligent.com/p/issue20",
+  "subtitle": "Lessons from 2026 and what we’re building in 2027.",
+  "cover": "/publication/covers/issue-20.jpg",
+  "topic": "What’s Next"
  }
 ]
