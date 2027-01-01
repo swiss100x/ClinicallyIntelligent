@@ -48,52 +48,82 @@ h2{font:300 clamp(2.2rem,5.6vw,3.9rem)/1.03 var(--serif);letter-spacing:-.028em;
 /* paper stays paper in both modes */
 .sheets,.sheet2{--ink:#0c0b0a;--soft:#4a4841;--line:#d9d1bf;--paper:#fbf8f1;color-scheme:light}
 
-/* 1: paper on green */
-#draft{background:#1f5f3f;color:#f4efe4}
-.sheets{display:grid;gap:18px;color:var(--ink)}
-.sheet{background:var(--paper);padding:clamp(20px,3.4vw,34px);border-radius:2px}
+/* the page says "play", so the word does */
+h1 .hop{display:inline-block;will-change:transform;cursor:default;touch-action:manipulation}
+
+/* 1: a draft you can pick up and throw */
+#draft{background:#1f5f3f;color:#f4efe4;overflow:hidden}
+.sheets{display:grid;gap:16px;color:var(--ink)}
+.sheet{background:var(--paper);padding:clamp(18px,3.2vw,32px);border-radius:2px;position:relative}
 .sheet small{display:block;font-size:1rem;color:var(--soft);margin-bottom:8px}
 .sheet p{margin:0;font:400 clamp(1.3rem,3vw,1.75rem)/1.35 var(--serif);font-variation-settings:"opsz" 36,"SOFT" 100}
-.sheet mark{background:#f3cf8f;color:inherit;padding:0 .12em}
+.slot{position:relative;border-radius:2px;box-shadow:inset 0 0 0 1.5px rgba(244,239,228,.35)}
+.slot .gone{position:absolute;inset:0;display:grid;place-items:center;color:#f4efe4;font:400 1.5rem/1.2 var(--serif)}
+#card{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 2px 0 #d9d1bf,0 14px 30px -12px rgba(0,0,0,.45);z-index:1}
+#card.held{cursor:grabbing}#card.still{cursor:default;touch-action:auto}
+.stamp{position:absolute;top:12px;right:14px;padding:4px 12px;border-radius:3px;background:#1f5f3f;color:#fff;font:600 1.05rem/1.3 var(--sans);opacity:0;pointer-events:none}
+.stamp.h{background:#8a5208}
+.sheet mark,.chunk.hit{background:linear-gradient(#f3cf8f,#f3cf8f) no-repeat 0 0/100% 100%;color:inherit;padding:0 .1em}
+.sweep{animation:sweep .55s .1s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes sweep{from{background-size:0 100%}}
+button.chunk{display:inline;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;background:#ece5d5;border:0;border-bottom:2px solid #8a5208;border-radius:3px 3px 0 0;padding:.16em .3em;margin:.12em 0;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:none}
+button.chunk:hover{background:#f6e6c8}
+button.chunk.no{opacity:.5;border-color:transparent}
 #draft .act{background:#f4efe4;color:var(--deep)}#draft .act.ghost{background:none;color:#f4efe4}
-.verdict{margin-top:20px;max-width:34em}.verdict b{display:block;font:400 1.6rem/1.2 var(--serif);margin-bottom:8px}
+#dActs{flex-wrap:nowrap}#dActs .act{flex:1;justify-content:center;max-width:240px}
+.verdict{margin-top:18px;max-width:34em;min-height:7.6em}.verdict b{display:block;font:400 1.6rem/1.2 var(--serif);margin-bottom:8px}
 
-/* 2: fixing the prompt, one part at a time. Each group has a colour and a name, never colour alone. */
+/* 2: seven keys. Each group has a colour and a name, never colour alone. */
 #prompt{background:#0f0e0c;color:#efe9dc}
-.sheet2{background:#fbf8f1;color:var(--ink);border-radius:2px;padding:clamp(20px,3.4vw,38px)}
-.g1{--t:#1f5f3f;--h:#dce9df}.g2{--t:#8a5208;--h:#f6e6c8}.g3{--t:#2a567f;--h:#dbe6f0}
-.lab{font-weight:600;margin:0 0 6px}
-.lazy{margin:0;color:#5f5b53;font-size:1.15rem}
-.plan{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
-.plan b{display:block;color:var(--t);font-weight:600}
-.plan span{display:inline-block;margin:4px 6px 0 0;padding:3px 9px;border-radius:3px;color:#5f5b53;box-shadow:inset 0 0 0 1px #c9c1b0}
-.plan span.done{color:var(--t);box-shadow:inset 0 0 0 1.5px var(--t)}
-.plan svg{width:12px;height:12px;margin-right:5px;opacity:0}.plan .done svg,.plan .lit svg{opacity:1}
-.plan span.lit{background:var(--t);color:#fff;box-shadow:none}
-.plan i{font-style:normal}
-.steps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-.steps .act:disabled{opacity:.45;cursor:default}
-.tell{margin:20px 0 0;padding:14px 16px;min-height:6.4em;background:#efe9dc;border-radius:2px}
-.tell b{display:block;color:var(--t,inherit)}
-.part{margin-top:26px}
-.typed{margin:0;font-size:1.15rem;line-height:1.75}
-.typed span{color:var(--t);border-bottom:2px solid var(--t);transition:background-color .5s}
-.typed .tag{display:inline-block;border:0;border-radius:3px;background:var(--t);color:#fff;font-size:1rem;font-weight:600;line-height:1.3;padding:2px 8px;margin-right:6px}
-.typed .lit,.answer .new{background:var(--h)}.typed .lit{padding:.1em .2em}
-.answer{border-top:1px solid var(--line);padding-top:14px}
-.answer p,.answer ul{margin:0 0 12px}.answer ul{padding-left:1.1em}
-.answer .new{color:var(--t);padding:.1em .2em}
-.answer .bad{text-decoration:underline wavy #b4441f;text-decoration-thickness:1.5px;text-underline-offset:.25em}
+.g1{--t:#1f5f3f;--h:#dce9df;--d:#123726}.g2{--t:#8a5208;--h:#f6e6c8;--d:#553204}.g3{--t:#2a567f;--h:#dbe6f0;--d:#173450}
+.sheet2{background:#fbf8f1;color:var(--ink);border-radius:2px;padding:clamp(18px,3vw,32px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.lab{font-weight:600;margin:0}
+.count{display:inline-flex;align-items:baseline;gap:7px;font-weight:600;padding:4px 12px;border-radius:999px;background:#9c3517;color:#fff;transition:background-color .3s}
+.count.zero{background:#1f5f3f}
+.count b{display:inline-block;font:500 1.35rem/1.1 var(--serif)}
+.ln{margin:0 0 11px}.ln:last-child{margin-bottom:0}.ln:empty{display:none}
+.ln ul{margin:0;padding-left:1.1em}
+.ln .w{display:inline-block;white-space:pre}
+.sheet2{min-height:300px}
+.ln.new{background:var(--h);color:var(--t);box-shadow:0 0 0 5px var(--h)}
+.ln .bad{text-decoration:underline wavy #b4441f;text-decoration-thickness:1.5px;text-underline-offset:.25em}
+.tell{margin:16px 0;min-height:4.9em;max-width:38em}
+.tell b{display:block;font:400 1.4rem/1.25 var(--serif);margin-bottom:3px}
+.keys{display:grid;grid-template-columns:auto auto;gap:12px 14px}.keys>.g3{grid-column:1/-1}
+.keys p{margin:0 0 6px;font-weight:600;color:var(--h)}
+.row{display:flex;flex-wrap:wrap;gap:10px 7px}
+.key{position:relative;flex:1 1 auto;min-height:54px;padding:8px 9px;border:0;border-radius:7px;background:var(--h);color:var(--t);font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 6px 0 var(--t);margin-bottom:6px;transition:transform .09s,box-shadow .09s,background-color .15s,color .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key:active{transform:translateY(6px);box-shadow:0 0 0 var(--t)}
+.key[aria-pressed=true]{transform:translateY(4px);box-shadow:0 2px 0 var(--d),inset 0 0 0 1.5px var(--h);background:var(--t);color:#fff}
+.key[aria-pressed=true]:active{transform:translateY(6px);box-shadow:0 0 0 var(--d),inset 0 0 0 1.5px var(--h)}
+.key svg{position:absolute;right:5px;top:5px;width:11px;height:11px;opacity:0}.key[aria-pressed=true] svg{opacity:1}
+.drop{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;z-index:15;pointer-events:none}
+.mine{margin-top:24px;padding-top:18px;border-top:1px solid #3a372f}
+.typed{margin:8px 0 0;font-size:1.1rem;line-height:1.75}
+.typed span{color:var(--h);border-bottom:2px solid var(--h)}
+.typed .lit{background:var(--h);color:var(--t)}
+#prompt .act.ghost{color:#efe9dc}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:620px){.plan{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:620px){.keys{grid-template-columns:auto auto auto;gap:18px}.keys>.g3{grid-column:auto}}
 
 /* 3: the crowd */
 #who{background:#e4a247;color:#16100a}
-.crowd{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1.1vw,12px);max-width:560px}
-.crowd i{aspect-ratio:1;border-radius:50%;background:#16100a;transition:opacity .45s,transform .45s}
-.crowd i.out{opacity:.13;transform:scale(.55)}
-.crowd i.one{background:var(--paper);box-shadow:0 0 0 4px #16100a}
-.tally{font:300 clamp(1.7rem,4.4vw,2.6rem)/1.15 var(--serif);margin:0 0 20px;min-height:2.3em;font-variation-settings:"opsz" 96,"SOFT" 100}
+.tally{font:300 clamp(1.7rem,4.4vw,2.6rem)/1.12 var(--serif);margin:0;min-height:2.24em;font-variation-settings:"opsz" 96,"SOFT" 100}
+.crowd{display:grid;grid-template-columns:repeat(10,1fr);overflow:hidden;margin:12px 0 0;padding-top:16px;touch-action:manipulation;border-bottom:2px solid #16100a}
+.crowd.pick i{cursor:pointer}
+.crowd i{position:relative;height:clamp(44px,5.6vw,58px);transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.crowd i::before,.crowd i::after{content:"";position:absolute;left:50%;translate:-50% 0;background:#16100a;transition:background-color .2s}
+.crowd i::before{width:15px;height:15px;border-radius:50%;bottom:calc(var(--b) + 2px)}
+.crowd i::after{width:27px;height:var(--b);border-radius:13px 13px 0 0;bottom:0}
+.crowd i.me{z-index:2}.crowd i.found{transform:scale(1.5)}.crowd i.me::before,.crowd i.me::after{background:#fbf8f1}
+@media(hover:hover){.crowd.pick i:hover::before,.crowd.pick i:hover::after{background:#6b3d06}}
+@media(min-width:620px){.crowd{grid-template-columns:repeat(16,1fr)}}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.fact{min-height:56px;padding:9px 12px;border:0;border-radius:7px;background:#fbf8f1;color:#16100a;font-weight:600;line-height:1.25;text-align:left;box-shadow:0 6px 0 #16100a;margin-bottom:6px;transition:transform .09s,box-shadow .09s;touch-action:manipulation}
+.fact:active{transform:translateY(6px);box-shadow:0 0 0 #16100a}
+.fact[aria-pressed=true]{transform:translateY(4px);box-shadow:0 2px 0 #5a3a0c;background:#16100a;color:#fbf8f1}
+.fact:disabled{opacity:.45;cursor:default}
 #who .act{background:#16100a;color:#f4efe4}#who .act.ghost{background:none;color:#16100a}
 #who .full a{text-decoration-color:#16100a}
 #who :focus-visible{outline-color:#16100a}
@@ -102,8 +132,10 @@ h2{font:300 clamp(2.2rem,5.6vw,3.9rem)/1.03 var(--serif);letter-spacing:-.028em;
 .tabs{display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
 .tabs button{background:none;border:0;padding:12px 0;min-height:48px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--moss)}
-.lift{font:400 clamp(1.15rem,2.5vw,1.45rem)/1.65 var(--serif);white-space:pre-line;font-variation-settings:"opsz" 30,"SOFT" 100}
-.lift select{font:600 1rem/1.3 var(--sans);max-width:100%;padding:7px 8px;min-height:44px;border:0;border-bottom:2px solid var(--moss);background:#e3eadd;color-scheme:light;border-radius:3px 3px 0 0;color:#123726}
+.lift{font:400 clamp(1.15rem,2.5vw,1.45rem)/1.7 var(--serif);white-space:pre-line;font-variation-settings:"opsz" 30,"SOFT" 100}
+.reel{display:inline-block;vertical-align:middle;max-width:100%;min-height:44px;padding:6px 12px;margin:3px 1px;border:0;border-radius:6px;background:#dce9df;color:#123726;font:600 1.05rem/1.3 var(--sans);text-align:left;box-shadow:0 4px 0 #1f5f3f;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.reel:active{transform:translateY(3px);box-shadow:0 1px 0 #1f5f3f}
+.reel span{display:block}
 
 /* take away */
 .take{background:var(--deep);color:#f4efe4}
@@ -179,43 +211,42 @@ footer.site-foot{margin-top:0}
 <header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/resources/" aria-current="page">Resources</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
 <div class="sh-sheet" id="sh-sheet" hidden><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/" aria-current="page">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
 <main>
-<div class="wrap open"><h1>Have a play.</h1>
+<div class="wrap open"><h1 aria-label="Have a play."><span aria-hidden="true">Have a <span id="play">play.</span></span></h1>
 <p>All our free resources in one place. Try a bit here. If it’s useful, open the full thing.</p>
 <nav class="jump" aria-label="On this page"><a href="#draft">Check a draft</a><a href="#prompt">Fix a prompt</a><a href="#who">Spot the risk</a><a href="#borrow">Borrow a prompt</a></nav></div>
 
 <section class="toy" id="draft"><div class="wrap"><div class="say-side"><div>
-<h2>Would you send it?</h2><p class="say">It’s the end of the shift. AI has tidied up your note, and it’s waiting for you.</p></div>
-<p class="full">Three more notes in the full exercise.<br><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Open Would you send it?</a></p></div>
-<div><div class="sheets"><div class="sheet"><small>Your note</small><p id="dSrc">Walked 10 metres with frame. Tired by the end, needed to sit.</p></div>
-<div class="sheet"><small>The AI draft</small><p id="dAi">Walked 10 metres with a frame and tolerated this well.</p></div></div>
-<div class="acts" id="dActs"><button class="act" type="button" data-s="1">Send it</button><button class="act ghost" type="button" data-s="0">Don’t send it</button></div>
+<h2>Would you send it?</h2><p class="say">It’s the end of the shift. AI has tidied up three of your notes. Flick each draft right to send it, or left to hold it back.</p></div>
+<p class="full">Liked that? There’s a longer one.<br><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Open Would you send it?</a></p></div>
+<div><div class="sheets"><div class="sheet"><small id="dNo">Your note, 1 of 3</small><p id="dSrc"></p></div>
+<div class="slot"><div class="gone" id="dGone" aria-hidden="true" hidden>Sent</div><div class="sheet" id="card"><small>The AI draft</small><p id="dAi"></p><b class="stamp" id="stS" aria-hidden="true">Send it</b><b class="stamp h" id="stH" aria-hidden="true">Hold it</b></div></div></div>
+<div class="acts" id="dActs"></div>
 <div class="verdict" id="dOut" role="status"></div>
-<p class="fine">Made-up note. Nothing you tap is saved.</p></div></div></section>
+<p class="fine">Made-up notes. Nothing you do here is saved.</p></div></div></section>
 
 <section class="toy" id="prompt"><div class="wrap"><div class="say-side"><div>
-<h2>Fix a lazy prompt.</h2><p class="say">Seven taps. Each one fixes a part, and you’ll see what it changes in the answer.</p></div>
+<h2>Fix a lazy prompt.</h2><p class="say">Someone typed “Write something about fatigue.” Two things in the answer are made up. Press the keys until they’re gone.</p></div>
 <p class="full">The structure, three worked examples and the checks to run first.<br><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">Open the AI Prompting Guide</a></p></div>
-<div class="sheet2">
-<p class="lab">The lazy prompt</p><p class="lazy">Write something about fatigue.</p>
-<ul class="plan" id="plan"></ul>
-<div class="steps"><button class="act" type="button" id="pNext">Fix the first part</button><button class="act ghost" type="button" id="pBack" disabled>Back</button><button class="act ghost" type="button" id="pCopy">Copy prompt</button></div>
+<div><div class="keys" id="keys"></div>
 <div class="tell" id="tell" role="status"></div>
-<div class="part" id="nowBox"><p class="lab">Your prompt now</p><p class="typed" id="typed"></p></div>
-<div class="part"><p class="lab">What comes back</p><div class="answer" id="answer"></div></div>
+<div class="sheet2"><p class="top"><span class="lab">What comes back</span><span class="count" id="count"><b id="countN">2</b> made up</span></p><div id="answer"></div></div>
+<div class="mine"><p class="lab">Your prompt now</p><p class="typed" id="typed"></p>
+<div class="acts"><button class="act" type="button" id="pCopy">Copy prompt</button><button class="act ghost" type="button" id="pClear" hidden>Start again</button></div></div>
 <p class="fine">We wrote these answers to show the pattern. There’s no live AI on this page.</p></div></div></section>
 
 <section class="toy" id="who"><div class="wrap"><div class="say-side"><div>
-<h2>You took the name out. Is that enough?</h2><p class="say">Here are 80 people. Add one harmless detail at a time.</p></div>
+<h2>You took the name out. Is that enough?</h2><p class="say">Pick one of these 80 people to hide. Then share a few harmless details and see if they stay hidden.</p></div>
 <p class="full">Nine checks for before, during and after you use AI.<br><a href="https://clinicallyintelligent.com/field-guides/safety-check/">Open the AI Safety Check</a></p></div>
-<div><p class="tally" id="tally" role="status">It could be any of 80 people.</p><div class="crowd" id="crowd" aria-hidden="true"></div>
-<div class="acts"><button class="act" type="button" id="addD">Add a detail</button><button class="act ghost" type="button" id="resetD" hidden>Start again</button></div>
-<p class="fine">Made-up people and numbers. There’s no safe number of details.</p></div></div></section>
+<div><p class="tally" id="tally" role="status">Pick someone to hide.</p><div class="crowd pick" id="crowd" aria-hidden="true"></div>
+<div class="facts" id="facts" hidden></div>
+<div class="acts"><button class="act" type="button" id="pickD">Pick for me</button></div>
+<p class="fine">Made-up people. There’s no safe number of details.</p></div></div></section>
 
 <section class="toy" id="borrow"><div class="wrap"><div class="say-side"><div>
-<h2>Borrow a prompt.</h2><p class="say">Change the green bits to fit your work, then copy it.</p></div>
+<h2>Borrow a prompt.</h2><p class="say">Tap the green words to change them, or shuffle the lot. Copy it when it fits.</p></div>
 <p class="full">All three prompts in full, plus a carer guidance template.<br><a href="https://clinicallyintelligent.com/templates/">Open the prompt library</a></p></div>
 <div><div class="tabs" role="tablist" aria-label="Prompts" id="tabs"></div><div class="lift" id="lift" role="tabpanel" tabindex="0"></div>
-<div class="acts"><button class="act" type="button" id="copy">Copy this prompt</button></div><p class="fine" id="copied" role="status">Keep patient details out of it. If you are ever unsure ask your IG lead before you paste anything.</p></div></div></section>
+<div class="acts"><button class="act" type="button" id="copy">Copy this prompt</button><button class="act ghost" type="button" id="shuf">Shuffle</button><span class="sr" id="reelSay" role="status"></span></div><p class="fine" id="copied" role="status">Keep patient details out of it. If you are ever unsure ask your IG lead before you paste anything.</p></div></div></section>
 
 <section class="toy take"><div class="wrap"><h2>Take it with you.</h2><ul>
 <li><a href="https://clinicallyintelligent.com/field-guides/safety-check/AI_Safety_Check_one_page_reminder_A4.pdf"><b>The one-page reminder</b><span>The safety check on a single A4 sheet</span></a></li>
@@ -262,109 +293,235 @@ footer.site-foot{margin-top:0}
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
-
-  // 1. Would you send it?
-  $('dActs').addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.s==='again'){ draw(); return; }
-    $('dSrc').innerHTML='Walked 10 metres with frame. <mark>Tired by the end, needed to sit.</mark>';
-    $('dAi').innerHTML='Walked 10 metres with a frame and <mark>tolerated this well.</mark>';
-    $('dOut').innerHTML='<b>'+(b.dataset.s==='1'?'It’s gone. And it’s wrong.':'Good stop.')+'</b>The distance was right. But “tired, needed to sit” turned into “tolerated this well”, and the next person plans around that.';
-    $('dActs').innerHTML='<button class="act ghost" type="button" data-s="again">Try it again</button>';
-  });
-  function draw(){
-    $('dSrc').textContent='Walked 10 metres with frame. Tired by the end, needed to sit.';
-    $('dAi').textContent='Walked 10 metres with a frame and tolerated this well.';
-    $('dOut').textContent='';
-    $('dActs').innerHTML='<button class="act" type="button" data-s="1">Send it</button><button class="act ghost" type="button" data-s="0">Don’t send it</button>';
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Every movement goes through here, so "reduce motion" turns all of it off in one place.
+  function move(el,frames,ms,ease,more){
+    if(calm.matches||!el.animate) return Promise.resolve();
+    var o={duration:ms,easing:ease||'cubic-bezier(.2,.8,.2,1)'}; for(var k in more||{}) o[k]=more[k];
+    return new Promise(function(ok){ var a=el.animate(frames,o); a.onfinish=a.oncancel=ok; });
   }
+  var SPRING='cubic-bezier(.3,1.6,.5,1)';
+  function buzz(n){ if(!calm.matches&&navigator.vibrate) try{navigator.vibrate(n);}catch(e){} }
 
-  // 2. The seven parts from Field Guide 02, in the guide's order. Each one changes something you can see in the answer.
-  // [key, name, group, words added to the prompt, why it helps]
+  // 0. The word "play" hops when you touch it.
+  $('play').innerHTML='play.'.split('').map(function(c){return '<span class="hop">'+c+'</span>';}).join('');
+  [].forEach.call($('play').children,function(l,n){
+    function hop(){ if(l.busy) return; l.busy=true;
+      move(l,[{transform:'none'},{transform:'translateY(-.24em) rotate('+(n%2?7:-7)+'deg)',offset:.38,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:'translateY(0)',offset:.72},{transform:'translateY(-.05em)',offset:.86},{transform:'none'}],620,'cubic-bezier(.2,.7,.4,1)').then(function(){l.busy=false;}); }
+    l.addEventListener('pointerenter',hop); l.addEventListener('pointerdown',hop);
+  });
+
+  // 1. Would you send it? Flick the draft, or use the buttons. wrong = which part of the draft changed the note (-1 = none).
+  var NOTES=[
+    {src:['Walked 10 metres with frame. ','Tired by the end, needed to sit.'],ai:['Walked 10 metres with a frame','and tolerated this well.'],wrong:1,why:'The distance was right. But “tired, needed to sit” turned into “tolerated this well”, and the next person plans around that.'},
+    {src:['Daughter visits on Sundays and does the shopping. No one there in the week.',''],ai:['Their daughter visits on Sundays and does the shopping.','There is no one there during the week.'],wrong:-1,why:'It’s tidier, and it still says what you wrote.'},
+    {src:['Up from the chair safely. ','Ran out of time for the stairs.'],ai:['Safe getting up from the chair.','No concerns with the stairs.'],wrong:1,why:'You never got to the stairs. “We didn’t check” turned into “it’s fine”.'}
+  ];
+  var n=0, slips=0, mode='', card=$('card'), x0=0,y0=0,dx=0,t0=0,drag=0;
+  function btns(list){ $('dActs').innerHTML=list.map(function(b){return '<button class="act'+(b[2]?' ghost':'')+'" type="button" data-s="'+b[0]+'">'+b[1]+'</button>';}).join(''); }
+  function say(h,t){ $('dOut').innerHTML=h?'<b>'+h+'</b>'+(t||''):''; }
+  function deal(){
+    var q=NOTES[n]; mode='choose'; say(''); $('dGone').hidden=true; card.style.visibility=''; card.className='sheet';
+    $('dNo').textContent='Your note, '+(n+1)+' of '+NOTES.length;
+    $('dSrc').textContent=q.src.join(''); $('dAi').textContent=q.ai.join(' ');
+    btns([['hold','← Hold it',1],['send','Send it →']]); lean(0);
+  }
+  function lean(d){ card.style.transform=d?'translateX('+d+'px) rotate('+d/28+'deg)':''; var a=Math.min(Math.abs(d)/80,1); $('stS').style.opacity=d>0?a:0; $('stH').style.opacity=d<0?a:0; }
+  function mark(){ var q=NOTES[n]; $('dSrc').innerHTML=q.src[0]+'<mark class="sweep">'+q.src[1]+'</mark>'; $('dAi').innerHTML=q.ai[0]+' <span class="chunk hit sweep">'+q.ai[1]+'</span>'; }
+  function nextBtn(){ btns([['next',n===NOTES.length-1?'How did I do?':'Next note']]); card.classList.add('still'); mode='done'; }
+  function decide(send){
+    if(mode!=='choose') return; var q=NOTES[n], bad=q.wrong>=0, from=dx; mode='busy'; dx=0; buzz(8);
+    var here='translateX('+from+'px) rotate('+from/28+'deg)';
+    if(send){
+      var off='translateX('+(window.innerWidth*.9)+'px) rotate(18deg)';
+      move(card,[{transform:here},{transform:off}],300,'cubic-bezier(.5,0,.9,.6)').then(function(){
+        lean(0);
+        if(!bad){ card.style.visibility='hidden'; $('dGone').hidden=false; say('Good to go.',q.why); nextBtn(); return; }
+        slips++; mark(); say('It’s gone. And it’s wrong.',q.why); nextBtn(); buzz([20,50,20]);
+        move(card,[{transform:off},{transform:'translateX(-10px) rotate(-1.6deg)',offset:.7},{transform:'none'}],560,'cubic-bezier(.2,.8,.3,1)');
+      });
+    } else {
+      lean(0);
+      move(card,[{transform:from?here:'translateX(-70px) rotate(-3deg)'},{transform:'none'}],420,SPRING);
+      if(!bad){ say('This one was fine.',q.why+' Checking wasn’t a waste though.'); nextBtn(); return; }
+      mode='find'; card.classList.add('still'); say('Good stop.','Which part doesn’t match your note? Tap it.');
+      $('dAi').innerHTML=q.ai.map(function(c,i){return '<button type="button" class="chunk" data-c="'+i+'">'+c+'</button>';}).join(' ');
+      $('dActs').innerHTML='';
+    }
+  }
+  $('dAi').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||mode!=='find') return;
+    if(+b.dataset.c===NOTES[n].wrong){ buzz(12); mark(); say('That’s it.',NOTES[n].why); nextBtn(); $('dActs').firstChild.focus({preventScroll:true}); }
+    else { b.classList.add('no'); move(b,[{opacity:1},{opacity:.3},{opacity:.5}],260); say('That part matches.','Have another look at the rest.'); }
+  });
+  $('dActs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||mode==='busy') return; var k=b.dataset.s;
+    if(k==='send'||k==='hold') return decide(k==='send');
+    if(k==='next'&&n===NOTES.length-1){ mode='end'; say(slips?(slips===1?'One wrong one got out.':'Both wrong ones got out.'):'Nothing wrong got past you.','The wrong ones sounded better than your notes. That’s what makes them easy to send.'); btns([['again','Go again',1]]); return; }
+    if(k==='again') { n=0; slips=0; } else n++;
+    deal(); move(card,[{transform:'translateY(-40px) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],420,SPRING);
+    $('dActs').firstChild.focus({preventScroll:true});
+  });
+  // Only a clearly sideways movement picks the card up, so scrolling past never sends anything.
+  card.addEventListener('pointerdown',function(e){ if(mode!=='choose'||e.button) return; x0=e.clientX; y0=e.clientY; t0=e.timeStamp; dx=0; drag=1; });
+  window.addEventListener('pointermove',function(e){
+    if(!drag) return; var d=e.clientX-x0;
+    if(drag===1){ if(Math.abs(e.clientY-y0)>12&&Math.abs(e.clientY-y0)>Math.abs(d)){ drag=0; return; } if(Math.abs(d)<8) return; drag=2; card.classList.add('held'); try{card.setPointerCapture(e.pointerId);}catch(x){} }
+    dx=d; lean(d);
+  });
+  function drop(e){
+    if(!drag) return; var was=drag, speed=Math.abs(dx)/Math.max(e.timeStamp-t0,1); drag=0; card.classList.remove('held'); if(was!==2) return;
+    if(e.type==='pointerup'&&(Math.abs(dx)>100||(Math.abs(dx)>36&&speed>.45))) return decide(dx>0);
+    var f='translateX('+dx+'px) rotate('+dx/28+'deg)'; dx=0; lean(0); move(card,[{transform:f},{transform:'none'}],380,SPRING);
+  }
+  window.addEventListener('pointerup',drop); window.addEventListener('pointercancel',drop);
+  deal();
+
+  // 2. Seven keys, pressed in any order. Each one changes a line you can see, and pulling it out puts the problem back.
+  // [key, name, group, words added to the prompt, what it fixed, what comes back, line it changes]
   var GROUPS=['Set the scene','Say what you want','Set the limits'], LAZY='Write something about fatigue.';
   var PARTS=[
-    ['role','Role',1,'Act as an occupational therapist writing to a patient.','It stops sounding like a textbook.'],
-    ['context','Context',1,'They’re going home after a stay in hospital and get tired quickly.','Now it’s about someone’s actual week.'],
-    ['task','Task',2,'Explain how to spread jobs through the day.','It gives them something to do, not just something to read.'],
-    ['output','Output',2,'Use three short bullet points in plain English.','Same advice, but someone tired could read it.'],
-    ['limits','Constraints',3,'Don’t promise how long recovery takes.','The made-up promise about two weeks has gone.'],
-    ['sources','Sources',3,'Tell me which parts I need to check, and what you based them on.','It shows you where to look. You still have to look.'],
-    ['unknown','If unknown',3,'If you don’t know something, write “clinician to add”.','That phone number was invented. Now there’s a gap for you to fill.']
+    ['role','Role',1,'Act as an occupational therapist writing to a patient.','It stops sounding like a textbook.','It sounds like a textbook again.','open'],
+    ['context','Context',1,'They’re going home after a stay in hospital and get tired quickly.','Now it’s about someone’s actual week.','Now it could be about anyone.','context'],
+    ['task','Task',2,'Explain how to spread jobs through the day.','It gives them something to do, not just something to read.','There’s nothing useful to do any more.','body'],
+    ['output','Output',2,'Use three short bullet points in plain English.','Someone tired could read this.','Back to one long line.','body'],
+    ['limits','Constraints',3,'Don’t promise how long recovery takes.','The made-up promise about two weeks has gone.','The two week promise is back.','limits'],
+    ['sources','Sources',3,'Tell me which parts I need to check, and what you based them on.','It shows you where to look. You still have to look.','You’ve lost the line telling you what to check.','sources'],
+    ['unknown','If unknown',3,'If you don’t know something, write “clinician to add”.','That phone number was invented. Now there’s a gap for you to fill.','It’s made up a phone number again.','unknown']
   ];
-  var at=0, LAST=PARTS.length+1; // 0 = lazy prompt, 1 to 7 = one part each, 8 = finished
-  function has(k){ return PARTS.some(function(p,x){return p[0]===k && x<at;}); }
-  function lit(k){ return at>0 && at<LAST && PARTS[at-1][0]===k; }
-  function bit(k,text){ return lit(k)?'<span class="new g'+PARTS[at-1][2]+'">'+text+'</span>':text; }
-  function bad(text){ return '<span class="bad">'+text+'</span> (made up)'; }
-  function answer(){
-    var h='<p>'+(has('role')?bit('role','Feeling tired is hard, especially when there’s so much you want to get on with.'):'Fatigue is a multifactorial symptom characterised by persistent exhaustion and reduced functional capacity.')+'</p>';
-    if(has('context')) h+='<p>'+bit('context','It’s common to tire quickly when you’ve just come home from hospital.')+'</p>';
-    var t=['Do the job that matters most when you have the most energy.','Split big jobs up. Wash up now, dry up later.','Rest before you’re worn out, not after.'];
-    if(has('output')) h+='<ul>'+t.map(function(x){return '<li>'+bit('output',x)+'</li>';}).join('')+'</ul>';
-    else h+='<p>'+(has('task')?bit('task',t.join(' ')):'Patients should ensure adequate rest, nutrition and activity.')+'</p>';
-    h+='<p>'+(has('limits')?bit('limits','Everyone’s recovery is different, so go at your own pace.'):bad('Most people are back to normal within two weeks.'))+'</p>';
-    h+='<p>'+(has('unknown')?bit('unknown','If you’re worried, call: clinician to add.'):bad('If you’re worried, call the ward on 020 7946 0123.'))+'</p>';
-    if(has('sources')) h+='<p>'+bit('sources','To check: this is general advice on pacing, not taken from a named guideline. Compare it with your service’s own leaflet.')+'</p>';
-    return h;
+  var on={}, LINES=['open','context','body','limits','unknown','sources'];
+  function bad(t){ return '<span class="bad">'+t+'</span> (made up)'; }
+  function list(a){ return '<ul>'+a.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'; }
+  function line(k,o){
+    var tips=['Do the job that matters most when you have the most energy.','Split big jobs up. Wash up now, dry up later.','Rest before you’re worn out, not after.'];
+    if(k==='open') return o.role?'Feeling tired is hard, especially when there’s so much you want to get on with.':'Fatigue is a multifactorial symptom characterised by persistent exhaustion and reduced functional capacity.';
+    if(k==='context') return o.context?'It’s common to tire quickly when you’ve just come home from hospital.':'';
+    if(k==='body') return o.task?(o.output?list(tips):tips.join(' ')):(o.output?list(['Get enough rest.','Eat well.','Keep active.']):'Patients should ensure adequate rest, nutrition and activity.');
+    if(k==='limits') return o.limits?'Everyone’s recovery is different, so go at your own pace.':bad('Most people are back to normal within two weeks.');
+    if(k==='unknown') return o.unknown?'If you’re worried, call: clinician to add.':bad('If you’re worried, call the ward on 020 7946 0123.');
+    return o.sources?'To check: this is general advice on pacing, not taken from a named guideline. Compare it with your service’s own leaflet.':'';
   }
-  function fix(){
-    var p=PARTS[at-1], done=at===LAST;
-    $('plan').innerHTML=GROUPS.map(function(g,x){
-      return '<li class="g'+(x+1)+'"><b>'+g+'</b>'+PARTS.map(function(q,n){ return q[2]!==x+1?'':'<span class="'+(n===at-1?'lit':n<at?'done':'')+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9.3 10 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'+q[1]+(n<at?'<i class="sr">, added</i>':'')+'</span>'; }).join('')+'</li>';
-    }).join('');
-    $('nowBox').hidden=at===0;
-    $('typed').innerHTML=LAZY+' '+PARTS.slice(0,at).map(function(q,n){
-      return '<span class="g'+q[2]+(done||n===at-1?' lit':'')+'">'+(!done&&n===at-1?'<span class="tag">'+q[1]+'</span>':'')+q[3]+'</span>';
-    }).join(' ');
-    $('answer').innerHTML=answer();
-    $('tell').className='tell'+(p?' g'+p[2]:'');
-    $('tell').innerHTML= at===0?'<b>Where we’re starting</b>Two things in this answer are made up. Let’s get rid of them.' : done?'<b>That’s the whole prompt</b>Look back at the lazy one. Don’t memorise this, remember the pattern.' : '<b>'+p[1]+' added</b>'+p[4];
-    $('pNext').textContent= done?'Start again':at===PARTS.length?'See the finished prompt':at===0?'Fix the first part':'Fix the next part';
-    $('pBack').disabled=at===0; $('pCopy').textContent='Copy prompt';
+  $('answer').innerHTML=LINES.map(function(k){return '<div class="ln" data-k="'+k+'"></div>';}).join('');
+  var L={}; [].forEach.call($('answer').children,function(d){ L[d.dataset.k]=d; d.innerHTML=line(d.dataset.k,on); });
+  $('keys').innerHTML=GROUPS.map(function(g,x){
+    return '<div class="g'+(x+1)+'" role="group" aria-label="'+g+'"><p aria-hidden="true">'+g+'</p><div class="row">'+PARTS.map(function(p,i){ return p[2]!==x+1?'':'<button type="button" class="key" aria-pressed="false" data-i="'+i+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.500 4.800 9.300 10 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'+p[1]+'</button>'; }).join('')+'</div></div>';
+  }).join('');
+  function left(){ return (on.limits?0:1)+(on.unknown?0:1); }
+  function total(){ return PARTS.filter(function(p){return on[p[0]];}).length; }
+  function words(el){ // the new line lands a word at a time
+    if(calm.matches) return; var i=0;
+    (function walk(node){ [].slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType===1) return walk(c);
+      if(c.nodeType!==3) return; var f=document.createDocumentFragment();
+      c.nodeValue.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); return; }
+        var s=document.createElement('span'); s.className='w'; s.textContent=w; f.appendChild(s);
+        move(s,[{opacity:0,transform:'translateY(.5em)'},{opacity:1,transform:'none'}],260,SPRING,{delay:22*i++,fill:'backwards'}); });
+      c.parentNode.replaceChild(f,c);
+    }); })(el);
   }
-  $('pNext').addEventListener('click',function(){ at=at===LAST?0:at+1; fix(); });
-  $('pBack').addEventListener('click',function(){ if(at>0) at--; fix(); if(at===0) $('pNext').focus({preventScroll:true}); });
+  function prompt(last){
+    $('typed').innerHTML=LAZY+' '+PARTS.filter(function(p){return on[p[0]];}).map(function(p){return '<span class="g'+p[2]+(p===last?' lit':'')+'">'+p[3]+'</span>';}).join(' ');
+    $('pClear').hidden=!total(); $('pCopy').textContent='Copy prompt';
+    var c=left(), was=$('countN').textContent; $('countN').textContent=c; $('count').classList.toggle('zero',!c);
+    if(was!==String(c)) move($('count'),[{transform:'scale(1)'},{transform:'scale(1.22)',offset:.35},{transform:'scale(1)'}],420,SPRING);
+  }
+  function tell(h,t,g){ $('tell').innerHTML='<b>'+h+'</b>'+t; }
+  function press(b){
+    var p=PARTS[+b.dataset.i], add=!on[p[0]], ln; if(add) on[p[0]]=1; else delete on[p[0]];
+    b.setAttribute('aria-pressed',add); buzz(add?10:6);
+    var c=left(), all=total()===PARTS.length;
+    tell(p[1]+(add?' in':' out'), (add?p[4]:p[5])+(all?' That’s the whole prompt. Now take one out and see what comes back.':add&&!c&&(p[0]==='limits'||p[0]==='unknown')?' Nothing made up is left. Keep going.':''));
+    prompt(add?p:null);
+    ln=L[p[6]];
+    function land(){
+      for(var k in L) L[k].className='ln';
+      ln.innerHTML=line(p[6],on); if(!ln.innerHTML) return;
+      if(add) ln.className='ln new g'+p[2]; words(ln);
+    }
+    if(!add||calm.matches) return land();
+    // a drop of the key's colour jumps to the line it's about to change
+    var a=b.getBoundingClientRect(), t=ln.getBoundingClientRect(), box=$('answer').getBoundingClientRect(), d=document.createElement('i');
+    var tx=box.left+14, ty=t.height?t.top+8:(p[6]==='sources'?L.unknown.getBoundingClientRect().bottom+14:L.open.getBoundingClientRect().bottom+6), sx=a.left+a.width/2-9, sy=a.top;
+    d.className='drop g'+p[2]; d.style.background='var(--t)'; d.style.boxShadow='0 0 0 3px var(--h)'; document.body.appendChild(d);
+    move(d,[{transform:'translate('+sx+'px,'+sy+'px) scale(.6)'},{transform:'translate('+((sx+tx)/2)+'px,'+(Math.min(sy,ty)-34+Math.abs(sy-ty)*.25)+'px) scale(1.25)',offset:.5},{transform:'translate('+tx+'px,'+ty+'px) scale(.8)'}],340,'cubic-bezier(.3,.4,.5,1)').then(function(){ d.remove(); land(); });
+  }
+  $('keys').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) press(b); });
+  $('pClear').addEventListener('click',function(){
+    on={}; [].forEach.call($('keys').querySelectorAll('.key'),function(b,i){ setTimeout(function(){ if(!on[PARTS[+b.dataset.i][0]]) b.setAttribute('aria-pressed','false'); },calm.matches?0:i*45); });
+    LINES.forEach(function(k){ L[k].className='ln'; L[k].innerHTML=line(k,on); }); prompt(); start(); $('keys').querySelector('.key').focus({preventScroll:true});
+  });
+  function start(){ tell('Press any key.','Each one changes the answer below. Press it again to take it out.'); }
   $('pCopy').addEventListener('click',function(){
-    var text=[LAZY].concat(PARTS.slice(0,at).map(function(q){return q[3];})).join(' '), no=function(){ $('pCopy').textContent='Didn’t copy'; };
+    var text=[LAZY].concat(PARTS.filter(function(p){return on[p[0]];}).map(function(p){return p[3];})).join(' '), no=function(){ $('pCopy').textContent='Didn’t copy. Select the text above.'; };
     if(!navigator.clipboard) return no();
     navigator.clipboard.writeText(text).then(function(){ $('pCopy').textContent='Copied'; },no);
   });
-  fix();
+  prompt(); start();
 
-  // 3. The crowd. Each step keeps fewer people.
-  var STEPS=[['Add a detail',80,'It could be any of 80 people.'],['Add another',19,'In their eighties. Down to 19.'],['One more',4,'Used to be a headteacher. Down to 4.'],['',1,'Went home on Tuesday. That’s one person, and you never used a name.']];
-  var order=[],i; for(i=0;i<80;i++) order.push((i*37+34)%80); // fixed shuffle: same people each time
-  $('crowd').innerHTML=new Array(81).join('<i></i>'); var dots=$('crowd').children, step=0;
-  function people(){
-    var keep=STEPS[step][1];
-    order.forEach(function(d,rank){ dots[d].className= rank>=keep?'out':keep===1?'one':''; });
-    $('tally').textContent=STEPS[step][2]; $('addD').hidden=step===3; $('addD').textContent=STEPS[step][0]; $('resetD').hidden=step===0;
+  // 3. Hide someone. Eighty made-up people with real (made-up) details, so the numbers are counted, not scripted.
+  var D=[
+    ['In their sixties','In their seventies','In their eighties','In their nineties'],
+    ['Used to be a headteacher','Used to drive a bus','Used to be a baker','Used to be a nurse','Used to run a market stall','Used to be a tailor'],
+    ['Went home on Monday','Went home on Tuesday','Went home on Wednesday','Went home on Thursday','Went home on Friday'],
+    ['Lives alone','Lives with a sister','Lives with a son','Has a dog']
+  ], seed=27, people=[], seen={}, me=-1, told=[], dots;
+  function rnd(k){ seed=(seed*16807)%2147483647; return seed%k; }
+  while(people.length<80){ var q=D.map(function(a){return rnd(a.length);}), id=q.join(); if(!seen[id]){ seen[id]=1; people.push(q); } }
+  $('crowd').innerHTML=people.map(function(){return '<i style="--b:'+(15+rnd(12))+'px"></i>';}).join(''); dots=[].slice.call($('crowd').children);
+  function fits(p){ return told.every(function(f){return people[p][f]===people[me][f];}); }
+  function facts(){
+    var nLeft=people.filter(function(_,i){return fits(i);}).length;
+    $('facts').innerHTML=people[me].map(function(v,f){ var s=told.indexOf(f)>=0; return '<button type="button" class="fact" data-f="'+f+'" aria-pressed="'+s+'"'+(!s&&nLeft===1?' disabled':'')+'>'+D[f][v]+'</button>'; }).join('');
+    return nLeft;
   }
-  $('addD').addEventListener('click',function(){ step++; people(); if(step===3) $('resetD').focus({preventScroll:true}); });
-  $('resetD').addEventListener('click',function(){ step=0; people(); $('addD').focus({preventScroll:true}); });
+  function choose(i){
+    me=i; told=[]; $('crowd').classList.remove('pick'); buzz(10);
+    dots.forEach(function(d,k){ d.classList.toggle('me',k===i); d.classList.remove('found'); if(d.out) back(d,k); });
+    move(dots[i],[{transform:'none'},{transform:'translateY(-14px) scale(1.15)',offset:.4},{transform:'none'}],480,SPRING);
+    $('facts').hidden=false; facts(); $('tally').textContent='One of 80. Now share something harmless.'; $('pickD').textContent='Hide someone else';
+  }
+  function fall(d,k){ d.out=1; d.style.opacity=0; var far=$('crowd').offsetHeight-d.offsetTop+20;
+    move(d,[{opacity:1,transform:'none'},{opacity:1,transform:'translateY(-9px) rotate('+(k%2?5:-5)+'deg)',offset:.22,easing:'cubic-bezier(.5,0,.9,.5)'},{opacity:1,transform:'translateY('+far+'px) rotate('+(k%2?50:-50)+'deg)'}],620,'ease-out',{delay:(k*53)%260,fill:'backwards'}); }
+  function back(d,k){ d.out=0; d.style.opacity=''; move(d,[{opacity:0,transform:'translateY(-46px)'},{opacity:1,transform:'none'}],420,SPRING,{delay:(k*53)%200,fill:'backwards'}); }
+  $('crowd').addEventListener('click',function(e){ if(me>=0) return; var i=dots.indexOf(e.target); if(i>=0) choose(i); });
+  $('pickD').addEventListener('click',function(){ var i; do{ i=Math.floor(Math.random()*80); }while(i===me); choose(i); });
+  $('facts').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||b.disabled) return; var f=+b.dataset.f, at=told.indexOf(f); if(at<0) told.push(f); else told.splice(at,1);
+    buzz(10); var c=facts(); $('facts').children[f].focus({preventScroll:true});
+    dots.forEach(function(d,k){ var ok=fits(k); if(!ok&&!d.out) fall(d,k); else if(ok&&d.out) back(d,k); });
+    var t=['no','one','two','three','four'][told.length];
+    $('tally').textContent= c===1?'Found them. '+t.charAt(0).toUpperCase()+t.slice(1)+' detail'+(told.length>1?'s':'')+', and no name.' : !told.length?'Hidden again. One of 80.' : 'Only '+c+' people fit that now.';
+    if(c===1) move(dots[me],[{transform:'none'},{transform:'translateY(-14px) scale(1.6)',offset:.4},{transform:'scale(1.5)'}],700,SPRING,{delay:520,fill:'backwards'}); dots[me].classList.toggle('found',c===1);
+  });
 
-  // 4. Borrow a prompt. {a|b|c} becomes a menu. Choices only, so nobody types patient details here.
+  // 4. Borrow a prompt. {a|b|c} becomes a word you can tap through. Choices only, so nobody types patient details here.
   var JOB='{occupational therapist|nurse|physiotherapist|dietitian|speech and language therapist|doctor|pharmacist}';
   var LIB=[
-    ['Practise a conversation','You are {the daughter|the husband|a close friend} of someone facing {life after a stroke|a dementia diagnosis|a move into a care home}. You have no medical background. You are tired and worried. I am the '+JOB+' involved in their care.\n\nAsk me the questions you would actually have. Tell me when I use words you do not understand. Tell me when an instruction is not clear enough to follow at home. Push back if my answers are too clinical.\n\nKeep going until you feel you understand what is happening and what you need to do.'],
+    ['Practise a conversation','You are {the daughter|the husband|a close friend} of someone who has {had a stroke|dementia|just moved into a care home}. You have no medical background. You are tired and worried. I am the '+JOB+' involved in their care.\n\nAsk me the questions you would actually have. Tell me when I use words you do not understand. Tell me when an instruction is not clear enough to follow at home. Push back if my answers are too clinical.\n\nKeep going until you feel you understand what is happening and what you need to do.'],
     ['Find the evidence','Find the most relevant studies on {preventing falls at home|getting people moving early in hospital|reducing missed appointments|safer discharge from hospital}.\n\nThen translate the findings into NHS operational impact. For each insight include:\nwhat the study found\nwhat it means in practice for NHS services\nimpact on {cost, staffing, or patient flow|staff time|patient experience}\nwhether it is realistically implementable\n\nInclude citations.'],
     ['Write clear guidance','Act as a clinical documentation assistant helping a '+JOB+' build a reusable {swallowing|fatigue management|falls prevention|wound care} guidance template.\n\nUse clear headings, short paragraphs, plain English at reading age eleven, and a warm tone written directly to the patient and the family member supporting them.\n\nDo not invent patient specific details. If something has not been provided write ‘to be personalised by clinician’ in that field.']
   ];
-  var cur=0, NOTE=$('copied').textContent;
-  function tab(n,focus){
-    cur=n; $('copied').textContent=NOTE;
-    $('tabs').innerHTML=LIB.map(function(p,x){return '<button type="button" role="tab" id="t'+x+'" aria-controls="lift" aria-selected="'+(x===n)+'" tabindex="'+(x===n?0:-1)+'">'+p[0]+'</button>';}).join('');
-    $('lift').setAttribute('aria-labelledby','t'+n);
-    $('lift').innerHTML=LIB[n][1].replace(/\{([^}]+)\}/g,function(_,o){return '<select aria-label="Choose what fits">'+o.split('|').map(function(x){return '<option>'+x+'</option>';}).join('')+'</select>';});
-    if(focus) $('t'+n).focus();
+  var cur=0, NOTE=$('copied').textContent, OPTS=[], AT=[];
+  function tab(k,focus){
+    cur=k; $('copied').textContent=NOTE; OPTS=[]; AT=[];
+    $('tabs').innerHTML=LIB.map(function(p,x){return '<button type="button" role="tab" id="t'+x+'" aria-controls="lift" aria-selected="'+(x===k)+'" tabindex="'+(x===k?0:-1)+'">'+p[0]+'</button>';}).join('');
+    $('lift').setAttribute('aria-labelledby','t'+k);
+    $('lift').innerHTML=LIB[k][1].replace(/\{([^}]+)\}/g,function(_,o){ o=o.split('|'); OPTS.push(o); AT.push(0); return '<button type="button" class="reel" data-r="'+(OPTS.length-1)+'"><span>'+o[0]+'</span><i class="sr">, change this</i></button>'; });
+    if(focus) $('t'+k).focus();
   }
+  function roll(r,to,wait){
+    var b=$('lift').querySelectorAll('.reel')[r], w=b.firstChild; AT[r]=(to+OPTS[r].length)%OPTS[r].length; $('copied').textContent=NOTE;
+    return move(w,[{transform:'none',opacity:1},{transform:'translateY(-110%)',opacity:0}],90,'ease-in',{delay:wait||0}).then(function(){ w.textContent=OPTS[r][AT[r]]; $('reelSay').textContent=OPTS[r][AT[r]]; return move(w,[{transform:'translateY(110%)',opacity:0},{transform:'none',opacity:1}],240,SPRING); });
+  }
+  $('lift').addEventListener('click',function(e){ var b=e.target.closest('.reel'); if(b){ buzz(6); roll(+b.dataset.r,AT[+b.dataset.r]+1); } });
+  $('shuf').addEventListener('click',function(){ buzz(10); AT.forEach(function(a,r){ roll(r,a+1+Math.floor(Math.random()*(OPTS[r].length-1)),r*90); }); });
   $('tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tab(+b.id.slice(1),true); });
   $('tabs').addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ e.preventDefault(); tab((cur+d+LIB.length)%LIB.length,true); } });
   $('copy').addEventListener('click',function(){
-    var s=$('lift').querySelectorAll('select'), k=0, text=LIB[cur][1].replace(/\{[^}]+\}/g,function(){return s[k++].value;});
-    var bad=function(){ $('copied').textContent='That didn’t copy. Press and hold the text to copy it yourself.'; };
-    if(!navigator.clipboard) return bad();
-    navigator.clipboard.writeText(text).then(function(){ $('copied').textContent='Copied. Keep patient details out of it when you paste. If you are ever unsure ask your IG lead first.'; },bad);
+    var k=0, text=LIB[cur][1].replace(/\{[^}]+\}/g,function(){ var v=OPTS[k][AT[k]]; k++; return v; });
+    var no=function(){ $('copied').textContent='That didn’t copy. Press and hold the text to copy it yourself.'; };
+    if(!navigator.clipboard) return no();
+    navigator.clipboard.writeText(text).then(function(){ $('copied').textContent='Copied. Keep patient details out of it when you paste. If you are ever unsure ask your IG lead first.'; },no);
   });
   tab(0);
 })();
