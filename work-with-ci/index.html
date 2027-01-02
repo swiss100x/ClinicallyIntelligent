@@ -153,6 +153,12 @@ footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-
 .sh-mode button[aria-pressed="true"]{background:var(--bg);box-shadow:0 0 0 1.5px currentColor}
 .sh-mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sh-sheet .sh-mode{margin-bottom:22px}.sf-mode{margin-top:32px}
+/* the need, beside the training offer */
+.facts2{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;gap:22px}
+.facts2 li{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding-top:20px;border-top:1px solid var(--line)}
+.facts2 b{font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,11vw,4.6rem);line-height:.95;letter-spacing:-.04em;font-variation-settings:"opsz" 144,"SOFT" 100}
+.facts2 span{max-width:24em}
+.facts2-src{margin:20px 0 0;font-size:1rem;color:var(--ink-soft)}.facts2-src a{color:inherit}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -181,6 +187,11 @@ footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-
   <div class="lead2"><div>
   <h2>Develop capability.</h2>
   <p class="intro">Practical AI education and development built around real healthcare work, for individuals, teams and services.</p>
+  <ul class="facts2">
+    <li><b>69%</b><span>of NHS employees say their employer has given them no formal training in generative AI.</span></li>
+    <li><b>48%</b><span>of NHS workers who’ve used it for work say it hasn’t saved them any time.</span></li>
+  </ul>
+  <p class="facts2-src">Source: <a href="https://www.deloitte.com/uk/en/about/press-room/more-than-half-of-nhs-workers-have-used-genai-at-work-deloitte-research-finds.html">Deloitte UK GenAI Workforce Survey, 2026</a>. <a href="https://clinicallyintelligent.com/why-ci/">See all the numbers</a></p>
   </div>
   <figure class="shot"><img src="work-with-ci-read-the-label.jpg" width="722" height="1083" loading="lazy" alt="Juwon holding a microphone beside a slide titled Read the label, which shows AI output as a food packet."><figcaption>Read the label: practical AI for dietitians.</figcaption></figure></div>
   <div class="offers">
