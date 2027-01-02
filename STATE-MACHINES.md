@@ -55,6 +55,7 @@ invitation -> page1 -> page2 <-> page3
 
 - `current` issue on the desk. Picking the same issue again does nothing. "Back to the latest" returns to it.
 - Shelf or list view: the "See as a list" toggle (`aria-pressed`).
+- New issues arrive by themselves: `.github/workflows/sync-issues.yml` checks Beehiiv every hour and updates `/data/issues.json`. Hand-written extras (topic, idea, try, watch) go in the overrides file.
 - Data: `/data/issues.json`, with `/data/issues-overrides.json` on top, and a built-in sample if both fail.
 - Publication only: the campaign intro shows for `utm_source` of `banner`, `poster`, `email` or `qr`.
 

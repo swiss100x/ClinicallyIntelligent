@@ -1,0 +1,54 @@
+# Checks Beehiiv every hour and adds new issues to the website.
+# To run it straight away: Actions tab > Sync issues from Beehiiv > Run workflow.
+# GitHub pauses schedules on public repos after 60 days with no commits. If that
+# happens it emails you, and one click in the Actions tab turns it back on.
+name: Sync issues from Beehiiv
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**", "data/issues-overrides.json"]
+  pull_request:
+    paths: [".github/**", "data/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-issues-${{ github.ref }}
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/sync_issues.py --check
+
+  sync:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: sync
+        run: python3 .github/scripts/sync_issues.py
+      - name: Save and publish
+        # Runs even if one issue needs a look, so the others still go live.
+        if: always() && steps.sync.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/issues.json publication/covers overview/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publication: sync issues from Beehiiv"
+          git push
+          # Commits made with the built-in token don't rebuild GitHub Pages, so ask for it.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
