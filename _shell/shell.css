@@ -1,6 +1,5 @@
 /* CI shell. Paste inside the page <style>, after the page's own rules. */
-.site-head,.sh-sheet,.site-foot{--bg:#f4efe4;--panel:#1f5f3f;--line:#d9d1bf;--amber:#d98a1e;--ink:#0c0b0a;--moss-text:#1f5f3f;
---serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter Tight",Arial,Helvetica,sans-serif}
+/* Colours come from the page: --bg --ink --line --panel --amber --moss-text --serif --sans. */
 
 /* ===== CI shell: shared header and footer ===== */
 .site-head{color:var(--ink);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,3vw,32px);background:var(--bg);transition:box-shadow .2s}
@@ -26,7 +25,7 @@
 .sh-sheet li a[aria-current="page"]{color:var(--moss-text)}
 .sh-sheet .sh-more{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
 .sh-sheet .sh-more a{font:500 1.05rem var(--sans);color:var(--ink)}
-body.sh-open{overflow:hidden}
+body.sh-open{overflow:clip}html:has(body.sh-open){overflow:hidden}
 footer.site-foot{opacity:1;margin:clamp(64px,10vw,120px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(env(safe-area-inset-bottom,0px) + 40px);border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;max-width:none}
 footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margin-top:0}
 .sf-in{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
@@ -42,3 +41,12 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 .site-foot.dark .sf-legal{border-top-color:rgba(244,239,228,.18)}
 .sf-legal p{margin:0 0 8px;max-width:62em}
 @media (prefers-reduced-motion: reduce){.site-head,.sh-menu i{transition:none}}
+/* phones: text at 16px or more, tap targets at 44px or more */
+@media(max-width:879px){.sh-quick,.sh-menu{font-size:1rem;min-height:44px;display:inline-flex;align-items:center;line-height:1}
+footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}.site-foot ul{gap:0}.site-foot a{display:inline-flex;align-items:center;min-height:44px}.sh-sheet .sh-more{gap:0}.sh-sheet .sh-more a{display:flex;align-items:center;min-height:44px}.sf-legal{opacity:.85}}
+/* appearance switch: match the device, light or dark */
+.sh-mode{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.sh-mode button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:none;color:inherit;font:500 1rem/1 var(--sans);cursor:pointer}
+.sh-mode button[aria-pressed="true"]{background:var(--bg);box-shadow:0 0 0 1.5px currentColor}
+.sh-mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sh-sheet .sh-mode{margin-bottom:22px}.sf-mode{margin-top:32px}

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resources: get it wrong in here | Clinically Intelligent</title>
+<link rel="canonical" href="https://clinicallyintelligent.com/resources/">
+<meta name="description" content="A practice room for using AI in healthcare, with every free resource on the walls: the AI Safety Check, the Prompting Guide, ready-made prompts, posters, exercises and straight answers.">
+<meta property="og:title" content="Get it wrong in here."><meta property="og:description" content="A practice room for AI in healthcare. Made-up notes, made-up people, and everything on the walls is free."><meta property="og:url" content="https://clinicallyintelligent.com/resources/"><meta property="og:image" content="https://clinicallyintelligent.com/assets/og-home.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* chosen appearance, before the page paints */try{var m=localStorage.getItem('ci_theme');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
+<style>
+:root{--bg:#f4efe4;--paper:#fbf8f1;--ink:#0c0b0a;--soft:#4a4841;--moss:#1f5f3f;--deep:#123726;--line:#d9d1bf;--amber:#d98a1e;--panel:#1f5f3f;--moss-text:#1f5f3f;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter Tight",Arial,Helvetica,sans-serif}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark;--bg:#12110f;--ink:#efe9dc;--soft:#b9b2a3;--moss:#7cc39c;--line:#34322c;--panel:#173f2c;--moss-text:#7cc39c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12110f;--ink:#efe9dc;--soft:#b9b2a3;--moss:#7cc39c;--line:#34322c;--panel:#173f2c;--moss-text:#7cc39c}}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 var(--sans);overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,5vw,48px)}
+.open{padding-block:clamp(44px,8vw,96px) clamp(40px,7vw,80px)}
+h1,.big{font:400 clamp(3.2rem,11vw,7.6rem)/.92 var(--serif);letter-spacing:-.04em;margin:0;color:var(--moss);font-variation-settings:"opsz" 144,"SOFT" 100}
+.open p{font:400 clamp(1.2rem,2.8vw,1.6rem)/1.35 var(--serif);max-width:24em;margin:clamp(18px,3vw,30px) 0 0;font-variation-settings:"opsz" 36,"SOFT" 100}
+.jump{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:26px;font-weight:600}
+.jump a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.toy{padding-block:clamp(56px,9vw,112px)}
+.toy>.wrap{display:grid;gap:clamp(26px,4vw,56px)}
+h2{font:300 clamp(2.2rem,5.6vw,3.9rem)/1.03 var(--serif);letter-spacing:-.028em;margin:0 0 12px;text-wrap:balance;font-variation-settings:"opsz" 120,"SOFT" 100}
+.say{margin:0;max-width:27em;font-size:1.1rem}
+.act{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;background:#1f5f3f;color:#f4efe4}
+.act.ghost{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.full{margin:24px 0 0}
+.full b{display:block;font-weight:600}
+.full a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.fine{font-size:1rem;margin:14px 0 0;opacity:.85}
+@media(min-width:900px){.toy>.wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.say-side{position:sticky;top:100px;align-self:start}}
+
+@media(max-width:899px){.say-side{display:contents}.toy .full{order:3;margin:0}}
+
+/* paper stays paper in both modes */
+.sheets,.sheet2{--ink:#0c0b0a;--soft:#4a4841;--line:#d9d1bf;--paper:#fbf8f1;color-scheme:light}
+
+/* the page says "play", so the word does */
+.hop{display:inline-block;will-change:transform;cursor:default;touch-action:manipulation}
+
+/* 1: a draft you can pick up and throw */
+#draft{background:#1f5f3f;color:#f4efe4;overflow:hidden}
+.sheets{display:grid;gap:16px;color:var(--ink)}
+.sheet{background:var(--paper);padding:clamp(18px,3.2vw,32px);border-radius:2px;position:relative}
+.sheet small{display:block;font-size:1rem;color:var(--soft);margin-bottom:8px}
+.sheet p{margin:0;font:400 clamp(1.3rem,3vw,1.75rem)/1.35 var(--serif);font-variation-settings:"opsz" 36,"SOFT" 100}
+.slot{position:relative;border-radius:2px;box-shadow:inset 0 0 0 1.5px rgba(244,239,228,.35)}
+.slot .gone{position:absolute;inset:0;display:grid;place-items:center;color:#f4efe4;font:400 1.5rem/1.2 var(--serif)}
+#card{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 2px 0 #d9d1bf,0 14px 30px -12px rgba(0,0,0,.45);z-index:1}
+#card.held{cursor:grabbing}#card.still{cursor:default;touch-action:auto}
+.stamp{position:absolute;top:12px;right:14px;padding:4px 12px;border-radius:3px;background:#1f5f3f;color:#fff;font:600 1.05rem/1.3 var(--sans);opacity:0;pointer-events:none}
+.stamp.h{background:#8a5208}
+.sheet mark,.chunk.hit{background:linear-gradient(#f3cf8f,#f3cf8f) no-repeat 0 0/100% 100%;color:inherit;padding:0 .1em}
+.sweep{animation:sweep .55s .1s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes sweep{from{background-size:0 100%}}
+button.chunk{display:inline;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;background:#ece5d5;border:0;border-bottom:2px solid #8a5208;border-radius:3px 3px 0 0;padding:.16em .3em;margin:.12em 0;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:none}
+button.chunk:hover{background:#f6e6c8}
+button.chunk.no{opacity:.5;border-color:transparent}
+#draft .act{background:#f4efe4;color:var(--deep)}#draft .act.ghost{background:none;color:#f4efe4}
+#dActs{flex-wrap:nowrap}#dActs .act{flex:1;justify-content:center;max-width:240px}
+.verdict{margin-top:18px;max-width:34em;min-height:7.6em}.verdict b{display:block;font:400 1.6rem/1.2 var(--serif);margin-bottom:8px}
+
+/* 2: seven keys. Each group has a colour and a name, never colour alone. */
+#prompt{background:#0f0e0c;color:#efe9dc}
+.g1{--t:#1f5f3f;--h:#dce9df;--d:#123726}.g2{--t:#8a5208;--h:#f6e6c8;--d:#553204}.g3{--t:#2a567f;--h:#dbe6f0;--d:#173450}
+.sheet2{background:#fbf8f1;color:var(--ink);border-radius:2px;padding:clamp(18px,3vw,32px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.lab{font-weight:600;margin:0}
+.count{display:inline-flex;align-items:baseline;gap:7px;font-weight:600;padding:4px 12px;border-radius:999px;background:#9c3517;color:#fff;transition:background-color .3s}
+.count.zero{background:#1f5f3f}
+.count b{display:inline-block;font:500 1.35rem/1.1 var(--serif)}
+.ln{margin:0 0 11px}.ln:last-child{margin-bottom:0}.ln:empty{display:none}
+.ln ul{margin:0;padding-left:1.1em}
+.ln .w{display:inline-block;white-space:pre}
+.sheet2{min-height:300px}
+.ln.new{background:var(--h);color:var(--t);box-shadow:0 0 0 5px var(--h)}
+.ln .bad{text-decoration:underline wavy #b4441f;text-decoration-thickness:1.5px;text-underline-offset:.25em}
+.tell{margin:16px 0;min-height:4.9em;max-width:38em}
+.tell b{display:block;font:400 1.4rem/1.25 var(--serif);margin-bottom:3px}
+.keys{display:grid;grid-template-columns:auto auto;gap:12px 14px}.keys>.g3{grid-column:1/-1}
+.keys p{margin:0 0 6px;font-weight:600;color:var(--h)}
+.row{display:flex;flex-wrap:wrap;gap:10px 7px}
+.key{position:relative;flex:1 1 auto;min-height:54px;padding:8px 9px;border:0;border-radius:7px;background:var(--h);color:var(--t);font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 6px 0 var(--t);margin-bottom:6px;transition:transform .09s,box-shadow .09s,background-color .15s,color .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key:active{transform:translateY(6px);box-shadow:0 0 0 var(--t)}
+.key[aria-pressed=true]{transform:translateY(4px);box-shadow:0 2px 0 var(--d),inset 0 0 0 1.5px var(--h);background:var(--t);color:#fff}
+.key[aria-pressed=true]:active{transform:translateY(6px);box-shadow:0 0 0 var(--d),inset 0 0 0 1.5px var(--h)}
+.key svg{position:absolute;right:5px;top:5px;width:11px;height:11px;opacity:0}.key[aria-pressed=true] svg{opacity:1}
+.drop{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;z-index:15;pointer-events:none}
+.mine{margin-top:24px;padding-top:18px;border-top:1px solid #3a372f}
+.typed{margin:8px 0 0;font-size:1.1rem;line-height:1.75}
+.typed span{color:var(--h);border-bottom:2px solid var(--h)}
+.typed .lit{background:var(--h);color:var(--t)}
+#prompt .act.ghost{color:#efe9dc}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:620px){.keys{grid-template-columns:auto auto auto;gap:18px}.keys>.g3{grid-column:auto}}
+
+/* 3: the crowd */
+#who{background:#e4a247;color:#16100a}
+.tally{font:300 clamp(1.7rem,4.4vw,2.6rem)/1.12 var(--serif);margin:0;min-height:2.24em;font-variation-settings:"opsz" 96,"SOFT" 100}
+.crowd{display:grid;grid-template-columns:repeat(10,1fr);overflow:hidden;margin:12px 0 0;padding-top:16px;touch-action:manipulation;border-bottom:2px solid #16100a}
+.crowd.pick i{cursor:pointer}
+.crowd i{position:relative;height:clamp(44px,5.6vw,58px);transform-origin:50% 100%;-webkit-tap-highlight-color:transparent}
+.crowd i::before,.crowd i::after{content:"";position:absolute;left:50%;translate:-50% 0;background:#16100a;transition:background-color .2s}
+.crowd i::before{width:15px;height:15px;border-radius:50%;bottom:calc(var(--b) + 2px)}
+.crowd i::after{width:27px;height:var(--b);border-radius:13px 13px 0 0;bottom:0}
+.crowd i.me{z-index:2}.crowd i.found{transform:scale(1.5)}.crowd i.me::before,.crowd i.me::after{background:#fbf8f1}
+@media(hover:hover){.crowd.pick i:hover::before,.crowd.pick i:hover::after{background:#6b3d06}}
+@media(min-width:620px){.crowd{grid-template-columns:repeat(16,1fr)}}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.fact{min-height:56px;padding:9px 12px;border:0;border-radius:7px;background:#fbf8f1;color:#16100a;font-weight:600;line-height:1.25;text-align:left;box-shadow:0 6px 0 #16100a;margin-bottom:6px;transition:transform .09s,box-shadow .09s;touch-action:manipulation}
+.fact:active{transform:translateY(6px);box-shadow:0 0 0 #16100a}
+.fact[aria-pressed=true]{transform:translateY(4px);box-shadow:0 2px 0 #5a3a0c;background:#16100a;color:#fbf8f1}
+.fact:disabled{opacity:.45;cursor:default}
+#who .act{background:#16100a;color:#f4efe4}#who .act.ghost{background:none;color:#16100a}
+#who .full a{text-decoration-color:#16100a}
+#who :focus-visible{outline-color:#16100a}
+
+/* 4: borrow a prompt */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{background:none;border:0;padding:12px 0;min-height:48px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--moss)}
+.lift{font:400 clamp(1.15rem,2.5vw,1.45rem)/1.7 var(--serif);white-space:pre-line;font-variation-settings:"opsz" 30,"SOFT" 100}
+.reel{display:inline-block;vertical-align:middle;max-width:100%;min-height:44px;padding:6px 12px;margin:3px 1px;border:0;border-radius:6px;background:#dce9df;color:#123726;font:600 1.05rem/1.3 var(--sans);text-align:left;box-shadow:0 4px 0 #1f5f3f;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.reel:active{transform:translateY(3px);box-shadow:0 1px 0 #1f5f3f}
+.reel span{display:block}
+
+/* ===== THE WAY IN: a button bursts through the page, and you go in after it ===== */
+.enter{position:relative;height:calc(100svh - 64px + 130svh)}
+.pin{position:sticky;top:64px;height:calc(100svh - 64px);min-height:500px;overflow:clip;background:#1b1a16}
+.stage,.hero{position:absolute;inset:0}
+.hero{z-index:2;color:var(--ink);transform-origin:var(--hx,50%) var(--hy,65%);pointer-events:none}
+.hero.off{visibility:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero a,.hero button,.sheetlet{pointer-events:auto}
+.hcopy{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:clamp(18px,4.4svh,64px) clamp(20px,5vw,48px) 0}
+.hcopy h1{font-size:clamp(3.3rem,min(15.5vw,11svh),8.4rem);line-height:.88}
+.hcopy p{font:400 clamp(1.1rem,1.9vw,1.45rem)/1.35 var(--serif);max-width:21em;margin:14px 0 0;font-variation-settings:"opsz" 36,"SOFT" 100}
+.walk{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:600;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.hole{position:absolute;left:50%;bottom:7%;width:min(88vw,46svh);aspect-ratio:1.13;transform:translateX(-50%)}
+@media(min-width:860px){.hcopy{padding-top:clamp(40px,11svh,120px)}.hcopy h1{max-width:5em;font-size:clamp(5rem,min(9.4vw,17.5svh),9.4rem)}.hcopy p{max-width:17em}.hole{left:auto;right:max(5vw,calc(50vw - 540px));bottom:12%;width:min(47vw,74svh,640px);transform:none}}
+#push{position:absolute;z-index:4;left:20%;top:3%;width:60%;height:62%;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#push:focus-visible{outline:4px solid var(--ink);outline-offset:6px}
+#cap{transition:transform .32s cubic-bezier(.3,1.9,.5,1)}#cap.dn{transform:translateY(62px);transition:transform .07s ease-in}
+.sheetlet{position:absolute;left:0;top:0;width:92px;height:118px;margin:-59px 0 0 -46px;padding:11px 9px;background:linear-gradient(160deg,#fffdf7,#efe7d6);color:#16130d;font:600 .8rem/1.15 var(--sans);box-shadow:0 2px 3px rgba(0,0,0,.18),0 9px 16px -7px rgba(0,0,0,.45);z-index:3;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.sheetlet::after{content:"";position:absolute;inset:54px 9px 12px;background:repeating-linear-gradient(#b9b09c 0 2px,transparent 2px 9px);opacity:.6}
+dialog{border:0;padding:0;background:none;color:#16130d;color-scheme:light}
+#slap{width:min(88vw,430px);margin:auto;overflow:visible}#slap::backdrop{background:rgba(12,11,10,.28)}
+#slap .big-paper{padding:30px 26px 26px;background:radial-gradient(120% 90% at 50% 42%,#fffefb 0 45%,#ece3d0);border-radius:3px;box-shadow:0 30px 60px -18px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.25);transform:rotate(-3.5deg)}
+#slap small,#slap .you{display:block;font-size:1rem;color:#5a554a}
+#slap .it{margin:6px 0 20px;font:400 2.1rem/1.12 var(--serif);letter-spacing:-.015em;font-variation-settings:"opsz" 72,"SOFT" 100}
+#slap .rs{position:absolute;right:16px;top:12px;padding:5px 11px;border:3px solid #a83a1a;border-radius:5px;color:#a83a1a;font-weight:600;transform:rotate(7deg)}
+#slap .you b{display:block;color:#16130d;font:italic 400 1.35rem/1.3 var(--serif)}
+#slap .pt{margin:18px 0 0}
+
+/* ===== THE ROOM: five walls, and you're standing in the middle. Drag to look around. ===== */
+.stage{z-index:1;--W:440px;--H:560px;--A:302.8px;--ey:calc(50% - 38px);overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+--w1:#f0e8d7;--w2:#dccfb5;--d1:#226847;--d2:#184d33;--fl:#8b7c63;--ce:#e9e3d6;--tt:#1f5f3f;background:linear-gradient(var(--ce) var(--ey),var(--fl) var(--ey))}
+:root[data-theme="dark"] .stage{--w1:#4b473c;--w2:#2c2a23;--d1:#17452f;--d2:#0d2a1c;--fl:#2b2720;--ce:#25231e;--tt:#c4ecd3;--lamp:.1}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .stage{--w1:#4b473c;--w2:#2c2a23;--d1:#17452f;--d2:#0d2a1c;--fl:#2b2720;--ce:#25231e;--tt:#c4ecd3;--lamp:.1}}
+@media(min-width:860px){.stage{--ey:calc(50% - 16px);--W:900px;--H:600px;--A:619.4px}}
+.stage.drag{cursor:grabbing}.stage.drag *{cursor:grabbing!important}
+.world{position:absolute;inset:0;perspective:var(--P,320px);perspective-origin:50% var(--ey)}
+.wall{position:absolute;width:var(--W);height:var(--H);left:calc(50% - var(--W)/2);top:calc(var(--ey) - var(--H)/2);transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0 -1px;background:
+radial-gradient(70% 60% at 50% 0,rgba(255,250,232,var(--lamp,.75)),transparent),
+linear-gradient(90deg,rgba(40,28,8,.3),transparent 9%,transparent 91%,rgba(40,28,8,.3)),
+linear-gradient(transparent 66.500%,#b98b3e 66.500%,#e0b970 67.200%,#9b7230 69.300%,rgba(0,0,0,.35) 69.300%,transparent 71.500%),
+linear-gradient(var(--w1),var(--w2) 69%,var(--d1) 69%,var(--d2) 95.500%,#15130f 95.500%)}
+.floor,.ceil{position:absolute;left:0;width:100%;height:calc(var(--A)*.8);clip-path:polygon(0 0,100% 0,60% 100%,40% 100%)}
+.floor{top:calc(100% - 1px);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.05) 30%,rgba(255,245,220,.12)),repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(0,0,0,.14) calc(25% - 1px) 25%),var(--fl)}
+.ceil{bottom:calc(100% - 1px);transform-origin:50% 100%;transform:rotateX(90deg);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(#fffdf2,#fffdf2) 50% 76%/34% 26% no-repeat,repeating-linear-gradient(90deg,transparent 0 calc(16.660% - 2px),rgba(0,0,0,.13) calc(16.660% - 2px) 16.660%),repeating-linear-gradient(transparent 0 72px,rgba(0,0,0,.13) 72px 74px),var(--ce)}
+.wall h3{position:absolute;left:0;right:0;top:18px;margin:0;text-align:center;color:var(--tt);font:400 54px/1 var(--serif);letter-spacing:-.035em;font-variation-settings:"opsz" 144,"SOFT" 100}
+.wall h3 span{display:block;margin-top:5px;font:500 17px/1.2 var(--sans);letter-spacing:0;opacity:.85}
+.hang{position:absolute;inset:104px 14px 14px;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:18px 20px;transform-style:preserve-3d}
+@media(min-width:860px){.wall h3{font-size:72px;top:22px}.hang{inset:126px 60px 24px;gap:22px 34px}}
+.hang li{transform-style:preserve-3d;transform:translateZ(10px) rotate(var(--r,0deg))}
+.ob{position:relative;display:block;padding:0;border:0;background:none;color:#16130d;text-align:left;text-decoration:none;cursor:pointer;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .35s cubic-bezier(.3,1.7,.5,1);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-drag:none}
+@media(hover:hover){.ob:hover{transform:translateZ(26px) rotate(-2.5deg)}}.ob:active{transform:translateZ(8px) scale(.97)}
+.ob:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 8px #0c0b0a}
+.ob img{display:block;width:var(--iw,142px);height:auto;border:4px solid #fffdf7;box-shadow:0 2px 3px rgba(0,0,0,.3),0 16px 22px -10px rgba(0,0,0,.6);-webkit-user-drag:none;pointer-events:none}
+.ob.cv::before{content:"";position:absolute;z-index:1;left:50%;top:-9px;width:56px;height:20px;margin-left:-28px;background:rgba(243,207,143,.86);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.dy{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%) translateZ(8px);padding:5px 9px;background:#16130d;color:#fbf8f1;border-radius:3px;font:600 15.5px/1.15 var(--sans);white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+.ix,.gm,.wk{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.ix{width:186px;min-height:128px;padding:13px 14px;background:linear-gradient(transparent 41px,#c9573a 41px 43px,transparent 43px),repeating-linear-gradient(transparent 0 20px,#c5d3de 20px 21px) 0 43px,#fffdf7;box-shadow:0 2px 3px rgba(0,0,0,.25),0 14px 20px -10px rgba(0,0,0,.55)}
+.ix b{display:block;font:500 17px/24px var(--sans);white-space:nowrap}.ix span{display:block;margin-top:10px;font:italic 400 16px/21px var(--serif)}
+.pn::before{content:"";position:absolute;z-index:1;left:50%;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd596,#d98a1e 45%,#7c4a06);box-shadow:3px 6px 5px rgba(0,0,0,.4)}
+.st{width:172px;min-height:118px;padding:16px 15px;font:400 21px/1.16 var(--serif);background:linear-gradient(165deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.07)),var(--c);box-shadow:0 1px 1px rgba(0,0,0,.2),0 16px 16px -10px rgba(0,0,0,.5);border-radius:0 0 26px 2px/0 0 8px 2px;font-variation-settings:"opsz" 30,"SOFT" 100}
+.gm{width:180px;height:122px;padding:11px 13px;border-radius:5px;background:var(--c);color:var(--k);font:600 17px/1.15 var(--sans);box-shadow:0 2px 3px rgba(0,0,0,.3),0 16px 22px -10px rgba(0,0,0,.6)}
+.gm i{position:absolute;font-style:normal;pointer-events:none}
+.gm.a i{right:-12px;bottom:-9px;width:104px;height:66px;background:#fffdf7;transform:translateZ(34px) rotate(9deg);box-shadow:0 12px 14px -6px rgba(0,0,0,.5);background-image:repeating-linear-gradient(#b9b09c 0 3px,transparent 3px 12px);background-origin:content-box;background-clip:content-box,border-box;padding:12px 11px}
+.gm.b i{bottom:-10px;width:44px;height:42px;border-radius:7px;transform:translateZ(34px);background:var(--h);box-shadow:0 7px 0 var(--t),0 15px 12px -3px rgba(0,0,0,.6)}
+.gm.c i{bottom:0;width:30px;height:28px;border-radius:15px 15px 0 0;background:#16100a}.gm.c i::before{content:"";position:absolute;left:6px;top:-20px;width:18px;height:18px;border-radius:50%;background:inherit}
+.gm.c i.w{width:58px;height:58px;right:-8px;bottom:-8px;border-radius:29px 29px 0 0;background:#fbf8f1;transform:translateZ(38px);filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}.gm.c i.w::before{left:12px;top:-38px;width:34px;height:34px}
+.gm.d i{right:-2px;bottom:-10px;padding:9px 13px;border-radius:17px 17px 3px 17px;background:#16130d;color:#fbf8f1;font:400 20px/1.1 var(--serif);transform:translateZ(36px) rotate(-5deg);box-shadow:0 12px 12px -5px rgba(0,0,0,.5)}
+.wk{width:180px;min-height:84px;padding:12px 14px;background:#fffdf7;border-left:7px solid #d98a1e;font:600 17px/1.2 var(--sans);box-shadow:0 2px 3px rgba(0,0,0,.25),0 14px 20px -10px rgba(0,0,0,.55)}.wk span{display:block;margin-top:5px;font-weight:400;font-size:16px;color:#4a4841}
+.scrap{position:absolute;padding:8px 10px;max-width:150px;background:#fffdf7;color:#26231b;font:italic 400 15.5px/1.2 var(--serif);box-shadow:0 2px 4px rgba(0,0,0,.35);transform:translateZ(6px) rotate(var(--r));display:none}
+@media(min-width:860px){.scrap{display:block}.ob img{--iw:200px}.ix{width:226px}.st{width:216px;min-height:136px;font-size:24px}.gm{width:222px;height:150px;font-size:19px}.wk{width:222px}.tri .ob img{--iw:184px}}
+.tri .ob img{--iw:122px}.tri .dy{width:118px;white-space:normal;text-align:center;bottom:-18px}.tri{column-gap:44px}
+@media(min-width:860px){.tri .ob img{--iw:190px}.tri .dy{width:auto;white-space:nowrap;bottom:-12px}}
+.clock{position:absolute;right:26px;top:20px;width:58px;height:58px;border-radius:50%;background:#fffdf7;box-shadow:0 0 0 5px #16130d,0 8px 10px 3px rgba(0,0,0,.35);transform:translateZ(8px)}
+.clock i{position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;height:20px;background:#16130d;transform-origin:50% 100%;transform:rotate(252deg)}.clock i+i{height:15px;width:4px;transform:rotate(141deg)}
+.glance{position:absolute;z-index:3;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:0 10px;pointer-events:none}
+.glance button{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(12,11,10,.84);color:#f4efe4;font-weight:600}
+.glance button[aria-pressed=true]{background:#f4efe4;color:#0c0b0a;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.hint{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:999px;margin:0;background:#e4a247;color:#16100a;font-weight:600;box-shadow:0 6px 14px -4px rgba(0,0,0,.5);transition:opacity .4s}.hint.gone{opacity:0}
+
+@media(max-height:680px){.hint{display:none}.glance{gap:5px}.glance button{padding:0 11px}}
+
+/* something you've pulled off the wall */
+.thing{width:min(94vw,720px);max-height:88svh;margin:auto;overflow:auto;border-radius:3px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7)}
+.thing::backdrop{background:rgba(12,14,11,.7)}
+.pg{padding:20px clamp(18px,4vw,36px) clamp(22px,4vw,36px);background:#fffdf8;color:#16130d}
+.pg h2{margin:0 64px 14px 0;font-size:clamp(1.9rem,5vw,2.7rem)}
+.shut{position:sticky;float:right;top:12px;margin:12px 12px 0 0;z-index:2;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#ece5d5;font-weight:600}
+.pg img{display:block;width:min(56%,210px);height:auto;margin:0 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.35),0 14px 24px -12px rgba(0,0,0,.5)}
+@media(min-width:640px){.pg .pic{display:grid;grid-template-columns:210px 1fr;gap:32px;align-items:center}.pg .pic img{margin:0;width:100%}}
+.what{margin:0;font:400 clamp(1.2rem,2.7vw,1.45rem)/1.32 var(--serif);font-variation-settings:"opsz" 36,"SOFT" 100}
+.ptx{margin-top:18px;padding-left:16px;border-left:2px solid #d98a1e;white-space:pre-line}.ptx mark{background:#fbe3b6;color:inherit;border-radius:2px}
+.ptx summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#d98a1e;text-underline-offset:.22em}
+.pg .act.ghost{color:#16130d}.lnk{min-height:48px;padding:0 6px;border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#d98a1e;text-underline-offset:.22em}
+.said{margin:10px 0 0;font-weight:600}.said:empty{display:none}.ig{margin:16px 0 0;color:#5a554a}
+
+/* no moving camera for people who've asked for less motion */
+.calm .enter,.calm .pin{height:auto;position:relative;top:0}.calm .pin{overflow:visible}.calm .hero,.calm .stage{position:relative;height:calc(100svh - 64px);min-height:560px}.calm .hero{overflow:clip}
+
+/* the prompt keys sit on a machine, and the answer prints out of it */
+.keys{grid-template-columns:auto auto!important}.keys>.g3{grid-column:1/-1!important}
+.mach{position:relative;z-index:1;padding:20px clamp(12px,2.4vw,24px) 20px;border-radius:16px 16px 10px 10px;background:linear-gradient(#35322b,#211f1a 12%,#1a1814);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 16px 26px -8px #000}
+.mach .tell{margin:16px 0 18px;padding:12px 14px;min-height:5.9em;max-width:none;border-radius:6px;background:#0d2418;color:#cfe6d6;box-shadow:inset 0 3px 8px #000}
+@media(max-width:619px){.mach .tell{min-height:7.5em}}
+.mouth{height:12px;border-radius:6px;background:#000;box-shadow:inset 0 3px 5px #000,0 1px 0 rgba(255,255,255,.22)}
+.paper{margin:-25px clamp(20px,4vw,40px) 0;position:relative;z-index:2;overflow:hidden;padding-bottom:12px}
+.paper .sheet2{padding-bottom:34px;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px));background:linear-gradient(#b8b09d,#fbf8f1 20px)}
+
+/* the one you hid grows out of the picture */
+#who{position:relative;z-index:2}.crowd{overflow:visible;perspective:700px}
+.crowd i.me.found{transform:translate(var(--gx),var(--gy)) scale(var(--gs));z-index:5;filter:drop-shadow(0 3px 3px rgba(22,16,10,.35))}
+.tally{position:relative;z-index:6}
+
+/* the relative answers back */
+.ask{position:relative;display:block;width:calc(100% - 8px);margin:calc(clamp(56px,9vw,112px)*-1 - 34px) 0 46px;min-height:150px;padding:24px 26px;border:0;border-radius:30px 30px 30px 4px;background:#16100a;color:#fbf8f1;text-align:left;box-shadow:0 22px 34px -16px rgba(0,0,0,.6);z-index:3;touch-action:manipulation}
+:root[data-theme="dark"] .ask{background:#fbf8f1;color:#16100a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ask{background:#fbf8f1;color:#16100a}}
+.ask::after{content:"";position:absolute;left:0;bottom:-26px;border:solid transparent;border-width:0 34px 28px 0;border-right-color:transparent;border-top:28px solid;border-top-color:inherit;border-bottom:0;color:#16100a;border-left:0}
+.ask::after{border:0;width:38px;height:28px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.ask b{display:block;font:400 clamp(1.7rem,4.6vw,2.8rem)/1.1 var(--serif);letter-spacing:-.02em;font-variation-settings:"opsz" 96,"SOFT" 100}
+.ask span{display:block;margin-bottom:8px;opacity:.8}
+@media(max-width:899px){.ask{margin-top:0}}
+#borrow{position:relative;z-index:3}
+
+.next{padding-block:clamp(56px,9vw,110px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.next{display:grid;gap:clamp(56px,8vw,72px)}@media(min-width:900px){.next{grid-template-columns:1fr 1fr}}
+.verdict:empty{min-height:0;margin-top:0}
+.ask .more{margin:14px 0 0;font-weight:600;text-decoration:underline;text-decoration-color:#d98a1e;text-decoration-thickness:2px;text-underline-offset:.22em;opacity:1}
+.mach .now{display:block;margin-top:8px;color:#fff}
+@media(max-width:859px){.gm.d i{right:6px;bottom:8px}}
+@media(max-width:859px) and (max-height:600px){.hcopy{padding-top:12px}.hcopy h1{font-size:3.1rem}.hcopy p{font-size:1.05rem;margin-top:8px}.walk{margin-top:0}}
+/* short screens: the hint sits beside the last button instead of over the wall */
+@media(max-height:680px){.hint{display:flex;align-items:center;position:static;transform:none;order:9;min-height:44px;padding:0 14px}.hint.gone{display:none}}
+/* CI shell. Paste inside the page <style>, after the page's own rules. */
+/* Colours come from the page: --bg --ink --line --panel --amber --moss-text --serif --sans. */
+
+/* ===== CI shell: shared header and footer ===== */
+.site-head{color:var(--ink);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px clamp(16px,3vw,32px);background:var(--bg);transition:box-shadow .2s}
+.site-head.scrolled{box-shadow:0 1px 0 var(--line)}
+.site-head.dark{background:var(--panel);color:#f4efe4}
+.site-head.dark.scrolled{box-shadow:0 1px 0 rgba(244,239,228,.18)}
+.sh-logo{display:block;margin-right:auto;line-height:0}
+.sh-logo img{height:44px;width:auto;display:block}
+.sh-nav{display:none;gap:26px;align-items:center}
+.sh-nav a,.sh-cta,.sh-menu{font:500 .95rem/1 var(--sans);color:inherit;text-decoration:none;padding:10px 0;border-bottom:1.5px solid transparent}
+.sh-nav a:hover{border-bottom-color:currentColor}
+.sh-nav a[aria-current="page"]{border-bottom-color:currentColor;font-weight:600}
+.sh-cta{font-weight:600;border-bottom-color:var(--amber)}
+.sh-menu{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sh-menu i{display:inline-block;width:18px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .2s}
+.sh-menu[aria-expanded="true"] i{transform:scaleY(.15)}
+.sh-quick{font:500 .95rem/1 var(--sans);color:inherit;text-decoration:none;padding:10px 0}
+@media(min-width:880px){.sh-nav{display:flex}.sh-menu,.sh-quick{display:none}}
+.sh-sheet{position:fixed;inset:0;z-index:19;background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 84px) clamp(20px,5vw,48px) calc(env(safe-area-inset-bottom,0px) + 32px);overflow-y:auto}
+.sh-sheet[hidden]{display:none}
+.sh-sheet ul{list-style:none;margin:0;padding:0}
+.sh-sheet li a{display:block;font-family:var(--serif);font-size:clamp(2rem,9vw,2.8rem);line-height:1.1;padding:10px 0;text-decoration:none;color:var(--ink);letter-spacing:-.02em;font-variation-settings:"opsz" 96,"SOFT" 100}
+.sh-sheet li a[aria-current="page"]{color:var(--moss-text)}
+.sh-sheet .sh-more{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.sh-sheet .sh-more a{font:500 1.05rem var(--sans);color:var(--ink)}
+body.sh-open{overflow:clip}html:has(body.sh-open){overflow:hidden}
+footer.site-foot{opacity:1;margin:clamp(64px,10vw,120px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(env(safe-area-inset-bottom,0px) + 40px);border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;max-width:none}
+footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margin-top:0}
+.sf-in{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.sf-grid{display:grid;grid-template-columns:1fr;gap:32px 48px}
+@media(min-width:760px){.sf-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.sf-grid img{height:44px;width:auto;display:block;margin-bottom:14px}
+.sf-tag{font-family:var(--serif);font-size:1.3rem;margin:0 0 10px;font-variation-settings:"opsz" 36,"SOFT" 100}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.site-foot a{color:inherit;text-underline-offset:.2em}
+.site-foot ul a{text-decoration:none}
+.site-foot ul a:hover{text-decoration:underline}
+.sf-legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;opacity:.75}
+.site-foot.dark .sf-legal{border-top-color:rgba(244,239,228,.18)}
+.sf-legal p{margin:0 0 8px;max-width:62em}
+@media (prefers-reduced-motion: reduce){.site-head,.sh-menu i{transition:none}}
+/* phones: text at 16px or more, tap targets at 44px or more */
+@media(max-width:879px){.sh-quick,.sh-menu{font-size:1rem;min-height:44px;display:inline-flex;align-items:center;line-height:1}
+footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}.site-foot ul{gap:0}.site-foot a{display:inline-flex;align-items:center;min-height:44px}.sh-sheet .sh-more{gap:0}.sh-sheet .sh-more a{display:flex;align-items:center;min-height:44px}.sf-legal{opacity:.85}}
+/* appearance switch: match the device, light or dark */
+.sh-mode{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.sh-mode button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:none;color:inherit;font:500 1rem/1 var(--sans);cursor:pointer}
+.sh-mode button[aria-pressed="true"]{background:var(--bg);box-shadow:0 0 0 1.5px currentColor}
+.sh-mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sh-sheet .sh-mode{margin-bottom:22px}.sf-mode{margin-top:32px}
+
+footer.site-foot{margin-top:0}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/resources/" aria-current="page">Resources</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
+<div class="sh-sheet" id="sh-sheet" hidden><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/" aria-current="page">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
+<main>
+
+<!-- ===== THE WAY IN: the button, then the room. Each thing on the walls opens the <dialog> with the same id further down. ===== -->
+<section class="enter" id="enter" aria-label="The practice room"><div class="pin" id="pin">
+<div class="hero" id="hero"><svg id="tear" aria-hidden="true"></svg>
+<div class="hcopy"><h1>Get it wrong in&nbsp;here.</h1>
+<p>This is our practice room. The notes and people are made up, nobody’s marking you and everything on the walls is free. Go on, press it.</p>
+<a class="walk" id="walk" href="#room">Or go straight in</a></div>
+<div class="hole" id="hole"><button type="button" id="push" aria-label="Send without checking"></button></div></div>
+<div class="stage" id="room"><div class="world" id="world">
+<section class="wall" style="--n:0" aria-label="Practice"><div class="face"></div><div class="floor"></div><div class="ceil"></div><h3>Practice<span>Get it wrong, then go again</span></h3><div class="clock" aria-hidden="true"><i></i><i></i></div><ul class="hang"><li style="--r:-2deg"><a class="ob gm a" href="#draft" style="--c:#1f5f3f;--k:#fbf8f1">Send it or hold it?<i></i></a></li><li style="--r:1.5deg"><a class="ob gm b" href="#prompt" style="--c:#16130d;--k:#fbf8f1">Fix a lazy prompt<i style="left:18px;--h:#dce9df;--t:#1f5f3f"></i><i style="left:70px;--h:#f6e6c8;--t:#b06f12"></i><i style="left:122px;--h:#dbe6f0;--t:#2a567f"></i></a></li><li style="--r:1deg"><a class="ob gm c" href="#who" style="--c:#e4a247;--k:#16100a">Hide someone<i style="left:14px"></i><i style="left:50px;height:22px"></i><i style="left:86px;height:32px"></i><i class="w"></i></a></li><li style="--r:-1.5deg"><a class="ob gm d" href="#borrow" style="--c:#fbf8f1;--k:#16130d">Face the hard questions<i>Is it my fault?</i></a></li><li style="--r:1deg"><button type="button" class="ob wk" data-open="ai-safety-challenge">The AI Safety Challenge<span>Four decisions</span></button></li><li style="--r:-1deg"><button type="button" class="ob wk" data-open="would-you-send-it">Would you send it?<span>The full exercise</span></button></li></ul></section>
+<section class="wall" style="--n:1" aria-label="Guides"><div class="face"></div><div class="floor"></div><div class="ceil"></div><h3>Guides<span>The full versions</span></h3><p class="scrap" aria-hidden="true" style="--r:4deg;right:46px;bottom:60px">Whoever keeps taking the good pens, we know.</p><ul class="hang"><li style="--r:-2deg"><button type="button" class="ob cv" data-open="ai-safety-check"><img src="/resources/img/safety-check.jpg" width="520" height="736" alt=""><span class="dy">Safety Check</span></button></li><li style="--r:1.6deg"><button type="button" class="ob cv" data-open="ai-prompting-guide"><img src="/resources/img/prompting-guide.jpg" width="520" height="736" alt=""><span class="dy">Prompting Guide</span></button></li></ul></section>
+<section class="wall" style="--n:2" aria-label="Prompts"><div class="face"></div><div class="floor"></div><div class="ceil"></div><h3>Prompts<span>Copy and go</span></h3><p class="scrap" aria-hidden="true" style="--r:-5deg;left:40px;bottom:54px">Kettle’s just boiled. You won’t get to drink it.</p><ul class="hang"><li style="--r:-1.6deg"><button type="button" class="ob ix pn" data-open="prompt-conversation"><b>Practise a conversation</b><span>“You are tired and worried…”</span></button></li><li style="--r:1.4deg"><button type="button" class="ob ix pn" data-open="prompt-evidence"><b>Find the evidence</b><span>“Include citations.”</span></button></li><li style="--r:1deg"><button type="button" class="ob ix pn" data-open="prompt-guidance"><b>Write clear guidance</b><span>“Plain English. A warm tone.”</span></button></li><li style="--r:-2deg"><button type="button" class="ob cv" data-open="carer-template"><img src="/resources/img/carer-template.jpg" width="520" height="736" alt=""><span class="dy">Carer pack</span></button></li></ul></section>
+<section class="wall" style="--n:3" aria-label="Posters"><div class="face"></div><div class="floor"></div><div class="ceil"></div><h3>Posters<span>Print them and stick them up</span></h3><p class="scrap" aria-hidden="true" style="--r:3deg;right:30px;bottom:34px">Laminator’s jammed. Again.</p><ul class="hang tri"><!--tri--><li style="--r:-1.6deg"><button type="button" class="ob cv" data-open="wall-poster"><img src="/resources/img/wall-poster.jpg" width="520" height="736" alt=""><span class="dy">Pause before you paste</span></button></li><li style="--r:1.4deg"><button type="button" class="ob cv" data-open="one-page-reminder"><img src="/resources/img/reminder.jpg" width="520" height="736" alt=""><span class="dy">One-page reminder</span></button></li><li style="--r:-0.8deg"><button type="button" class="ob cv" data-open="reference-poster"><img src="/resources/img/reference-poster.jpg" width="520" height="736" alt=""><span class="dy">The detailed one</span></button></li></ul></section>
+<section class="wall" style="--n:4" aria-label="Answers"><div class="face"></div><div class="floor"></div><div class="ceil"></div><h3>Answers<span>Straight to the point</span></h3><ul class="hang"><li style="--r:-2deg"><button type="button" class="ob st" style="--c:#f3cf8f" data-open="answer-chatgpt-at-work">Can I use ChatGPT at work?</button></li><li style="--r:1.5deg"><button type="button" class="ob st" style="--c:#cfe0d2" data-open="answer-letters">Can it draft my letters?</button></li><li style="--r:1deg"><button type="button" class="ob st" style="--c:#f0b9a0" data-open="answer-references">Does it make up references?</button></li><li style="--r:-1.4deg"><button type="button" class="ob st" style="--c:#dbe6f0" data-open="answer-free-training">Is there free AI training?</button></li><li style="--r:2deg"><button type="button" class="ob st" style="--c:#f6e6c8" data-open="answer-ot">What can AI do for OTs?</button></li></ul></section>
+
+</div><div class="glance" role="group" aria-label="Turn to a wall"><p class="hint" id="hint">← Drag to look around →</p><button type="button" data-n="0" aria-pressed="true">Practice</button><button type="button" data-n="1" aria-pressed="false">Guides</button><button type="button" data-n="2" aria-pressed="false">Prompts</button><button type="button" data-n="3" aria-pressed="false">Posters</button><button type="button" data-n="4" aria-pressed="false">Answers</button></div></div>
+</div></section>
+<dialog id="slap" aria-labelledby="slIt"><div class="big-paper" id="slBox"><span class="rs" aria-hidden="true">Sent</span><small>AI wrote</small><p class="it" id="slIt"></p><p class="you">You wrote <b id="slYou"></b></p><p class="pt" id="slPt"></p><div class="acts"><button class="act" type="button" id="comein">Come into the room</button><button class="act ghost" type="button" id="peel">Press it again</button></div></div></dialog>
+
+<!-- ===== THE THINGS ON THE WALLS. Links sent to colleagues use these ids, so don't rename them. ===== -->
+<noscript><style>dialog.thing{display:block;position:static;margin:24px auto}</style></noscript>
+<dialog class="thing" id="ai-safety-check" aria-label="The AI Safety Check"><button type="button" class="shut">Put it back</button><div class="pg"><h2>The AI Safety Check</h2><div class="pic"><img src="/resources/img/safety-check.jpg" width="520" height="736" loading="lazy" alt="Front page of the Clinician’s AI Safety Check"><div><p class="what">Three questions to ask before you use AI, and nine checks if you want the detail.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/field-guides/safety-check/">Open the Safety Check</a><a class="act ghost" href="https://clinicallyintelligent.com/field-guides/safety-check/The_Clinicians_AI_Safety_Check_Field_Guide_01.pdf">Download the PDF</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="ai-prompting-guide" aria-label="The AI Prompting Guide"><button type="button" class="shut">Put it back</button><div class="pg"><h2>The AI Prompting Guide</h2><div class="pic"><img src="/resources/img/prompting-guide.jpg" width="520" height="736" loading="lazy" alt="Cover of the Clinician’s AI Prompting Guide, a notebook with the parts of a prompt written on it"><div><p class="what">The seven parts of a good prompt, with worked examples.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">Open the Prompting Guide</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="prompt-conversation" aria-label="Practise a conversation"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Practise a conversation</h2><div class=""><div><p class="what">AI plays a worried relative, so you find the hard questions before they do.</p><div class="ptx"><div>You are a <mark>[family member or patient]</mark> of someone facing <mark>[condition or situation]</mark>. You have no medical background. You are tired and worried. I am the <mark>[health professional]</mark> involved in their care.
+
+Ask me the questions you would actually have. Tell me when I use words you do not understand. Tell me when an instruction is not clear enough to follow at home. Push back if my answers are too clinical.
+
+Keep going until you feel you understand what is happening and what you need to do.</div></div><div class="acts"><button type="button" class="act" data-copy>Copy the prompt</button><a class="act ghost" href="https://clinicallyintelligent.com/downloads/Prompt-01-Roleplay-Clinically-Intelligent.pdf">Download the PDF</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p><p class="ig">Made-up or composite scenarios only, never a real patient. If you are ever unsure ask your IG lead before you paste anything.</p></div></div></div></dialog>
+<dialog class="thing" id="prompt-evidence" aria-label="Find the evidence"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Find the evidence</h2><div class=""><div><p class="what">Turns research into what it means for your service. Open the references before you trust them.</p><div class="ptx"><div>Find the most relevant studies on <mark>[topic]</mark>.
+
+Then translate the findings into NHS operational impact. For each insight include:
+- what the study found
+- what it means in practice for NHS services
+- impact on cost, staffing, or patient flow
+- whether it is realistically implementable
+
+Include citations.</div></div><div class="acts"><button type="button" class="act" data-copy>Copy the prompt</button><a class="act ghost" href="https://clinicallyintelligent.com/downloads/Prompt-02-Operational-Research-Clinically-Intelligent.pdf">Download the PDF</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="prompt-guidance" aria-label="Write clear guidance"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Write clear guidance</h2><div class=""><div><p class="what">Builds a guidance sheet a tired carer could follow.</p><div class="ptx"><div>Act as a clinical documentation assistant helping a <mark>[health professional]</mark> build a reusable <mark>[type of intervention]</mark> guidance template.
+
+I will give you a composite patient scenario and the <mark>[strategies / exercises / techniques]</mark> I have prescribed. Produce the output as a document laid out simply and clearly so a patient or carer can read it without effort.
+
+Use clear headings, short paragraphs, plain English at reading age eleven, and a warm tone written directly to the patient and the family member supporting them.</div><details><summary>Show the rest of it</summary><div>Explain each <mark>[strategy / exercise / technique]</mark> using established clinical knowledge. Do not invent patient specific details. If something has not been provided write ‘to be personalised by clinician’ in that field.
+
+Scenario and <mark>[strategies / exercises / techniques]</mark>: <mark>[PASTE HERE]</mark>
+
+Template:
+
+About this guidance.
+- What these <mark>[strategies / exercises / techniques]</mark> are for.
+- Why your clinician has chosen them for you.
+- What they should help with day to day.
+
+<mark>[Strategy / Exercise / Technique]</mark> one through four.
+- What this is.
+- When to use it.
+- How to use it.
+- How your family or carer can help.
+- What good looks like.
+- If it is not working.
+
+Building these into your day.
+- How to fit these into normal life without it feeling like extra work.
+- How to start small.
+- What to do on a hard day.
+
+When to get in touch.
+- Contact your team if.
+- Contact your GP if.
+- Call 111 if.
+- Call 999 if.
+
+Questions for your next visit.
+Notes from home.</div></details></div><div class="acts"><button type="button" class="act" data-copy>Copy the prompt</button><a class="act ghost" href="https://clinicallyintelligent.com/downloads/Prompt-03-Documentation-Clinically-Intelligent.pdf">Download the PDF</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p><p class="ig">Made-up or composite scenarios only, never a real patient. If you are ever unsure ask your IG lead before you paste anything.</p></div></div></div></dialog>
+<dialog class="thing" id="carer-template" aria-label="Carer guidance pack"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Carer guidance pack</h2><div class="pic"><img src="/resources/img/carer-template.jpg" width="520" height="736" loading="lazy" alt="Cover of the pack: Three tools. Three lanes. One workflow."><div><p class="what">All three prompts, a worked example and the carer guidance template, in one PDF.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/downloads/Issue-04-Complete-Pack-Clinically-Intelligent.pdf">Download the pack</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="would-you-send-it" aria-label="Would you send it?"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Would you send it?</h2><div class=""><div><p class="what">Three notes, three AI drafts. You decide what goes out. It takes about a minute.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/work/would-you-send-it/">Start the exercise</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="ai-safety-challenge" aria-label="The AI Safety Challenge"><button type="button" class="shut">Put it back</button><div class="pg"><h2>The AI Safety Challenge</h2><div class=""><div><p class="what">Four decisions about one made-up patient. Would you make the right call?</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/field-guides/safety-check/challenge/">Take the challenge</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="quick-games" aria-label="Four quick games"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Four quick games</h2><div class=""><div><p class="what">Check a draft, fix a prompt, hide someone and face the hard questions. They’re in the practice room.</p><div class="acts"><a class="act" href="#games">Go to the games</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="wall-poster" aria-label="Pause before you paste"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Pause before you paste</h2><div class="pic"><img src="/resources/img/wall-poster.jpg" width="520" height="736" loading="lazy" alt="Wall poster: Pause before you paste, with three questions and what to do next"><div><p class="what">The wall poster. For the office, or next to the kettle.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/field-guides/safety-check/CI_AI_Safety_Check_Wall_Poster_A4.pdf">Print it on A4</a><a class="act ghost" href="https://clinicallyintelligent.com/field-guides/safety-check/CI_AI_Safety_Check_Wall_Poster_A3.pdf">Print it on A3</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="one-page-reminder" aria-label="The one-page reminder"><button type="button" class="shut">Put it back</button><div class="pg"><h2>The one-page reminder</h2><div class="pic"><img src="/resources/img/reminder.jpg" width="520" height="736" loading="lazy" alt="One-page AI Safety Check reminder"><div><p class="what">The whole safety check on one side of A4. Keep it by your desk.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/field-guides/safety-check/AI_Safety_Check_one_page_reminder_A4.pdf">Print it on A4</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="reference-poster" aria-label="The detailed poster"><button type="button" class="shut">Put it back</button><div class="pg"><h2>The detailed poster</h2><div class="pic"><img src="/resources/img/reference-poster.jpg" width="520" height="736" loading="lazy" alt="A3 poster: Before you open the tool, ask three questions"><div><p class="what">All nine checks, and what to do if something goes wrong.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/field-guides/safety-check/CI_AI_Safety_Check_Reference_Poster_A3.pdf">Print it on A3</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="answer-chatgpt-at-work" aria-label="Can I use ChatGPT at work?"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Can I use ChatGPT at work?</h2><div class=""><div><p class="what">It depends on your Trust. Here’s how to find out where you stand.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/answers/can-nhs-staff-use-chatgpt/">Read the answer</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="answer-letters" aria-label="Can it draft my letters?"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Can it draft my letters?</h2><div class=""><div><p class="what">Yes, for the drafting. It’s what you paste in that you need to think about.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/answers/chatgpt-draft-clinic-letters-discharge-summaries/">Read the answer</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="answer-references" aria-label="Does it make up references?"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Does it make up references?</h2><div class=""><div><p class="what">Yes. It can, it does, and the fake ones look exactly like the real ones.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/answers/does-chatgpt-make-up-references/">Read the answer</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="answer-free-training" aria-label="Is there free AI training?"><button type="button" class="shut">Put it back</button><div class="pg"><h2>Is there free AI training?</h2><div class=""><div><p class="what">Yes, more than most people realise. What’s free, what’s funded and what you’d pay for.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/answers/free-ai-training-nhs-staff/">Read the answer</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+<dialog class="thing" id="answer-ot" aria-label="What can AI do for OTs?"><button type="button" class="shut">Put it back</button><div class="pg"><h2>What can AI do for OTs?</h2><div class=""><div><p class="what">Where OT work gets stuck, where AI might help, and what stays with you.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/answers/occupational-therapists-ai/">Read the answer</a><button type="button" class="lnk" data-send>Send to a colleague</button></div><p class="said" role="status"></p></div></div></div></dialog>
+
+<!-- ===== THE GAMES ===== -->
+<div class="wrap open" id="games"><h2 class="big" aria-label="Have a play."><span aria-hidden="true">Have a <span id="play">play.</span></span></h2>
+<p>Four things you can’t practise on a real shift. Nothing to read first, just have a go.</p>
+<nav class="jump" aria-label="On this page"><a href="#draft">Send it or hold it?</a><a href="#prompt">Fix a prompt</a><a href="#who">Hide someone</a><a href="#borrow">Face the hard questions</a></nav></div>
+
+<section class="toy" id="draft"><div class="wrap"><div class="say-side"><div>
+<h2>Send it or hold it?</h2><p class="say">It’s the end of the shift. AI has tidied up three of your notes. Flick each draft right to send it, or left to hold it back.</p></div>
+<p class="full">Liked that? There’s a longer one.<br><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Open Would you send it?</a><br><a href="#room">Back to the room</a></p></div>
+<div><div class="sheets"><div class="sheet"><small id="dNo">Your note, 1 of 3</small><p id="dSrc"></p></div>
+<div class="slot"><div class="gone" id="dGone" aria-hidden="true" hidden>Sent</div><div class="sheet" id="card"><small>The AI draft</small><p id="dAi"></p><b class="stamp" id="stS" aria-hidden="true">Send it</b><b class="stamp h" id="stH" aria-hidden="true">Hold it</b></div></div></div>
+<div class="verdict" id="dOut" role="status"></div>
+<div class="acts" id="dActs"></div>
+<p class="fine">Made-up notes. Nothing you do here is saved.</p></div></div></section>
+
+<section class="toy" id="prompt"><div class="wrap"><div class="say-side"><div>
+<h2>Fix a lazy prompt.</h2><p class="say">Someone typed “Write something about fatigue.” Two things in the answer are made up. Press the keys until they’re gone.</p></div>
+<p class="full">The structure, three worked examples and the checks to run first.<br><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">Open the AI Prompting Guide</a><br><a href="#room">Back to the room</a></p></div>
+<div><div class="mach"><div class="keys" id="keys"></div>
+<div class="tell" id="tell" role="status"></div><div class="mouth"></div></div>
+<div class="paper" id="paper"><div class="sheet2" id="printed"><p class="top"><span class="lab">What comes back</span><span class="count" id="count"><b id="countN">2</b> made up</span></p><div id="answer"></div></div></div>
+<div class="mine"><p class="lab">Your prompt now</p><p class="typed" id="typed"></p>
+<div class="acts"><button class="act" type="button" id="pCopy">Copy prompt</button><button class="act ghost" type="button" id="pClear" hidden>Start again</button></div></div>
+<p class="fine">We wrote these answers to show the pattern. There’s no live AI on this page.</p></div></div></section>
+
+<section class="toy" id="who"><div class="wrap"><div class="say-side"><div>
+<h2>Hide someone.</h2><p class="say">You took the name out. Is that enough? Pick one of these 80 people to hide. Then share a few harmless details and see if they stay hidden.</p></div>
+<p class="full">Nine checks for before, during and after you use AI.<br><a href="https://clinicallyintelligent.com/field-guides/safety-check/">Open the AI Safety Check</a><br><a href="#room">Back to the room</a></p></div>
+<div><p class="tally" id="tally" role="status">Pick someone to hide.</p><div class="crowd pick" id="crowd" aria-hidden="true"></div>
+<div class="facts" id="facts" hidden></div>
+<div class="acts"><button class="act" type="button" id="pickD">Pick for me</button></div>
+<p class="fine">Made-up people. There’s no safe number of details.</p></div></div></section>
+
+<section class="toy" id="borrow"><div class="wrap"><div class="say-side"><div>
+<h2>Face the hard questions.</h2><p class="say">AI can play the worried relative, so you hear it here first. Tap the green words to change who you’re talking to, then copy the prompt and try it for real.</p></div>
+<p class="full">We wrote these questions. Your AI will come up with its own.<br><a href="#prompt-conversation">See the whole prompt</a><br><a href="#room">Back to the room</a></p></div>
+<div><button type="button" class="ask" id="ask"><span id="askWho"></span><b id="askQ" aria-live="polite"></b><span class="more">Tap for another question</span></button><div class="tabs" role="tablist" aria-label="Prompts" id="tabs"></div><div class="lift" id="lift" role="tabpanel" tabindex="0"></div>
+<div class="acts"><button class="act" type="button" id="copy">Copy this prompt</button><button class="act ghost" type="button" id="shuf">Shuffle</button><span class="sr" id="reelSay" role="status"></span></div><p class="fine" id="copied" role="status">Keep patient details out of it. If you are ever unsure ask your IG lead before you paste anything.</p></div></div></section>
+
+<div class="wrap next"><div><h2>Want to do this with your team?</h2><p class="say">We run AI training for healthcare teams and individuals, built around the work you already do.</p><div class="acts"><a class="act" href="https://clinicallyintelligent.com/work-with-ci/">See training and projects</a></div></div>
+<div><h2>What should we make next?</h2><p class="say">Tell us what’s slowing you down. If we can make something that helps, it’ll end up here.</p><div class="acts"><a class="act ghost" href="https://clinicallyintelligent.com/problems/">Tell us what gets in the way</a></div></div></div>
+</main>
+<footer class="site-foot"><div class="sf-in"><div class="sf-grid"><div><img src="/assets/ci-logo.png" width="83" height="120" alt=""><p class="sf-tag">Education. Design. Change.</p><p style="margin:0">A clinician-led initiative exploring better ways to learn and work in healthcare.</p><p style="margin:14px 0 0"><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></p></div><nav aria-label="Site"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li><li><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a></li><li><a href="https://clinicallyintelligent.com/founder/">About the founder</a></li></ul></nav><nav aria-label="Resources"><ul><li><a href="https://read.clinicallyintelligent.com/">Subscribe free</a></li><li><a href="https://clinicallyintelligent.com/answers/">CI Answers</a></li><li><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a></li><li><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a></li><li><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Would you send it?</a></li><li><a href="https://clinicallyintelligent.com/problems">Problems</a></li></ul></nav></div><div class="sf-mode"><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div></div><div class="sf-legal"><p>Clinically Intelligent is written in a personal capacity and is not affiliated with Barts Health NHS Trust. Nothing here implies NHS endorsement.</p><p>Consumer AI tools discussed have not been assessed against DCB0129 or DCB0160. Nothing here is clinical advice. Never enter patient identifiable information into a consumer AI tool. If you are ever unsure ask your IG lead before you upload anything.</p></div></div></footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-head'), b=h&&h.querySelector('.sh-menu'), s=document.getElementById('sh-sheet');
+  if(!h) return;
+  function onS(){ h.classList.toggle('scrolled', window.scrollY>4); } onS(); window.addEventListener('scroll',onS,{passive:true});
+  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus({preventScroll:true}); } }
+  b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
+  document.addEventListener('keydown',function(e){
+    if(s.hidden) return;
+    if(e.key==='Escape'){ set(false); b.focus({preventScroll:true}); return; }
+    if(e.key==='Tab'){
+      var f=[b].concat([].slice.call(s.querySelectorAll('a'))), i=f.indexOf(document.activeElement);
+      if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.addEventListener('resize',function(){ if(window.innerWidth>=880 && !s.hidden) set(false); });
+  s.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
+})();
+</script>
+<script>
+(function(){
+  var r=document.documentElement, b=[].slice.call(document.querySelectorAll('.sh-mode button'));
+  function paint(){ var m=r.dataset.theme||''; b.forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.mode===m); }); }
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    var m=x.dataset.mode; if(m) r.dataset.theme=m; else delete r.dataset.theme;
+    try{ if(m) localStorage.setItem('ci_theme',m); else localStorage.removeItem('ci_theme'); }catch(e){}
+    paint();
+  }); });
+  paint();
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);}, D=document, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm) D.documentElement.classList.add('calm');
+  var hero=$('hero'), pin=$('pin'), enter=$('enter'), room=$('room'), world=$('world'), tear=$('tear'), push=$('push');
+  function buzz(n){ if(!calm&&navigator.vibrate) try{navigator.vibrate(n);}catch(e){} }
+  var seed=11; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+  function f(n){ return n.toFixed(1); }
+
+  // ---------- the torn page ----------
+  // One drawing: the page with a real hole in it (you can see the room through it), curled paper round the edge, and the button.
+  var N=17, edge=[], tip=[]; for(var i=0;i<N;i++){ edge.push([i/N*Math.PI*2+(rnd()-.5)*.16, 1+(rnd()-.5)*.1]); tip.push([.22+rnd()*.3,(rnd()-.5)*.2]); }
+  var cx,cy,S,VW,VH;
+  function at(a,r){ return [cx+Math.cos(a)*r*236*S, cy+Math.sin(a)*r*178*S]; }
+  function draw(){
+    var h=hero.getBoundingClientRect(), b=$('hole'); VW=hero.offsetWidth; VH=hero.offsetHeight;
+    var bw=b.offsetWidth, bh=b.offsetHeight, bl=b.offsetLeft-(getComputedStyle(b).transform!=='none'?bw/2:0), bt=b.offsetTop; S=bw/600; cx=bl+bw/2; cy=bt+bh*.56;
+    hero.style.setProperty('--hx',cx+'px'); hero.style.setProperty('--hy',cy+'px');
+    var P=edge.map(function(e){return at(e[0],e[1]);}), hole='M'+P.map(function(p,i){ var q=P[(i+1)%N], mx=(p[0]+q[0])/2+(cx-(p[0]+q[0])/2)*.045, my=(p[1]+q[1])/2+(cy-(p[1]+q[1])/2)*.045; return (i?'':f(p[0])+' '+f(p[1]))+'Q'+f(mx)+' '+f(my)+' '+f(q[0])+' '+f(q[1]); }).join('')+'Z';
+    var flaps=P.map(function(p,i){ var q=P[(i+1)%N], a=(edge[i][0]+(i===N-1?edge[0][0]+Math.PI*2:edge[i+1][0]))/2, t=at(a+tip[i][1],1+tip[i][0]), m=[(p[0]+q[0])/2,(p[1]+q[1])/2], g='fl'+i;
+      return '<linearGradient id="'+g+'" gradientUnits="userSpaceOnUse" x1="'+f(m[0])+'" y1="'+f(m[1])+'" x2="'+f(t[0])+'" y2="'+f(t[1])+'"><stop offset="0" stop-color="#a99d83"/><stop offset=".28" stop-color="#e6dcc6"/><stop offset=".62" stop-color="#fffdf6"/><stop offset="1" stop-color="#dccfb4"/></linearGradient>'
+      +'<path class="flap" style="transform-origin:'+f(m[0])+'px '+f(m[1])+'px" fill="url(#'+g+')" d="M'+f(p[0])+' '+f(p[1])+'Q'+f(p[0]+(t[0]-m[0])*.62)+' '+f(p[1]+(t[1]-m[1])*.62)+' '+f(t[0])+' '+f(t[1])+'Q'+f(q[0]+(t[0]-m[0])*.5)+' '+f(q[1]+(t[1]-m[1])*.5)+' '+f(q[0])+' '+f(q[1])+'Q'+f((m[0]*.95+cx*.05))+' '+f((m[1]*.95+cy*.05))+' '+f(p[0])+' '+f(p[1])+'Z"/>'; }).join('');
+    var s=S, X=function(x){return f(cx+(x-300)*s);}, Y=function(y){return f(cy+(y-297)*s);};
+    function el(x,y,rx,ry,fill,more){ return '<ellipse cx="'+X(x)+'" cy="'+Y(y)+'" rx="'+f(rx*s)+'" ry="'+f(ry*s)+'" fill="'+fill+'" '+(more||'')+'/>'; }
+    function tube(y1,y2,rx,ry,fill){ return '<path fill="'+fill+'" d="M'+X(300-rx)+' '+Y(y1)+'V'+Y(y2)+'A'+f(rx*s)+' '+f(ry*s)+' 0 0 0 '+X(300+rx)+' '+Y(y2)+'V'+Y(y1)+'Z"/>'; }
+    tear.innerHTML='<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="'+f(5*s)+'" dy="'+f(13*s)+'" stdDeviation="'+f(9*s)+'" flood-color="#1c1405" flood-opacity=".42"/></filter>'
+      +'<clipPath id="in"><path d="'+hole+'"/><rect x="'+X(40)+'" y="'+f(cy-560*s)+'" width="'+f(520*s)+'" height="'+f(560*s)+'"/></clipPath>'
+      +'<linearGradient id="side"><stop offset="0" stop-color="#5f3704"/><stop offset=".16" stop-color="#b8700f"/><stop offset=".36" stop-color="#f3b04e"/><stop offset=".55" stop-color="#d98a1e"/><stop offset="1" stop-color="#5a3303"/></linearGradient>'
+      +'<radialGradient id="topg" cx=".38" cy=".26" r=".85"><stop offset="0" stop-color="#ffdda0"/><stop offset=".42" stop-color="#efa63e"/><stop offset="1" stop-color="#cf7f14"/></radialGradient>'
+      +'<linearGradient id="metal"><stop offset="0" stop-color="#15140f"/><stop offset=".3" stop-color="#6a665b"/><stop offset=".5" stop-color="#26241e"/><stop offset="1" stop-color="#0a0908"/></linearGradient>'
+      +'<radialGradient id="deep" gradientUnits="userSpaceOnUse" cx="'+f(cx)+'" cy="'+f(cy)+'" r="'+f(240*s)+'" gradientTransform="translate(0 '+f(cy*.246)+') scale(1 .754)"><stop offset=".5" stop-color="#07130d" stop-opacity=".35"/><stop offset="1" stop-color="#050a07" stop-opacity=".92"/></radialGradient></defs>'
+      +'<path id="dark" fill="url(#deep)" d="'+hole+'"/>'
+      +'<path id="page" fill="var(--bg)" fill-rule="evenodd" d="M'+(-VW)+' '+(-VH)+'H'+VW*2+'V'+VH*2+'H'+(-VW)+'Z'+hole+'"/>'
+      +'<g filter="url(#sh)">'+flaps+'</g>'
+      +'<g clip-path="url(#in)"><g id="whole">'+tube(262,470,206,122,'url(#metal)')+el(300,262,206,122,'#35322a')+el(300,264,190,110,'#0b0a08')
+      +'<g id="cap">'+tube(150,300,176,101,'url(#side)')+el(300,150,176,101,'url(#topg)','stroke="#ffe2b0" stroke-opacity=".55" stroke-width="'+f(3*s)+'"')+el(300,154,146,80,'none','stroke="#8a5208" stroke-opacity=".35" stroke-width="'+f(5*s)+'"')
+      +'<g transform="translate('+X(300)+' '+Y(150)+') scale('+f(s*100)/100+' '+f(s*66)/100+')" font-family="Inter Tight,Arial,sans-serif" font-weight="600" font-size="45" fill="#16100a" text-anchor="middle" letter-spacing="-.8"><text y="-13">Send without</text><text y="39">checking</text></g></g></g></g>';
+  }
+  draw();
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ draw(); });
+  // It starts as a flat page. Then something pushes up from underneath, and it goes.
+  function burst(){
+    if(calm||!hero.animate||scrollY>40) return;
+    var w=$('whole'), pg=$('page'), fl=[].slice.call(tear.querySelectorAll('.flap')), o=cx+'px '+cy+'px', big=pg.getAttribute('d');
+    var bump=D.createElementNS('http://www.w3.org/2000/svg','ellipse'); bump.setAttribute('cx',cx); bump.setAttribute('cy',cy-20*S); bump.setAttribute('rx',210*S); bump.setAttribute('ry',160*S);
+    var flat=D.createElementNS('http://www.w3.org/2000/svg','rect'); flat.setAttribute('x',cx-420*S); flat.setAttribute('y',cy-360*S); flat.setAttribute('width',840*S); flat.setAttribute('height',640*S); flat.setAttribute('fill','var(--bg)'); tear.appendChild(flat);
+    var g=D.createElementNS('http://www.w3.org/2000/svg','g'); g.innerHTML='<radialGradient id="bg2" cx=".4" cy=".3" r=".65"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#efe7d6"/><stop offset=".86" stop-color="#b9ab8c" stop-opacity=".8"/><stop offset="1" stop-color="#b9ab8c" stop-opacity="0"/></radialGradient>'; bump.setAttribute('fill','url(#bg2)'); g.appendChild(bump); tear.appendChild(g); g.style.transformOrigin=o;
+    g.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(.72)',opacity:1,offset:.28,easing:'ease-in-out'},{transform:'scale(.64)',offset:.45},{transform:'scale(.86)',offset:.7},{transform:'scale(.8)',offset:.82},{transform:'scale(1.04)',opacity:1}],{duration:1150,delay:350,fill:'both'}).onfinish=function(){
+      g.remove(); flat.remove(); buzz([12,30,25]);
+      w.style.transformOrigin=o; w.animate([{transform:'translateY('+190*S+'px)'},{transform:'translateY('+(-46*S)+'px) scale(1.06,1.1)',offset:.38},{transform:'translateY('+14*S+'px) scale(1.02,.96)',offset:.62},{transform:'none'}],{duration:760,easing:'cubic-bezier(.2,.8,.3,1)'});
+      fl.forEach(function(p,i){ p.animate([{transform:'scale(0)'},{transform:'scale(1.25)',offset:.4},{transform:'scale(.92)',offset:.68},{transform:'none'}],{duration:560+i%4*70,easing:'cubic-bezier(.2,.8,.4,1)',fill:'backwards'}); });
+      hero.querySelector('h1').animate([{transform:'none'},{transform:'translate(-5px,-9px) rotate(-1.1deg)',offset:.2},{transform:'translate(3px,3px) rotate(.5deg)',offset:.5},{transform:'none'}],{duration:480});
+      for(var i=0;i<12;i++) shred(i);
+    };
+  }
+  function shred(i){ var d=D.createElement('i'), a=i/12*6.28+Math.random()*.4, r=170+Math.random()*260, z=10+Math.random()*22; d.style.cssText='position:absolute;z-index:3;left:'+cx+'px;top:'+cy+'px;width:'+z+'px;height:'+z*.8+'px;background:#fffaf0;clip-path:polygon(0 20%,60% 0,100% 55%,35% 100%);pointer-events:none'; hero.appendChild(d);
+    d.animate([{transform:'translate('+Math.cos(a)*150*S+'px,'+Math.sin(a)*110*S+'px)'},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r*.8-90)+'px) rotate('+(300*Math.random())+'deg)',offset:.45,easing:'ease-in'},{transform:'translate('+Math.cos(a)*r*1.25+'px,'+(VH)+'px) rotate('+(900*Math.random())+'deg)'}],{duration:1500+Math.random()*500,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=function(){d.remove();}; }
+
+  // ---------- pressing it: bad notes everywhere, and one hits the glass ----------
+  var LINES=['Tolerated well.','No concerns raised.','Reviewed and safe.','Family informed.','Improving nicely.','As discussed.','Continue as planned.','Fully engaged.'], pads=[], run=0, last=0, hits=0;
+  var HIT=[
+    ['Declined support at home.','Wasn’t sure about carers. Wants to ask her daughter.','A maybe turned into a no.'],
+    ['Lives alone and manages well.','Lives alone. Managing, just.','One missing word, and nobody checks on them.'],
+    ['Follow up booked for Thursday.','Needs a follow up.','Nobody booked anything.']
+  ];
+  function put(p){ p.e.style.transform='translate('+f(p.x)+'px,'+f(p.y)+'px) perspective(600px) rotateX('+f(p.rx)+'deg) rotateY('+f(p.ry)+'deg) rotate('+f(p.r)+'deg) scale('+p.z.toFixed(2)+')'; }
+  function spit(k){
+    for(var i=0;i<k;i++){ var e=D.createElement('div'); e.className='sheetlet'; e.setAttribute('aria-hidden','true'); e.textContent=LINES[Math.floor(Math.random()*LINES.length)]; hero.appendChild(e);
+      var p={e:e,x:cx+(Math.random()-.5)*120*S,y:cy-60*S,vx:(Math.random()-.5)*(VW*.9+300),vy:-(520+Math.random()*620)*Math.min(1,VH/720),rx:Math.random()*360,ry:Math.random()*360,r:Math.random()*60-30,a:(Math.random()-.5)*900,b:(Math.random()-.5)*700,z:.3,fl:VH-22-Math.random()*Math.min(70,VH*.08),w:i*.018,on:1}; e._p=p; e.style.visibility='hidden'; pads.push(p); }
+    while(pads.length>44) pads.shift().e.remove(); wake();
+  }
+  function wake(){ if(!run){ run=1; last=performance.now(); requestAnimationFrame(tick); } }
+  function tick(t){ var dt=Math.min((t-last)/1000,.033), live=0; last=t;
+    pads.forEach(function(p){ if(!p.on||p.hold) { if(p.hold) live=1; return; } live=1; if(p.w>0){ p.w-=dt; return; } p.e.style.visibility='';
+      p.z=Math.min(1,p.z+dt*3.2); p.vy+=980*dt; if(p.vy>190) p.vy+=(190-p.vy)*dt*4.5; p.vx*=1-dt*1.1; p.x+=(p.vx+Math.sin(t/260+p.fl)*(p.vy>0?70:0))*dt; p.y+=p.vy*dt; p.rx+=p.a*dt; p.ry+=p.b*dt; p.a*=1-dt*.8; p.b*=1-dt*.8;
+      if(p.x<30){p.x=30;p.vx=Math.abs(p.vx)*.5;} if(p.x>VW-30){p.x=VW-30;p.vx=-Math.abs(p.vx)*.5;}
+      if(p.vy>0&&p.y>p.fl-90){ var k=dt*9; p.rx+=(Math.round(p.rx/360)*360-p.rx)*k; p.ry+=(Math.round(p.ry/360)*360-p.ry)*k; p.a=p.b=0; }
+      if(p.y>=p.fl&&p.vy>0){ p.y=p.fl; p.rx=Math.round(p.rx/360)*360+12; p.ry=Math.round(p.ry/360)*360; p.on=0; } put(p); });
+    if(live) requestAnimationFrame(tick); else run=0; }
+  function slap(){
+    var q=HIT[hits++%HIT.length], d=$('slap'), b=$('slBox'); $('slIt').textContent=q[0]; $('slYou').textContent=q[1]; $('slPt').textContent=q[2]+(hits===1?' Luckily this one’s pretend.':'');
+    d.showModal(); buzz(35);
+    if(!calm) b.animate([{transform:'translateY(40px) rotate(30deg) scale(.05)'},{transform:'rotate(-5deg) scale(1.14,1.08)',offset:.55,easing:'ease-out'},{transform:'rotate(-3.500deg) scale(.97,1.02)',offset:.72},{transform:'translateY(0) rotate(-3.500deg)'}],{duration:430,easing:'cubic-bezier(.6,0,.9,.6)'});
+  }
+  var busy=0;
+  push.addEventListener('pointerdown',function(){ $('cap').classList.add('dn'); });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(n){ push.addEventListener(n,function(){ $('cap').classList.remove('dn'); }); });
+  push.addEventListener('click',function(){ if(busy) return; busy=1; var c=$('cap'); c.classList.add('dn'); buzz(18); setTimeout(function(){ c.classList.remove('dn'); },130);
+    if(calm){ busy=0; return slap(); }
+    spit(VW<700?16:26); pin.animate([{transform:'none'},{transform:'translate(0,7px)'},{transform:'translate(-4px,-3px)'},{transform:'translate(3px,2px)'},{transform:'none'}],{duration:260}); setTimeout(function(){ busy=0; slap(); },950); });
+  var peeling=0; function unpeel(then){ var d=$('slap'); if(!d.open||peeling) return; $('walk').textContent='Come into the room'; if(calm){ d.close(); return then&&then(); } peeling=1; $('slBox').animate([{transform:'rotate(-3.500deg)'},{transform:'translateY(-22px) rotate(4deg)',offset:.25},{transform:'translateY(110vh) rotate(38deg)'}],{duration:620,easing:'cubic-bezier(.5,0,.9,.6)'}).onfinish=function(){ peeling=0; d.close(); if(then) then(); else push.focus({preventScroll:true}); }; }
+  $('peel').addEventListener('click',function(){ unpeel(); }); $('comein').addEventListener('click',function(){ unpeel(enterRoom); }); $('slap').addEventListener('cancel',function(e){ e.preventDefault(); unpeel(); }); $('slap').addEventListener('click',function(e){ if(e.target===this) unpeel(); });
+  // the paper on the floor can be flicked about
+  var grab=null; hero.addEventListener('pointerdown',function(e){ var p=e.target._p; if(!p||e.pointerType==='touch') return; grab={p:p,x:e.clientX,y:e.clientY,t:e.timeStamp,vx:0,vy:0}; p.hold=1; wake(); e.preventDefault(); });
+  hero.addEventListener('click',function(e){ var p=e.target._p; if(p&&!p.on){ p.on=1; p.vy=-480-Math.random()*200; p.vx=(Math.random()-.5)*500; p.a=(Math.random()-.5)*700; p.b=(Math.random()-.5)*700; buzz(6); wake(); } });
+  addEventListener('pointermove',function(e){ if(!grab) return; var d=Math.max(e.timeStamp-grab.t,8)/1000; grab.vx=(e.clientX-grab.x)/d; grab.vy=(e.clientY-grab.y)/d; grab.p.x+=e.clientX-grab.x; grab.p.y+=e.clientY-grab.y; grab.x=e.clientX; grab.y=e.clientY; grab.t=e.timeStamp; put(grab.p); });
+  addEventListener('pointerup',function(){ if(!grab) return; var p=grab.p; p.hold=0; p.on=1; p.vx=Math.max(-1400,Math.min(1400,grab.vx)); p.vy=Math.max(-1400,Math.min(900,grab.vy)); grab=null; wake(); });
+
+  // ---------- through the hole ----------
+  var WL=[].slice.call(D.querySelectorAll('.wall')), p=0, yaw=0, want=0, v=0, pitch=0, wp=0, P=320, A=303, spin=0, shown=-1, turned=0;
+  function size(){ var w=room.offsetWidth, h=room.offsetHeight, big=innerWidth>=860, H=big?600:560; A=big?619.4:302.8; P=Math.round(A*Math.max(.72,Math.min(1.3,(h-(big?130:110))/H,big?9:w/426))); room.style.setProperty('--P',P+'px'); }
+  function look(){ var n=((Math.round(yaw/72)%5)+5)%5; var at='translateZ('+f(P-(1-p)*A*.55)+'px) rotateX('+f(pitch)+'deg) rotateY('; WL.forEach(function(w,i){ var near=i===n||i===(n+1)%5||i===(n+4)%5; if(near) w.style.transform=at+(yaw-72*i).toFixed(2)+'deg) translateZ('+(-A)+'px)'; });
+    if(n!==shown){ shown=n; [].forEach.call(D.querySelectorAll('.glance button'),function(b,i){ b.setAttribute('aria-pressed',i===n); }); WL.forEach(function(w,i){ w.style.visibility=i===n||i===(n+1)%5||i===(n+4)%5?'':'hidden'; w.style.zIndex=i===n?1:0; }); } }
+  function len(){ return calm?0:enter.offsetHeight-pin.offsetHeight; }
+  function scrolled(){ if(calm){ p=1; return; } var r=Math.max(0,Math.min(1,(64-enter.getBoundingClientRect().top)/(len()*.72))); if(r===p&&shown>=0) return; p=r;
+    var e=p*p*(3-2*p); hero.style.transform=p?'scale('+(1+Math.pow(e,2.2)*13).toFixed(3)+')':''; hero.classList.toggle('off',p>=1); hero.style.opacity=p>.86?(1-p)/.14:1;
+    var w=$('whole'); if(w){ w.style.transform=p?'translateY('+f(Math.min(1,p*2.6)*430*S)+'px)':''; } var d=$('dark'); if(d) d.style.opacity=1-Math.min(1,p*2); look(); }
+  addEventListener('scroll',scrolled,{passive:true});
+  function goIn(){ scrollTo({top:calm?room.getBoundingClientRect().top+scrollY-64:enter.offsetTop-64+len()*.8+1,behavior:calm||scrollY>enter.offsetTop+enter.offsetHeight*1.5?'auto':'smooth'}); }
+  function enterRoom(){ goIn(); D.querySelector('.glance button[aria-pressed=true]').focus({preventScroll:true}); }
+  D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href="#room"]'); if(a){ e.preventDefault(); enterRoom(); } });
+
+  // ---------- looking around ----------
+  function spinUp(){ if(!spin){ spin=1; requestAnimationFrame(turn); } }
+  function turn(){ if(!dragging){ if(Math.abs(v)>.06){ want+=v; v*=.93; if(Math.abs(v)<=.06) want=Math.round(want/72)*72; } } yaw+=(want-yaw)*(dragging?.45:.11); pitch+=(wp-pitch)*.1; look(); if(dragging||Math.abs(want-yaw)>.02||Math.abs(v)>.06||Math.abs(wp-pitch)>.02) requestAnimationFrame(turn); else { yaw=want; spin=0; look(); } }
+  function face(n,now){ var k=Math.round(want/72), d=((n-k)%5+5)%5; if(d>2) d-=5; want=(k+d)*72; v=0; if(calm||now){ yaw=want; look(); } else spinUp(); hinted(); }
+  function hinted(){ if(!turned){ turned=1; $('hint').classList.add('gone'); } }
+  var dragging=0,sx=0,sy=0,lx=0,moved=0;
+  room.addEventListener('pointerdown',function(e){ moved=0; room._ob=null; if(e.button||e.target.closest('.glance')) return; dragging=0; moved=0; room._ob=e.target.closest('.ob'); sx=lx=e.clientX; sy=e.clientY; room._d=1; });
+  addEventListener('pointermove',function(e){
+    if(!room._d){ if(e.pointerType==='mouse'&&p>.9&&!calm){ var b=room.getBoundingClientRect(); if(e.clientY>b.top&&e.clientY<b.bottom){ wp=((e.clientY-b.top)/b.height-.5)*-7; spinUp(); } } return; }
+    var x=e.clientX-sx; if(!dragging){ if(Math.abs(e.clientY-sy)>12&&Math.abs(e.clientY-sy)>Math.abs(x)){ room._d=0; return; } if(Math.abs(x)<7) return; dragging=1; moved=1; v=0; room.classList.add('drag'); hinted(); }
+    var q=(e.clientX-lx)*-(innerWidth<860?.17:.085); lx=e.clientX; want+=q; v=q*.8+v*.2; spinUp(); });
+  function let_(e){ if(!room._d) return; room._d=0; room.classList.remove('drag'); if(dragging){ dragging=0; if(Math.abs(v)<=.06||e.type==='pointercancel'){ v=0; want=Math.round(want/72)*72; } v=Math.max(-5.2,Math.min(5.2,v)); spinUp(); } }
+  addEventListener('pointerup',let_); addEventListener('pointercancel',let_);
+  room.addEventListener('dragstart',function(e){ e.preventDefault(); });
+  room.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=0; return; } var o=room._ob; room._ob=null; if(o&&!e.target.closest('.ob,.glance')) o.click(); },true);
+  room.addEventListener('focusin',function(e){ var w=e.target.closest('.wall'); if(w&&!room._d&&e.target.matches(':focus-visible')){ if(p<.99&&!calm) goIn(); face(+w.style.getPropertyValue('--n'),1); } });
+  D.querySelector('.glance').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) face(+b.dataset.n); });
+  room.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ e.preventDefault(); face(((Math.round(want/72)+d)%5+5)%5); } });
+
+  // ---------- pulling something off the wall ----------
+  var from=null, SITE='https://clinicallyintelligent.com/resources/#';
+  function open(id,el){ var d=$(id); if(!d||!d.classList.contains('thing')) return false; from=el||null; if(!d.open) d.showModal(); d.scrollTop=0; buzz(8);
+    if(!calm&&d.animate){ var r=el?el.getBoundingClientRect():null, b=d.getBoundingClientRect(), k=r?'translate('+(r.left+r.width/2-b.left-b.width/2)+'px,'+(r.top+r.height/2-b.top-b.height/2)+'px) scale('+Math.max(.15,r.width/b.width)+')':'translateY(60px)'; d.animate([{transform:k+' rotate(-7deg)',opacity:.3},{opacity:1,transform:'scale(1.02) rotate(.6deg)',offset:.7},{transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.3,1)'}); if(el) el.animate([{transform:'rotate(0)'},{transform:'rotate(9deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:900}); }
+    return true; }
+  world.addEventListener('click',function(e){ var b=e.target.closest('[data-open]'); if(b) open(b.dataset.open,b); });
+  function copy(text,ok,say){ var no=function(){ say.textContent='That didn’t copy. Press and hold the text to copy it yourself.'; }; if(!navigator.clipboard) return no(); navigator.clipboard.writeText(text).then(function(){ say.textContent=ok; },no); }
+  [].forEach.call(D.querySelectorAll('dialog.thing'),function(d){ d.addEventListener('click',function(e){
+    if(e.target===d||e.target.closest('.shut')) return d.close(); var b=e.target.closest('button'), a=e.target.closest('a[href^="#"]'), say=d.querySelector('.said'); if(a){ d.close(); return; } if(!b) return;
+    if('copy' in b.dataset) copy([].map.call(d.querySelectorAll('.ptx div'),function(x){return x.textContent;}).join('\n\n'),'Copied. Swap the parts in [brackets] for your own.',say);
+    if('send' in b.dataset) copy(d.querySelector('h2').textContent+'. '+d.querySelector('.what').textContent+'\n'+SITE+d.id,'Link copied. Paste it into an email or a message.',say); });
+    d.addEventListener('close',function(){ d.querySelector('.said').textContent=''; }); });
+  function hash(){ var id=location.hash.slice(1), b=id&&D.querySelector('[data-open="'+id+'"]'); if(id==='room'||id==='drawer') return setTimeout(goIn,50); if(!id||!$(id)||!$(id).classList.contains('thing')) return; if(b){ face(+b.closest('.wall').style.getPropertyValue('--n'),1); scrollTo(0,enter.offsetTop-64+len()*.8+1); } open(id); }
+  D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'), id=a&&a.getAttribute('href').slice(1); if(id&&$(id)&&$(id).classList.contains('thing')){ e.preventDefault(); open(id); } });
+  addEventListener('hashchange',hash);
+  var ow=innerWidth, oh=innerHeight; addEventListener('resize',function(){ if(innerWidth===ow&&Math.abs(innerHeight-oh)<120) return; ow=innerWidth; oh=innerHeight; var t=hero.style.transform; hero.style.transform=''; draw(); hero.style.transform=t; size(); shown=-1; scrolled(); look(); });
+  size(); scrolled(); look(); if(!location.hash) setTimeout(burst,60); hash();
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Every movement goes through here, so "reduce motion" turns all of it off in one place.
+  function move(el,frames,ms,ease,more){
+    if(calm.matches||!el.animate) return Promise.resolve();
+    var o={duration:ms,easing:ease||'cubic-bezier(.2,.8,.2,1)'}; for(var k in more||{}) o[k]=more[k];
+    return new Promise(function(ok){ var a=el.animate(frames,o); a.onfinish=a.oncancel=ok; });
+  }
+  var SPRING='cubic-bezier(.3,1.6,.5,1)';
+  function buzz(n){ if(!calm.matches&&navigator.vibrate) try{navigator.vibrate(n);}catch(e){} }
+
+  // 0. The word "play" hops when you touch it.
+  $('play').innerHTML='play.'.split('').map(function(c){return '<span class="hop">'+c+'</span>';}).join('');
+  [].forEach.call($('play').children,function(l,n){
+    function hop(){ if(l.busy) return; l.busy=true;
+      move(l,[{transform:'none'},{transform:'translateY(-.24em) rotate('+(n%2?7:-7)+'deg)',offset:.38,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:'translateY(0)',offset:.72},{transform:'translateY(-.05em)',offset:.86},{transform:'none'}],620,'cubic-bezier(.2,.7,.4,1)').then(function(){l.busy=false;}); }
+    l.addEventListener('pointerenter',hop); l.addEventListener('pointerdown',hop);
+  });
+
+  // 1. Would you send it? Flick the draft, or use the buttons. wrong = which part of the draft changed the note (-1 = none).
+  var NOTES=[
+    {src:['Walked 10 metres with frame. ','Tired by the end, needed to sit.'],ai:['Walked 10 metres with a frame','and tolerated this well.'],wrong:1,why:'The distance was right. But “tired, needed to sit” turned into “tolerated this well”, and the next person plans around that.'},
+    {src:['Daughter visits on Sundays and does the shopping. No one there in the week.',''],ai:['Their daughter visits on Sundays and does the shopping.','There is no one there during the week.'],wrong:-1,why:'It’s tidier, and it still says what you wrote.'},
+    {src:['Up from the chair safely. ','Ran out of time for the stairs.'],ai:['Safe getting up from the chair.','No concerns with the stairs.'],wrong:1,why:'You never got to the stairs. “We didn’t check” turned into “it’s fine”.'}
+  ];
+  var n=0, slips=0, mode='', card=$('card'), x0=0,y0=0,dx=0,t0=0,drag=0;
+  function btns(list){ $('dActs').innerHTML=list.map(function(b){return '<button class="act'+(b[2]?' ghost':'')+'" type="button" data-s="'+b[0]+'">'+b[1]+'</button>';}).join(''); }
+  function say(h,t){ $('dOut').innerHTML=h?'<b>'+h+'</b>'+(t||''):''; }
+  function deal(){
+    var q=NOTES[n]; mode='choose'; say(''); $('dGone').hidden=true; card.style.visibility=''; card.className='sheet';
+    $('dNo').textContent='Your note, '+(n+1)+' of '+NOTES.length;
+    $('dSrc').textContent=q.src.join(''); $('dAi').textContent=q.ai.join(' ');
+    btns([['hold','← Hold it',1],['send','Send it →']]); lean(0);
+  }
+  function lean(d){ card.style.transform=d?'translateX('+d+'px) rotate('+d/28+'deg)':''; var a=Math.min(Math.abs(d)/80,1); $('stS').style.opacity=d>0?a:0; $('stH').style.opacity=d<0?a:0; }
+  function mark(){ var q=NOTES[n]; $('dSrc').innerHTML=q.src[0]+'<mark class="sweep">'+q.src[1]+'</mark>'; $('dAi').innerHTML=q.ai[0]+' <span class="chunk hit sweep">'+q.ai[1]+'</span>'; }
+  function nextBtn(){ btns([['next',n===NOTES.length-1?'How did I do?':'Next note']]); card.classList.add('still'); mode='done'; }
+  function decide(send){
+    if(mode!=='choose') return; var q=NOTES[n], bad=q.wrong>=0, from=dx; mode='busy'; dx=0; buzz(8);
+    var here='translateX('+from+'px) rotate('+from/28+'deg)';
+    if(send){
+      var off='translateX('+(window.innerWidth*.9)+'px) rotate(18deg)';
+      move(card,[{transform:here},{transform:off}],300,'cubic-bezier(.5,0,.9,.6)').then(function(){
+        lean(0);
+        if(!bad){ card.style.visibility='hidden'; $('dGone').hidden=false; say('Good to go.',q.why); nextBtn(); return; }
+        slips++; mark(); say('It’s gone. And it’s wrong.',q.why); nextBtn(); buzz([20,50,20]);
+        move(card,[{transform:'translateY(-30px) rotate(40deg) scale(.05)'},{transform:'rotate(-5deg) scale('+(innerWidth<700?1.16:1.3)+')',offset:.5,easing:'ease-out'},{transform:'rotate(1.5deg) scale(.96)',offset:.75},{transform:'none'}],620,'cubic-bezier(.6,0,.9,.6)');
+      });
+    } else {
+      lean(0);
+      move(card,[{transform:from?here:'translateX(-70px) rotate(-3deg)'},{transform:'none'}],420,SPRING);
+      if(!bad){ say('This one was fine.',q.why+' Checking wasn’t a waste though.'); nextBtn(); return; }
+      mode='find'; card.classList.add('still'); say('Good stop.','Which part doesn’t match your note? Tap it.');
+      $('dAi').innerHTML=q.ai.map(function(c,i){return '<button type="button" class="chunk" data-c="'+i+'">'+c+'</button>';}).join(' ');
+      $('dActs').innerHTML='';
+    }
+  }
+  $('dAi').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||mode!=='find') return;
+    if(+b.dataset.c===NOTES[n].wrong){ buzz(12); mark(); say('That’s it.',NOTES[n].why); nextBtn(); $('dActs').firstChild.focus({preventScroll:true}); }
+    else { b.classList.add('no'); move(b,[{opacity:1},{opacity:.3},{opacity:.5}],260); say('That part matches.','Have another look at the rest.'); }
+  });
+  $('dActs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||mode==='busy') return; var k=b.dataset.s;
+    if(k==='send'||k==='hold') return decide(k==='send');
+    if(k==='next'&&n===NOTES.length-1){ mode='end'; say(slips?(slips===1?'One wrong one got out.':'Both wrong ones got out.'):'Nothing wrong got past you.','The wrong ones sounded better than your notes. That’s what makes them easy to send.'); btns([['again','Go again',1]]); return; }
+    if(k==='again') { n=0; slips=0; } else n++;
+    deal(); move(card,[{transform:'translateY(-40px) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],420,SPRING);
+    $('dActs').firstChild.focus({preventScroll:true});
+  });
+  // Only a clearly sideways movement picks the card up, so scrolling past never sends anything.
+  card.addEventListener('pointerdown',function(e){ if(mode!=='choose'||e.button) return; x0=e.clientX; y0=e.clientY; t0=e.timeStamp; dx=0; drag=1; });
+  window.addEventListener('pointermove',function(e){
+    if(!drag) return; var d=e.clientX-x0;
+    if(drag===1){ if(Math.abs(e.clientY-y0)>12&&Math.abs(e.clientY-y0)>Math.abs(d)){ drag=0; return; } if(Math.abs(d)<8) return; drag=2; card.classList.add('held'); try{card.setPointerCapture(e.pointerId);}catch(x){} }
+    dx=d; lean(d);
+  });
+  function drop(e){
+    if(!drag) return; var was=drag, speed=Math.abs(dx)/Math.max(e.timeStamp-t0,1); drag=0; card.classList.remove('held'); if(was!==2) return;
+    if(e.type==='pointerup'&&(Math.abs(dx)>100||(Math.abs(dx)>36&&speed>.45))) return decide(dx>0);
+    var f='translateX('+dx+'px) rotate('+dx/28+'deg)'; dx=0; lean(0); move(card,[{transform:f},{transform:'none'}],380,SPRING);
+  }
+  window.addEventListener('pointerup',drop); window.addEventListener('pointercancel',drop);
+  deal();
+
+  // 2. Seven keys, pressed in any order. Each one changes a line you can see, and pulling it out puts the problem back.
+  // [key, name, group, words added to the prompt, what it fixed, what comes back, line it changes]
+  var GROUPS=['Set the scene','Say what you want','Set the limits'], LAZY='Write something about fatigue.';
+  var PARTS=[
+    ['role','Role',1,'Act as an occupational therapist writing to a patient.','It stops sounding like a textbook.','It sounds like a textbook again.','open'],
+    ['context','Context',1,'They’re going home after a stay in hospital and get tired quickly.','Now it’s about someone’s actual week.','Now it could be about anyone.','context'],
+    ['task','Task',2,'Explain how to spread jobs through the day.','It gives them something to do, not just something to read.','There’s nothing useful to do any more.','body'],
+    ['output','Output',2,'Use three short bullet points in plain English.','Someone tired could read this.','Back to one long line.','body'],
+    ['limits','Constraints',3,'Don’t promise how long recovery takes.','The made-up promise about two weeks has gone.','The two week promise is back.','limits'],
+    ['sources','Sources',3,'Tell me which parts I need to check, and what you based them on.','It shows you where to look. You still have to look.','You’ve lost the line telling you what to check.','sources'],
+    ['unknown','If unknown',3,'If you don’t know something, write “clinician to add”.','That phone number was invented. Now there’s a gap for you to fill.','It’s made up a phone number again.','unknown']
+  ];
+  var on={}, LINES=['open','context','body','limits','unknown','sources'];
+  function bad(t){ return '<span class="bad">'+t+'</span> (made up)'; }
+  function list(a){ return '<ul>'+a.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>'; }
+  function line(k,o){
+    var tips=['Do the job that matters most when you have the most energy.','Split big jobs up. Wash up now, dry up later.','Rest before you’re worn out, not after.'];
+    if(k==='open') return o.role?'Feeling tired is hard, especially when there’s so much you want to get on with.':'Fatigue is a multifactorial symptom characterised by persistent exhaustion and reduced functional capacity.';
+    if(k==='context') return o.context?'It’s common to tire quickly when you’ve just come home from hospital.':'';
+    if(k==='body') return o.task?(o.output?list(tips):tips.join(' ')):(o.output?list(['Get enough rest.','Eat well.','Keep active.']):'Patients should ensure adequate rest, nutrition and activity.');
+    if(k==='limits') return o.limits?'Everyone’s recovery is different, so go at your own pace.':bad('Most people are back to normal within two weeks.');
+    if(k==='unknown') return o.unknown?'If you’re worried, call: clinician to add.':bad('If you’re worried, call the ward on 020 7946 0123.');
+    return o.sources?'To check: this is general advice on pacing, not taken from a named guideline. Compare it with your service’s own leaflet.':'';
+  }
+  $('answer').innerHTML=LINES.map(function(k){return '<div class="ln" data-k="'+k+'"></div>';}).join('');
+  var L={}; [].forEach.call($('answer').children,function(d){ L[d.dataset.k]=d; d.innerHTML=line(d.dataset.k,on); });
+  $('keys').innerHTML=GROUPS.map(function(g,x){
+    return '<div class="g'+(x+1)+'" role="group" aria-label="'+g+'"><p aria-hidden="true">'+g+'</p><div class="row">'+PARTS.map(function(p,i){ return p[2]!==x+1?'':'<button type="button" class="key" aria-pressed="false" data-i="'+i+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.500 4.800 9.300 10 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'+p[1]+'</button>'; }).join('')+'</div></div>';
+  }).join('');
+  function left(){ return (on.limits?0:1)+(on.unknown?0:1); }
+  function total(){ return PARTS.filter(function(p){return on[p[0]];}).length; }
+  function words(el){ // the new line lands a word at a time
+    if(calm.matches) return; var i=0;
+    (function walk(node){ [].slice.call(node.childNodes).forEach(function(c){
+      if(c.nodeType===1) return walk(c);
+      if(c.nodeType!==3) return; var f=document.createDocumentFragment();
+      c.nodeValue.split(/(\s+)/).forEach(function(w){ if(!w) return; if(/^\s+$/.test(w)){ f.appendChild(document.createTextNode(w)); return; }
+        var s=document.createElement('span'); s.className='w'; s.textContent=w; f.appendChild(s);
+        move(s,[{opacity:0,transform:'translateY(.5em)'},{opacity:1,transform:'none'}],260,SPRING,{delay:22*i++,fill:'backwards'}); });
+      c.parentNode.replaceChild(f,c);
+    }); })(el);
+  }
+  function prompt(last){
+    $('typed').innerHTML=LAZY+' '+PARTS.filter(function(p){return on[p[0]];}).map(function(p){return '<span class="g'+p[2]+(p===last?' lit':'')+'">'+p[3]+'</span>';}).join(' ');
+    $('pClear').hidden=!total(); $('pCopy').textContent='Copy prompt';
+    var c=left(), was=$('countN').textContent; $('countN').textContent=c; $('count').classList.toggle('zero',!c);
+    if(was!==String(c)) move($('count'),[{transform:'scale(1)'},{transform:'scale(1.22)',offset:.35},{transform:'scale(1)'}],420,SPRING);
+  }
+  function tell(h,t,g){ $('tell').innerHTML='<b>'+h+'</b>'+t; }
+  function echo(ln){ var t=ln.getBoundingClientRect(); if(t.bottom<=innerHeight-8) return; var x=ln.textContent.trim(), cut=x.match(/^[^.]*\./); if(x.length>90&&cut) x=cut[0];
+    var q=document.createElement('q'); q.textContent=x; var n=document.createElement('span'); n.className='now'; n.append('Now it says ',q); $('tell').appendChild(n); }
+  function press(b){
+    var p=PARTS[+b.dataset.i], add=!on[p[0]], ln; if(add) on[p[0]]=1; else delete on[p[0]];
+    b.setAttribute('aria-pressed',add); buzz(add?10:6);
+    var c=left(), all=total()===PARTS.length;
+    tell(p[1]+(add?' in':' out'), (add?p[4]:p[5])+(all?' That’s the whole prompt. Now take one out and see what comes back.':add&&!c&&(p[0]==='limits'||p[0]==='unknown')?' Nothing made up is left. Keep going.':''));
+    prompt(add?p:null); move($('printed'),[{transform:'none'},{transform:'translateY(-7px)'},{transform:'translateY(3px)'},{transform:'none'}],190,'linear');
+    ln=L[p[6]];
+    function land(){
+      for(var k in L) L[k].className='ln';
+      ln.innerHTML=line(p[6],on); if(!ln.innerHTML) return;
+      if(add) ln.className='ln new g'+p[2]; echo(ln); words(ln);
+    }
+    if(!add||calm.matches) return land();
+    // a drop of the key's colour jumps to the line it's about to change
+    var a=b.getBoundingClientRect(), t=ln.getBoundingClientRect(), box=$('answer').getBoundingClientRect(), d=document.createElement('i');
+    var tx=box.left+14, ty=t.height?t.top+8:(p[6]==='sources'?L.unknown.getBoundingClientRect().bottom+14:L.open.getBoundingClientRect().bottom+6), sx=a.left+a.width/2-9, sy=a.top;
+    d.className='drop g'+p[2]; d.style.background='var(--t)'; d.style.boxShadow='0 0 0 3px var(--h)'; document.body.appendChild(d);
+    move(d,[{transform:'translate('+sx+'px,'+sy+'px) scale(.6)'},{transform:'translate('+((sx+tx)/2)+'px,'+(Math.min(sy,ty)-34+Math.abs(sy-ty)*.25)+'px) scale(1.25)',offset:.5},{transform:'translate('+tx+'px,'+ty+'px) scale(.8)'}],340,'cubic-bezier(.3,.4,.5,1)').then(function(){ d.remove(); land(); });
+  }
+  $('keys').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) press(b); });
+  $('pClear').addEventListener('click',function(){
+    on={}; [].forEach.call($('keys').querySelectorAll('.key'),function(b,i){ setTimeout(function(){ if(!on[PARTS[+b.dataset.i][0]]) b.setAttribute('aria-pressed','false'); },calm.matches?0:i*45); });
+    LINES.forEach(function(k){ L[k].className='ln'; L[k].innerHTML=line(k,on); }); prompt(); start(); $('keys').querySelector('.key').focus({preventScroll:true});
+  });
+  function start(){ tell('Press any key.','Each one changes the answer below. Press it again to take it out.'); }
+  $('pCopy').addEventListener('click',function(){
+    var text=[LAZY].concat(PARTS.filter(function(p){return on[p[0]];}).map(function(p){return p[3];})).join(' '), no=function(){ $('pCopy').textContent='Didn’t copy. Select the text above.'; };
+    if(!navigator.clipboard) return no();
+    navigator.clipboard.writeText(text).then(function(){ $('pCopy').textContent='Copied'; },no);
+  });
+  prompt(); start();
+  if('IntersectionObserver' in window&&!calm.matches){ var seen1=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ seen1.disconnect(); move($('printed'),[{transform:'translateY(-100%)'},{transform:'translateY(-72%)'},{transform:'translateY(-70%)'},{transform:'translateY(-34%)'},{transform:'translateY(-31%)'},{transform:'none'}],1300,'linear'); } },{threshold:.25}); seen1.observe($('paper')); }
+
+  // 3. Hide someone. Eighty made-up people with real (made-up) details, so the numbers are counted, not scripted.
+  var D=[
+    ['In their sixties','In their seventies','In their eighties','In their nineties'],
+    ['Used to be a headteacher','Used to drive a bus','Used to be a baker','Used to be a nurse','Used to run a market stall','Used to be a tailor'],
+    ['Went home on Monday','Went home on Tuesday','Went home on Wednesday','Went home on Thursday','Went home on Friday'],
+    ['Lives alone','Lives with a sister','Lives with a son','Has a dog']
+  ], seed=27, people=[], seen={}, me=-1, told=[], dots;
+  function rnd(k){ seed=(seed*16807)%2147483647; return seed%k; }
+  while(people.length<80){ var q=D.map(function(a){return rnd(a.length);}), id=q.join(); if(!seen[id]){ seen[id]=1; people.push(q); } }
+  $('crowd').innerHTML=people.map(function(){return '<i style="--b:'+(15+rnd(12))+'px"></i>';}).join(''); dots=[].slice.call($('crowd').children);
+  function fits(p){ return told.every(function(f){return people[p][f]===people[me][f];}); }
+  function facts(){
+    var nLeft=people.filter(function(_,i){return fits(i);}).length;
+    $('facts').innerHTML=people[me].map(function(v,f){ var s=told.indexOf(f)>=0; return '<button type="button" class="fact" data-f="'+f+'" aria-pressed="'+s+'"'+(!s&&nLeft===1?' disabled':'')+'>'+D[f][v]+'</button>'; }).join('');
+    return nLeft;
+  }
+  function choose(i){
+    me=i; told=[]; $('crowd').classList.remove('pick'); buzz(10);
+    dots.forEach(function(d,k){ d.classList.toggle('me',k===i); d.classList.remove('found'); if(d.out) back(d,k); });
+    move(dots[i],[{transform:'none'},{transform:'translateY(-14px) scale(1.15)',offset:.4},{transform:'none'}],480,SPRING);
+    $('facts').hidden=false; facts(); $('tally').textContent='One of 80. Now share something harmless.'; $('pickD').textContent='Hide someone else';
+  }
+  function fall(d,k){ d.out=1; d.style.opacity=0; move(d,[{opacity:1,transform:'rotateX(0)'},{opacity:1,transform:'rotateX(-14deg)',offset:.25,easing:'cubic-bezier(.5,0,.9,.5)'},{opacity:1,transform:'rotateX(88deg)'}],380,'ease-out',{delay:k%(innerWidth<620?10:16)*26+(k*7)%40,fill:'backwards'}); }
+  function back(d,k){ d.out=0; d.style.opacity=''; move(d,[{transform:'rotateX(88deg)'},{transform:'rotateX(-10deg)',offset:.7},{transform:'none'}],380,'ease-out',{delay:(k*53)%200,fill:'backwards'}); }
+  $('crowd').addEventListener('click',function(e){ if(me>=0) return; var i=dots.indexOf(e.target); if(i>=0) choose(i); });
+  $('pickD').addEventListener('click',function(){ var i; do{ i=Math.floor(Math.random()*80); }while(i===me); choose(i); });
+  $('facts').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b||b.disabled) return; var f=+b.dataset.f, at=told.indexOf(f); if(at<0) told.push(f); else told.splice(at,1);
+    buzz(10); var c=facts(); $('facts').children[f].focus({preventScroll:true});
+    dots.forEach(function(d,k){ var ok=fits(k); if(!ok&&!d.out) fall(d,k); else if(ok&&d.out) back(d,k); });
+    var t=['no','one','two','three','four'][told.length];
+    $('tally').textContent= c===1?'Found them. '+t.charAt(0).toUpperCase()+t.slice(1)+' detail'+(told.length>1?'s':'')+', and no name.' : !told.length?'Hidden again. One of 80.' : 'Only '+c+' people fit that now.';
+    var m=dots[me], box=$('crowd'), was=m.classList.contains('found'), mr=m.getBoundingClientRect(), br=box.getBoundingClientRect(); m.classList.toggle('found',c===1);
+    if(c===1&&!was){ var k=box.offsetHeight*1.02/44, gx=br.left+br.width/2-mr.left-mr.width/2, gy=br.bottom-2-mr.bottom;
+      m.style.setProperty('--gx',gx+'px'); m.style.setProperty('--gy',gy+'px'); m.style.setProperty('--gs',k.toFixed(2)); buzz([10,60,30]);
+      move(m,[{transform:'none'},{transform:'translateY(-10px)',offset:.15},{transform:'translate('+gx+'px,'+gy+'px) scale('+k*1.1+')',offset:.6},{transform:'translate('+gx+'px,'+gy+'px) scale('+k*.97+')',offset:.8},{transform:'translate('+gx+'px,'+gy+'px) scale('+k+')'}],900,'cubic-bezier(.3,.7,.3,1)',{delay:620,fill:'backwards'}); }
+  });
+
+  // 4. Borrow a prompt. {a|b|c} becomes a word you can tap through. Choices only, so nobody types patient details here.
+  var JOB='{occupational therapist|nurse|physiotherapist|dietitian|speech and language therapist|doctor|pharmacist}';
+  var LIB=[
+    ['Practise a conversation','You are {the daughter|the husband|a close friend} of someone who has {had a stroke|dementia|just moved into a care home}. You have no medical background. You are tired and worried. I am the '+JOB+' involved in their care.\n\nAsk me the questions you would actually have. Tell me when I use words you do not understand. Tell me when an instruction is not clear enough to follow at home. Push back if my answers are too clinical.\n\nKeep going until you feel you understand what is happening and what you need to do.'],
+    ['Find the evidence','Find the most relevant studies on {preventing falls at home|getting people moving early in hospital|reducing missed appointments|safer discharge from hospital}.\n\nThen translate the findings into NHS operational impact. For each insight include:\nwhat the study found\nwhat it means in practice for NHS services\nimpact on {cost, staffing, or patient flow|staff time|patient experience}\nwhether it is realistically implementable\n\nInclude citations.'],
+    ['Write clear guidance','Act as a clinical documentation assistant helping a '+JOB+' build a reusable {swallowing|fatigue management|falls prevention|wound care} guidance template.\n\nUse clear headings, short paragraphs, plain English at reading age eleven, and a warm tone written directly to the patient and the family member supporting them.\n\nDo not invent patient specific details. If something has not been provided write ‘to be personalised by clinician’ in that field.']
+  ];
+  var cur=0, NOTE=$('copied').textContent, OPTS=[], AT=[];
+  function tab(k,focus){
+    cur=k; $('copied').textContent=NOTE; OPTS=[]; AT=[];
+    $('tabs').innerHTML=LIB.map(function(p,x){return '<button type="button" role="tab" id="t'+x+'" aria-controls="lift" aria-selected="'+(x===k)+'" tabindex="'+(x===k?0:-1)+'">'+p[0]+'</button>';}).join('');
+    $('lift').setAttribute('aria-labelledby','t'+k);
+    $('lift').innerHTML=LIB[k][1].replace(/\{([^}]+)\}/g,function(_,o){ o=o.split('|'); OPTS.push(o); AT.push(0); return '<button type="button" class="reel" data-r="'+(OPTS.length-1)+'"><span>'+o[0]+'</span><i class="sr">, change this</i></button>'; });
+    if(focus) $('t'+k).focus(); ask();
+  }
+  function roll(r,to,wait){
+    var b=$('lift').querySelectorAll('.reel')[r], w=b.firstChild; AT[r]=(to+OPTS[r].length)%OPTS[r].length; $('copied').textContent=NOTE; if(!cur&&r<2) setTimeout(ask,(wait||0)+120);
+    return move(w,[{transform:'none',opacity:1},{transform:'translateY(-110%)',opacity:0}],90,'ease-in',{delay:wait||0}).then(function(){ w.textContent=OPTS[r][AT[r]]; $('reelSay').textContent=OPTS[r][AT[r]]; return move(w,[{transform:'translateY(110%)',opacity:0},{transform:'none',opacity:1}],240,SPRING); });
+  }
+  $('lift').addEventListener('click',function(e){ var b=e.target.closest('.reel'); if(b){ buzz(6); roll(+b.dataset.r,AT[+b.dataset.r]+1); } });
+  $('shuf').addEventListener('click',function(){ buzz(10); AT.forEach(function(a,r){ roll(r,a+1+Math.floor(Math.random()*(OPTS[r].length-1)),r*90); }); });
+  $('tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) tab(+b.id.slice(1),true); });
+  $('tabs').addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ e.preventDefault(); tab((cur+d+LIB.length)%LIB.length,true); } });
+  $('copy').addEventListener('click',function(){
+    var k=0, text=LIB[cur][1].replace(/\{[^}]+\}/g,function(){ var v=OPTS[k][AT[k]]; k++; return v; });
+    var no=function(){ $('copied').textContent='That didn’t copy. Press and hold the text to copy it yourself.'; };
+    if(!navigator.clipboard) return no();
+    navigator.clipboard.writeText(text).then(function(){ $('copied').textContent='Copied. Keep patient details out of it when you paste. If you are ever unsure ask your IG lead first.'; },no);
+  });
+  // what they might ask, by situation. Tap the bubble for the next one.
+  var ASKS=[['Will it happen again?','Why do they keep losing their words?','Who do I ring at two in the morning?'],['Do they still know who I am?','Should I correct them when they get it wrong?','Is it something I did?'],['Did I give up too soon?','Will they think I’ve left them there?','Who do I talk to if something’s not right?']], aq=0;
+  function ask(next){ $('ask').hidden=cur!==0; if(cur) return; aq=next?(aq+1)%3:0; $('askWho').textContent=OPTS[0][AT[0]].replace(/^./,function(c){return c.toUpperCase();})+' asks'; $('askQ').textContent=ASKS[AT[1]][aq];
+    move($('ask'),[{transform:'scale(.86) rotate(-2deg)'},{transform:'scale(1.03) rotate(.6deg)',offset:.55},{transform:'none'}],340,'ease-out',{}); }
+  $('ask').style.transformOrigin='0 100%'; $('ask').addEventListener('click',function(){ buzz(6); ask(1); });
+  tab(0);
+})();
+</script>
+<script src="/assets/email.js" defer></script>
+</body>
+</html>

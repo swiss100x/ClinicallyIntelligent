@@ -1,1 +1,20 @@
-{}
+{
+ "18": {
+  "topic": "Accountability",
+  "idea": "The government has accepted all 44 recommendations on regulating AI in healthcare. For now, if your name is on the note, you’re still the one accountable for it.",
+  "try": "Find out which tools in your service already use AI. Some of them won’t be obvious.",
+  "watch": "Don’t just quietly fix it when AI gets something wrong. Report it through your Trust’s incident system."
+ },
+ "19": {
+  "topic": "Dictation",
+  "idea": "I talk my notes through straight after a visit, and Copilot puts them into a structure. Then I check every line before it gets filed.",
+  "try": "Pick one patient. Say the note out loud with nothing identifying in it, then let Copilot on your Trust account structure it. See how long it takes against typing.",
+  "watch": "Small details can identify someone when you put them together, like a rare condition, an age and a street. Ask your IG lead before you paste anything."
+ },
+ "20": {
+  "topic": "What’s Next",
+  "idea": "An AI draft can get every number right and still change the meaning.",
+  "try": "Read the short note and the letter AI drafted from it, then decide if you’d send it. It’s on the site as Would you send it?",
+  "watch": "Before you sign off a draft, ask what was added, what was removed, whether the meaning changed, and whether something uncertain now sounds certain."
+ }
+}

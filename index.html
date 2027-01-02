@@ -6,12 +6,13 @@
 <title>Clinically Intelligent | Practical AI for healthcare</title>
 <link rel="canonical" href="https://clinicallyintelligent.com/">
 <meta property="og:url" content="https://clinicallyintelligent.com/">
-<meta name="description" content="Practical AI for healthcare. Skills and judgement to use it well. A clinician-led initiative: a weekly publication, practical education and thoughtful design.">
+<meta name="description" content="Practical AI for healthcare. Skills and judgement to use it well. A clinician-led initiative: a free publication, practical education and thoughtful design.">
 <meta property="og:title" content="Clinically Intelligent"><meta property="og:description" content="Practical AI for healthcare. Skills and judgement to use it well."><meta property="og:image" content="https://clinicallyintelligent.com/assets/og-home.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* chosen appearance, before the page paints */try{var m=localStorage.getItem('ci_theme');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 <style>
 :root{
   --bg:#f4efe4; --paper:#fbf8f1; --ink:#0c0b0a; --ink-soft:#4a4841; --moss:#1f5f3f; --moss-text:#1f5f3f;
@@ -25,7 +26,7 @@
   --bg:#12110f; --paper:#1a1916; --ink:#efe9dc; --ink-soft:#b9b2a3; --moss-text:#7cc39c; --line:#34322c; --panel:#173f2c; --graphite:#9cc9ae;
 }}
 :root[data-theme="dark"]{ --bg:#12110f; --paper:#1a1916; --ink:#efe9dc; --ink-soft:#b9b2a3; --moss-text:#7cc39c; --line:#34322c; --panel:#173f2c; --graphite:#9cc9ae; }
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
 *,*::before,*::after{box-sizing:inherit}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
@@ -320,7 +321,7 @@ footer.site-foot{margin-top:clamp(80px,12vw,140px)}
 .sh-sheet li a[aria-current="page"]{color:var(--moss-text)}
 .sh-sheet .sh-more{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
 .sh-sheet .sh-more a{font:500 1.05rem var(--sans);color:var(--ink)}
-body.sh-open{overflow:hidden}
+body.sh-open{overflow:clip}html:has(body.sh-open){overflow:hidden}body.sh-open .c-sticky{display:none}
 footer.site-foot{opacity:1;margin:clamp(64px,10vw,120px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(env(safe-area-inset-bottom,0px) + 40px);border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;max-width:none}
 footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margin-top:0}
 .sf-in{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
@@ -336,6 +337,41 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 .site-foot.dark .sf-legal{border-top-color:rgba(244,239,228,.18)}
 .sf-legal p{margin:0 0 8px;max-width:62em}
 @media (prefers-reduced-motion: reduce){.site-head,.sh-menu i{transition:none}}
+
+/* slideshow: one line leaves before the next arrives, so they never overlap */
+.c-frame{background:#efe9dc}.c-slide{transition:opacity .4s ease}.c-slide.on{transition:opacity .8s ease .4s}
+@media(prefers-reduced-motion:reduce){.c-slide,.c-slide.on{transition:none}}
+/* phones: a shorter card, so the two buttons clear the browser bar */
+@media(max-width:640px){.c-hero{padding-top:36px}.c-frame{aspect-ratio:1/1;margin-top:28px}.c-hero .c-act{margin-top:22px}}
+.c-link{display:inline-flex;align-items:center;min-height:44px}
+.c-why{padding-top:clamp(84px,13vw,150px)}
+.c-sticky{background:#1f5f3f;color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .c-hero .pill{background:#efe9dc;color:#12110f}}
+
+:root[data-theme="dark"] .jh em,:root[data-theme="dark"] .jtxt em{color:#e9a35a}
+:root[data-theme="dark"] .s-paper{background:#26241f;color:#efe9dc}
+:root[data-theme="dark"] .s-cream{background:#3a362e;color:#efe9dc}
+:root[data-theme="dark"] .c-hero .pill{background:#efe9dc;color:#12110f}
+/* phones: text at 16px or more, tap targets at 44px or more */
+@media(max-width:879px){.sh-quick,.sh-menu{font-size:1rem;min-height:44px;display:inline-flex;align-items:center;line-height:1}
+footer.site-foot,.site-foot .sf-legal{font-size:1rem}.sh-cta{font-size:1rem;min-height:44px;display:inline-flex;align-items:center}.site-foot ul{gap:0}.site-foot a{display:inline-flex;align-items:center;min-height:44px}.sh-sheet .sh-more{gap:0}.sh-sheet .sh-more a{display:flex;align-items:center;min-height:44px}.sf-legal{opacity:.85}}
+/* appearance switch: match the device, light or dark */
+.sh-mode{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.sh-mode button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:none;color:inherit;font:500 1rem/1 var(--sans);cursor:pointer}
+.sh-mode button[aria-pressed="true"]{background:var(--bg);box-shadow:0 0 0 1.5px currentColor}
+.sh-mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sh-sheet .sh-mode{margin-bottom:22px}.sf-mode{margin-top:32px}
+.c-by{font-weight:600}.c-mail{font-weight:500}
+.cover-fallback.numbered strong{font-family:var(--serif);font-weight:300;font-size:clamp(4.5rem,15vw,8rem);line-height:.95;letter-spacing:-.03em}.cover-fallback.numbered b{font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);margin-top:6px}
+.skip{position:fixed;left:16px;top:-80px;z-index:60;background:#1f5f3f;color:#fff;font-weight:600;padding:14px 20px;border-radius:999px}.skip:focus{top:12px}#main:focus{outline:none}
+.spine.gone{visibility:hidden}
+.back{min-height:44px}
+.jlink{display:flex;flex-wrap:wrap;gap:0 26px}.jlink a{display:inline-flex;align-items:center;min-height:44px}
+.h-mouse{display:none}@media(hover:hover) and (pointer:fine){.h-touch{display:none}.h-mouse{display:inline}}
+.c-dark .sub-msg{min-height:0;color:#efe9dc;font-size:1rem}.c-dark .sub-msg:not(:empty){margin-bottom:12px}
+.c-dark .sub-msg.err{color:#ffb59e;font-weight:600}.sub-row input[aria-invalid="true"]{border-color:#ffb59e}
+.c-photo{margin-top:clamp(84px,13vw,150px)}.c-photo img{display:block;width:100%;height:auto;border-radius:2px;background:var(--line)}
+.c-photo figcaption{margin-top:12px;font-size:1rem;color:var(--ink-soft)}.c-photo+.juwon{padding-top:clamp(72px,11vw,130px)}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -344,23 +380,33 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clinicallyintelligent.com/#org","name":"Clinically Intelligent","url":"https://clinicallyintelligent.com/","logo":"https://clinicallyintelligent.com/favicon-192.png"},{"@type":"WebSite","name":"Clinically Intelligent","url":"https://clinicallyintelligent.com/","publisher":{"@id":"https://clinicallyintelligent.com/#org"}}]}</script>
 </head>
 <body>
-<header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
-<div class="sh-sheet" id="sh-sheet" hidden><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><a class="sh-logo" href="https://clinicallyintelligent.com/" aria-label="Clinically Intelligent home"><img src="/assets/ci-logo.png" width="83" height="120" alt="Clinically Intelligent"></a><nav class="sh-nav" aria-label="Main"><a href="https://clinicallyintelligent.com/publication/">Publication</a><a href="https://clinicallyintelligent.com/resources/">Resources</a><a href="https://clinicallyintelligent.com/overview/">Overview</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a><a href="https://clinicallyintelligent.com/build/">Build with CI</a></nav><a class="sh-quick" href="https://clinicallyintelligent.com/publication/">Publication</a><button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet">Menu <i aria-hidden="true"></i></button></header>
+<div class="sh-sheet" id="sh-sheet" hidden><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div><nav aria-label="Menu"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li></ul></nav><div class="sh-more"><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a><a href="https://read.clinicallyintelligent.com/">Subscribe to the publication</a><a href="https://clinicallyintelligent.com/founder/">About the founder</a><a href="https://clinicallyintelligent.com/problems">Problems</a><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></div></div>
+<main id="main" tabindex="-1">
 <section class="wrap c-hero">
   <h1 class="c-h1">Practical AI for healthcare.</h1>
   <p class="c-sub">Skills and judgement to use it well.</p>
   <div class="c-frame" id="reel" aria-roledescription="slideshow" aria-label="Four moments from the working day">
-    <figure class="c-slide tq on" aria-hidden="false"><span class="tn">i.</span><blockquote class="tl">The note you still haven’t finished at <em>4:42pm</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><span class="tn">ii.</span><blockquote class="tl">The referral that <em>followed you home</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><span class="tn">iii.</span><blockquote class="tl">The guideline update you meant to read <em>three weeks ago</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><span class="tn">iv.</span><blockquote class="tl">The research sitting in your saved folder <em>since the conference</em>.</blockquote></figure>
-    <div class="c-ctrl"><button type="button" id="reelPrev" aria-label="Previous photo"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="reelPlay" aria-label="Pause slideshow"><svg viewBox="0 0 16 16"><rect x="4" y="3" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="9.4" y="3" width="2.6" height="10" rx="1" fill="currentColor"/></svg></button><button type="button" id="reelNext" aria-label="Next photo"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <figure class="c-slide tq on" aria-hidden="false"><blockquote class="tl">The note you still haven’t finished at <em>4:42pm</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><blockquote class="tl">The referral that <em>followed you home</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><blockquote class="tl">The guideline update you meant to read <em>three weeks ago</em>.</blockquote></figure><figure class="c-slide tq" aria-hidden="true"><blockquote class="tl">The research sitting in your saved folder <em>since the conference</em>.</blockquote></figure>
+    <div class="c-ctrl"><button type="button" id="reelPrev" aria-label="Previous moment"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="reelPlay" aria-label="Pause slideshow"><svg viewBox="0 0 16 16"><rect x="4" y="3" width="2.6" height="10" rx="1" fill="currentColor"/><rect x="9.4" y="3" width="2.6" height="10" rx="1" fill="currentColor"/></svg></button><button type="button" id="reelNext" aria-label="Next moment"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
-  <div class="c-act"><a class="pill" id="heroLatest" href="#publication">Read the latest issue</a><a class="c-link" href="#routes">Find your place</a></div>
+  <div class="c-act"><a class="pill" id="heroLatest" href="#publication">Read the latest issue</a><a class="c-link" href="#routes">How we help</a><a class="c-link c-mail" href="#subscribe">Get it by email</a></div>
 </section>
 
 <section class="wrap c-idea">
   <h2 class="c-h2">The shift doesn’t run short of knowledge. It runs short of <em>minutes</em>.</h2>
   <p class="c-p">AI does not fix the NHS. It can speed up the parts of the job that should not take as long as they do.</p>
-  <a class="c-link" href="https://clinicallyintelligent.com/overview/">How we think</a>
+</section>
+
+<section class="wrap c-idea c-why">
+  <h2 class="c-h2">Why CI?</h2>
+  <p class="c-p">People in healthcare do great work. But too much of their time goes on things that are slow, repetitive or harder than they need to be.</p>
+  <p class="c-p">We can’t fix everything. But we can fix some of it.</p>
+  <p class="c-p">AI is a tool most of us can already open on our phones. What’s missing is knowing how to use it well. Once we do, we can start fixing the things that get in the way, and make healthcare better for staff and patients.</p>
+  <p class="c-p">That’s why I started CI. We teach, design and build things that help.</p>
+  <p class="c-p c-by">Juwon, NHS occupational therapist and founder of CI</p>
+  <a class="c-link" href="https://clinicallyintelligent.com/why-ci/">Read why we’re doing this</a>
 </section>
 
 <section class="wrap hsec" id="publication">
@@ -369,15 +415,15 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
     <p class="kick">Learn today. Use it tomorrow.</p>
     <p class="c-p">One tool. One real clinical use. One way to apply it this week.</p>
     <div class="shelfwrap">
-      <div class="shelf" id="shelf" role="group" aria-label="Every issue of Clinically Intelligent"></div>
+      <div class="shelf" id="shelf" role="group" aria-label="Every issue of Clinically Intelligent. Use the left and right arrow keys to move between books."></div>
       <div class="board" aria-hidden="true"></div>
-      <p class="hint">Tap a spine to take an issue down. <a href="https://clinicallyintelligent.com/publication/">See every issue</a></p>
+      <p class="hint"><span class="h-touch">Swipe along the shelf, then tap a book.</span><span class="h-mouse">Scroll along the shelf, then choose a book.</span> <a href="https://clinicallyintelligent.com/publication/">See every issue</a></p>
     </div>
     <div class="out" id="out" aria-live="polite"></div>
     <form class="sub-strip" id="subForm" novalidate>
-      <label for="subEmail" id="subscribe">Free, every week. No paywall and no catch.</label>
-      <div class="sub-row"><input id="subEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@youremail.com" required><button class="btn amber" type="submit">Subscribe</button></div>
-      <p class="sub-msg" id="subMsg" role="status"></p>
+      <label for="subEmail" id="subscribe">Free. If it’s not useful, we don’t send it.</label>
+      <div class="sub-field"><p class="sub-msg" id="subMsg" role="status"></p>
+      <div class="sub-row"><input id="subEmail" aria-describedby="subMsg" type="email" inputmode="email" autocomplete="email" placeholder="you@youremail.com" required><button class="btn amber" type="submit">Subscribe</button></div></div>
     </form>
     <p class="note" id="src" hidden></p>
   </div>
@@ -385,13 +431,13 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 
 <section class="wrap c-routes" id="routes">
   <h2 class="c-h2">Find your place.</h2>
-  <a class="c-route" href="https://clinicallyintelligent.com/overview/">
-    <div class="cimg trace"><img src="/assets/home/trace.jpg" alt="" width="880" height="165"></div>
-    <div><h3>Discover CI.</h3><p>The organisation, our thinking and selected work.</p><span class="c-link">Explore the overview</span></div>
+  <a class="c-route" href="https://clinicallyintelligent.com/work-with-ci/">
+    <div class="cimg"><img src="/work-with-ci/work-with-ci-juwon-teaching.jpg" alt="Juwon smiling in front of a slide that reads Working Smarter With AI in Clinical Practice." width="1200" height="800"></div>
+    <div><h3>Work with CI.</h3><p>AI training for you or your team, built around the work you already do. You can bring us a problem or a project too.</p><span class="c-link">See training and projects</span></div>
   </a>
-  <a class="c-route flip" href="https://clinicallyintelligent.com/work-with-ci/">
-    <div class="cimg"><img src="/assets/home/work.jpg" alt="Before the solution, understand the problem. A frame from Start with the work, a CI film." width="1280" height="720"></div>
-    <div><h3>Work with CI.</h3><p>Bring us a goal, problem or project. We’ll start by understanding the work.</p><span class="c-link">Explore working together</span></div>
+  <a class="c-route flip" href="https://clinicallyintelligent.com/overview/">
+    <div class="cimg trace"><img src="/assets/home/trace.jpg" alt="" width="880" height="165"></div>
+    <div><h3>Overview.</h3><p>The organisation, our thinking and selected work.</p><span class="c-link">Explore the overview</span></div>
   </a>
   <a class="c-route" href="https://clinicallyintelligent.com/build/">
     <div class="cimg"><img src="/assets/home/build.jpg" alt="Build it. A frame from Build with CI, a CI film." width="720" height="900"></div>
@@ -407,15 +453,20 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   </div>
 </section>
 
+<figure class="wrap c-photo">
+  <img src="/assets/home/homepage-teaching-activity.jpg" width="1600" height="900" loading="lazy" alt="A classroom of occupational therapy staff seen from behind, several working on their phones. Juwon stands at the front beside a slide that reads Now you try, 7 minutes.">
+  <figcaption>An occupational therapy team trying it for themselves, December 2026.</figcaption>
+</figure>
+
 <section class="juwon">
     <div class="wrap">
       <h2 class="jh">I am <em>Juwon</em>.</h2>
       <p class="jsub">NHS occupational therapist, exploring AI in clinical practice. East London.</p>
       <div class="jtxt">
-        <p>I started Clinically Intelligent during time away from the ward. I was using AI tools in my own work and they were making a difference. Not in a theoretical way. In an <em>I finished my notes before the end of shift</em> way. In an <em>I found a guideline update my Trust had not circulated</em> way. In an <em>I had more mental space left at the end of a Tuesday</em> way.</p>
-        <p>Every tool I cover I have tried myself first. Every scenario comes from real clinical work. If it did not earn its place, it does not make the newsletter.</p>
+        <p>I started Clinically Intelligent during time away from the ward. I was using AI tools in my own work and they were making a difference. Not in a theoretical way. In an <em>I finished my notes before the end of shift</em> way. In an <em>I found a guideline update I’d missed</em> way. In an <em>I had more mental space left at the end of a Tuesday</em> way.</p>
+        <p>Every tool I cover I have tried myself first. Every scenario is based on the work I do, but none of them is a real patient. If it did not earn its place, it does not make the newsletter.</p>
       </div>
-      <p class="jlink"><a href="https://clinicallyintelligent.com/founder/">Read Juwon’s story</a></p>
+      <p class="jlink"><a href="https://clinicallyintelligent.com/founder/">Read Juwon’s story</a><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></p>
       <p class="sign">The human part is the point.</p>
     </div>
   </section>
@@ -425,7 +476,7 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   <video id="filmVideo" controls playsinline preload="none" poster="/assets/problems-film-poster.jpg" width="1080" height="1350"><source src="/assets/problems-film.mp4" type="video/mp4"></video>
 </dialog>
 </main>
-<footer class="site-foot"><div class="sf-in"><div class="sf-grid"><div><img src="/assets/ci-logo.png" width="83" height="120" alt=""><p class="sf-tag">Education. Design. Change.</p><p style="margin:0">A clinician-led initiative exploring better ways to learn and work in healthcare.</p><p style="margin:14px 0 0"><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></p></div><nav aria-label="Site"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li><li><a href="https://clinicallyintelligent.com/founder/">About the founder</a></li></ul></nav><nav aria-label="Resources"><ul><li><a href="https://read.clinicallyintelligent.com/">Subscribe free</a></li><li><a href="https://clinicallyintelligent.com/answers/">CI Answers</a></li><li><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a></li><li><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a></li><li><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Would you send it?</a></li><li><a href="https://clinicallyintelligent.com/problems">Problems</a></li></ul></nav></div><div class="sf-legal"><p>Clinically Intelligent is written in a personal capacity and is not affiliated with Barts Health NHS Trust. Nothing here implies NHS endorsement.</p><p>Consumer AI tools discussed have not been assessed against DCB0129 or DCB0160. Nothing here is clinical advice. Never enter patient identifiable information into a consumer AI tool. If you are ever unsure ask your IG lead before you upload anything.</p></div></div></footer>
+<footer class="site-foot"><div class="sf-in"><div class="sf-grid"><div><img src="/assets/ci-logo.png" width="83" height="120" alt=""><p class="sf-tag">Education. Design. Change.</p><p style="margin:0">A clinician-led initiative exploring better ways to learn and work in healthcare.</p><p style="margin:14px 0 0"><a href="mailto:hello@clinicallyintelligent.com">hello@clinicallyintelligent.com</a></p></div><nav aria-label="Site"><ul><li><a href="https://clinicallyintelligent.com/publication/">Publication</a></li><li><a href="https://clinicallyintelligent.com/resources/">Resources</a></li><li><a href="https://clinicallyintelligent.com/overview/">Overview</a></li><li><a href="https://clinicallyintelligent.com/work-with-ci/">Work with CI</a></li><li><a href="https://clinicallyintelligent.com/build/">Build with CI</a></li><li><a href="https://clinicallyintelligent.com/why-ci/">Why CI</a></li><li><a href="https://clinicallyintelligent.com/founder/">About the founder</a></li></ul></nav><nav aria-label="Resources"><ul><li><a href="https://read.clinicallyintelligent.com/">Subscribe free</a></li><li><a href="https://clinicallyintelligent.com/answers/">CI Answers</a></li><li><a href="https://clinicallyintelligent.com/field-guides/safety-check/">The AI Safety Check</a></li><li><a href="https://clinicallyintelligent.com/field-guides/ai-prompting-guide/">The AI Prompting Guide</a></li><li><a href="https://clinicallyintelligent.com/work/would-you-send-it/">Would you send it?</a></li><li><a href="https://clinicallyintelligent.com/problems">Problems</a></li></ul></nav></div><div class="sf-mode"><div class="sh-mode" role="group" aria-label="Appearance"><button type="button" data-mode="" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.8"/></svg>Auto</button><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.500 8.500z"/></svg>Dark</button></div></div><div class="sf-legal"><p>Clinically Intelligent is written in a personal capacity and is not affiliated with Barts Health NHS Trust. Nothing here implies NHS endorsement.</p><p>Consumer AI tools discussed have not been assessed against DCB0129 or DCB0160. Nothing here is clinical advice. Never enter patient identifiable information into a consumer AI tool. If you are ever unsure ask your IG lead before you upload anything.</p></div></div></footer>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('#reel .c-slide')); if(!slides.length) return;
@@ -504,25 +555,32 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
     var gap=document.createElement('span'); gap.className='bookend'; gap.setAttribute('aria-hidden','true'); shelf.appendChild(gap);
     GUIDES.forEach(function(g){ shelf.appendChild(spine(g)); });
     shelf.addEventListener('keydown',function(e){
-      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
-      var bs=[].slice.call(shelf.querySelectorAll('.spine:not(.gone)')), k=bs.indexOf(document.activeElement);
-      if(k<0) return; e.preventDefault(); var nx=bs[k+(e.key==='ArrowRight'?1:-1)]; if(nx) nx.focus();
+      var bs=books(), k=bs.indexOf(document.activeElement), n={ArrowRight:k+1,ArrowLeft:k-1,Home:0,End:bs.length-1}[e.key];
+      if(k<0||n===undefined) return; e.preventDefault(); if(bs[n]){ stop(bs[n]); bs[n].focus(); }
     });
+  }
+  // the shelf is one stop for the Tab key; arrow keys move along it
+  function books(){ return [].slice.call(shelf.querySelectorAll('.spine:not(.gone)')); }
+  function stop(b){ [].forEach.call(shelf.querySelectorAll('.spine'),function(x){ x.tabIndex=x===b?0:-1; }); }
+  function near(id){ var all=[].slice.call(shelf.querySelectorAll('.spine')), k=all.findIndex(function(b){ return b.dataset.id===id; }); return all[k-1]||all[k+1]; }
+  function toShelf(){
+    document.querySelector('.shelfwrap').scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'});
+    var b=near(current.id); if(b) b.focus({preventScroll:true});
   }
 
   function show(item, animate){
     current=item;
-    [].forEach.call(shelf.querySelectorAll('.spine'),function(b){ b.classList.toggle('gone', b.dataset.id===item.id); });
+    [].forEach.call(shelf.querySelectorAll('.spine'),function(b){ b.classList.toggle('gone', b.dataset.id===item.id); }); stop(near(item.id));
     var guide=item.kind==='guide';
     var cover = item.cover ? '<img src="'+esc(item.cover)+'" alt="Cover of '+(guide?item.label:'issue '+item.number)+'"'+(guide?' class="portrait"':'')+'>' :
-      '<div class="cover-fallback'+(guide?' portrait':'')+'"><span>'+(guide?item.label:'Issue '+pad(item.number))+'</span><b></b></div>';
+      '<div class="cover-fallback'+(guide?' portrait':' numbered')+'"><span>'+(guide?item.label:'Issue')+'</span>'+(guide?'':'<strong>'+pad(item.number)+'</strong>')+'<b></b></div>';
     var meta = guide ? item.label+'. Free to download' : 'Issue '+pad(item.number)+(item.date?'. '+fmtDate(item.date):'')+(item.number===latest.number?'. Latest':'');
     out.innerHTML='<figure>'+cover+'</figure><div class="txt"><p class="meta">'+meta+'</p><h3></h3>'+(item.subtitle?'<p class="dek"></p>':'')+
-      '<p><a class="btn" href="'+(esc(item.url)||PUB)+'">'+(guide?'Open the guide':(specific(item.url)?'Read this issue':'Read on the publication'))+'</a>'+(item.id!==latest.id?'<button class="back" type="button">Back to the latest</button>':'')+'</p></div>';
+      '<p><a class="btn" href="'+(esc(item.url)||PUB)+'">'+(guide?'Open the guide':(specific(item.url)?'Read this issue':'Read on the publication'))+'</a>'+(animate?'<button class="back" type="button">Back to the shelf</button>':'')+'</p></div>';
     out.querySelector('h3').textContent=item.title;
-    var fb=out.querySelector('.cover-fallback b'); if(fb) fb.textContent=item.title;
+    var fb=out.querySelector('.cover-fallback b'); if(fb) fb.textContent=guide?item.title:(item.topic||'');
     var dk=out.querySelector('.dek'); if(dk) dk.textContent=item.subtitle;
-    var bk=out.querySelector('.back'); if(bk) bk.addEventListener('click',function(){ pick(latest); });
+    var bk=out.querySelector('.back'); if(bk) bk.addEventListener('click',toShelf);
     if(animate && !reduce){ out.classList.remove('enter'); void out.offsetWidth; out.classList.add('enter'); }
   }
 
@@ -550,7 +608,7 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 
   function pick(item){
     if(current && current.id===item.id) return;
-    show(item, true);
+    show(item, true); var go=out.querySelector('.btn'); if(go) go.focus({preventScroll:true});
     if(window.innerWidth<860) out.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'});
   }
 
@@ -582,16 +640,18 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   var fix={'gamil.com':'gmail.com','gmal.com':'gmail.com','nhs.nett':'nhs.net','nhs.ne':'nhs.net','nsh.net':'nhs.net','hotmial.com':'hotmail.com','outlok.com':'outlook.com'}, suggested='';
   // states: idle -> (typo offered) -> submitting -> done | error -> submitting ...
   f.dataset.state='idle';
+  function flag(on){ msg.classList.toggle('err',on); if(on) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid'); }
+  inp.addEventListener('input',function(){ if(msg.classList.contains('err')){ flag(false); msg.textContent=''; } });
   f.addEventListener('submit',function(e){
     e.preventDefault(); var v=inp.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.textContent='Please enter a valid email address.'; inp.focus(); return; }
-    var dm=v.toLowerCase().split('@')[1]; if(fix[dm] && suggested!==v){ suggested=v.split('@')[0]+'@'+fix[dm]; inp.value=suggested; msg.textContent='Did you mean '+suggested+'? Press Subscribe again to use it.'; inp.focus(); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.textContent='That doesn’t look like a full email address. Please check it.'; flag(true); inp.focus(); return; }
+    var dm=v.toLowerCase().split('@')[1]; if(fix[dm] && suggested!==v){ suggested=v.split('@')[0]+'@'+fix[dm]; inp.value=suggested; msg.textContent='Did you mean '+suggested+'? Press Subscribe again to use it.'; flag(true); inp.focus(); return; }
     if(f.dataset.state==='submitting') return;
-    f.dataset.state='submitting'; btn.disabled=true; btn.textContent='Subscribing'; msg.textContent='';
+    f.dataset.state='submitting'; btn.disabled=true; btn.textContent='Subscribing'; flag(false); msg.textContent='';
     fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,utm_source:'homepage',utm_medium:'shelf_strip',utm_campaign:'newsletter_signup'})})
       .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {ok: r.ok && d.ok!==false && !d.error, err: d.error}; }); })
       .then(function(x){ if(x.ok){ CI_SUB.mark(); f.dataset.state='done'; f.classList.add('done'); msg.textContent='You’re in. Check your inbox for a confirmation email.'; } else throw (x.err||0); })
-      .catch(function(e){ f.dataset.state='error'; msg.textContent=(typeof e==='string'&&e)?e:'Could not subscribe just now. Please try again in a moment.'; btn.disabled=false; btn.textContent='Subscribe'; });
+      .catch(function(e){ f.dataset.state='error'; msg.classList.add('err'); msg.textContent=(typeof e==='string'&&e)?e:'Could not subscribe just now. Please try again in a moment.'; btn.disabled=false; btn.textContent='Subscribe'; });
   });
 })();
 </script>
@@ -612,11 +672,11 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   var h=document.querySelector('.site-head'), b=h&&h.querySelector('.sh-menu'), s=document.getElementById('sh-sheet');
   if(!h) return;
   function onS(){ h.classList.toggle('scrolled', window.scrollY>4); } onS(); window.addEventListener('scroll',onS,{passive:true});
-  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus(); } }
+  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus({preventScroll:true}); } }
   b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
   document.addEventListener('keydown',function(e){
     if(s.hidden) return;
-    if(e.key==='Escape'){ set(false); b.focus(); return; }
+    if(e.key==='Escape'){ set(false); b.focus({preventScroll:true}); return; }
     if(e.key==='Tab'){
       var f=[b].concat([].slice.call(s.querySelectorAll('a'))), i=f.indexOf(document.activeElement);
       if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
@@ -628,5 +688,17 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
 })();
 </script>
 <script src="/assets/email.js" defer></script>
+<script>
+(function(){
+  var r=document.documentElement, b=[].slice.call(document.querySelectorAll('.sh-mode button'));
+  function paint(){ var m=r.dataset.theme||''; b.forEach(function(x){ x.setAttribute('aria-pressed',x.dataset.mode===m); }); }
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    var m=x.dataset.mode; if(m) r.dataset.theme=m; else delete r.dataset.theme;
+    try{ if(m) localStorage.setItem('ci_theme',m); else localStorage.removeItem('ci_theme'); }catch(e){}
+    paint();
+  }); });
+  paint();
+})();
+</script>
 </body>
 </html>

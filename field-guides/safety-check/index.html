@@ -459,7 +459,7 @@ html:not(.js) .replies{display:none}
 .sh-sheet li a[aria-current="page"]{color:var(--moss-text)}
 .sh-sheet .sh-more{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
 .sh-sheet .sh-more a{font:500 1.05rem var(--sans);color:var(--ink)}
-body.sh-open{overflow:hidden}
+body.sh-open{overflow:clip}html:has(body.sh-open){overflow:hidden}
 footer.site-foot{opacity:1;margin:clamp(64px,10vw,120px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(env(safe-area-inset-bottom,0px) + 40px);border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;max-width:none}
 footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margin-top:0}
 .sf-in{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
@@ -766,7 +766,7 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
    <div class="tile"><h3>The one-page reminder</h3><p>The quick check, the nine checks and the incident steps on one side of A4. For your desk or your team’s noticeboard.</p><div class="tile-acts"><a class="btn btn-ink" href="AI_Safety_Check_one_page_reminder_A4.pdf" download="AI Safety Check reminder (Clinically Intelligent).pdf">Download the reminder (PDF)</a><button class="btn-text" type="button" id="print-card">Print it now</button></div></div>
    <div class="tile"><h3>The full guide</h3><p>All nine checks, the visuals and the incident steps, as a PDF you can save, print or share with your team.</p><div class="tile-acts"><a class="btn btn-quiet" href="The_Clinicians_AI_Safety_Check_Field_Guide_01.pdf" download="The Clinician’s AI Safety Check (Clinically Intelligent).pdf">Download the full guide (PDF)</a></div></div>
    <div class="tile poster-tile"><img src="poster-thumb.jpg" width="480" height="679" alt="The wall poster: Pause before you paste, with the three questions as a route and the outcome signs." loading="lazy"><div><h3>Posters for your wall</h3><p>Put the pause where AI gets used. The wall poster is for a staff room or team base. The reference poster has the full wording for a noticeboard.</p><div class="tile-acts"><a class="btn btn-ink" href="CI_AI_Safety_Check_Wall_Poster_A3.pdf" download="AI Safety Check wall poster A3 (Clinically Intelligent).pdf">Wall poster (A3)</a><a class="btn-text" href="CI_AI_Safety_Check_Wall_Poster_A4.pdf" download="AI Safety Check wall poster A4 (Clinically Intelligent).pdf">A4 version</a><a class="btn-text" href="CI_AI_Safety_Check_Reference_Poster_A3.pdf" download="AI Safety Check reference poster A3 (Clinically Intelligent).pdf">Reference poster (A3)</a></div></div></div>
-   <div class="tile"><h3>Clinically Intelligent</h3><p>Practical AI for healthcare professionals. One useful tool or idea each week. Free, every Wednesday.</p><div class="tile-acts"><a class="btn btn-quiet" href="https://clinicallyintelligent.com/subscribe/">Subscribe free</a></div></div>
+   <div class="tile"><h3>Clinically Intelligent</h3><p>Practical AI for healthcare professionals. One useful tool or idea at a time. Free. If it’s not useful, we don’t send it.</p><div class="tile-acts"><a class="btn btn-quiet" href="https://clinicallyintelligent.com/subscribe/">Subscribe free</a></div></div>
   </div>
  </div>
 </section>
@@ -885,11 +885,11 @@ footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margi
   var h=document.querySelector('.site-head'), b=h&&h.querySelector('.sh-menu'), s=document.getElementById('sh-sheet');
   if(!h) return;
   function onS(){ h.classList.toggle('scrolled', window.scrollY>4); } onS(); window.addEventListener('scroll',onS,{passive:true});
-  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus(); } }
+  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus({preventScroll:true}); } }
   b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
   document.addEventListener('keydown',function(e){
     if(s.hidden) return;
-    if(e.key==='Escape'){ set(false); b.focus(); return; }
+    if(e.key==='Escape'){ set(false); b.focus({preventScroll:true}); return; }
     if(e.key==='Tab'){
       var f=[b].concat([].slice.call(s.querySelectorAll('a'))), i=f.indexOf(document.activeElement);
       if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
