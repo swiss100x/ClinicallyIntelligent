@@ -69,7 +69,7 @@ h2{font:300 clamp(2.15rem,6.4vw,4.3rem)/1.04 var(--serif);letter-spacing:-.028em
 .sh-sheet li a[aria-current="page"]{color:var(--moss-text)}
 .sh-sheet .sh-more{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
 .sh-sheet .sh-more a{font:500 1.05rem var(--sans);color:var(--ink)}
-body.sh-open{overflow:hidden}
+body.sh-open{overflow:clip}html:has(body.sh-open){overflow:hidden}
 footer.site-foot{opacity:1;margin:clamp(64px,10vw,120px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(env(safe-area-inset-bottom,0px) + 40px);border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;max-width:none}
 footer.site-foot.dark{border-top-color:rgba(244,239,228,.18);color:#f4efe4;margin-top:0}
 .sf-in{max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
@@ -109,7 +109,7 @@ footer.site-foot{margin-top:0}
 <div class="wrap open"><h1>Why CI?</h1>
 <p>People in healthcare do brilliant work. But too much of their time goes on things that are slow, repetitive or harder than they need to be.</p>
 <div class="story"><p>We can’t fix everything. But we can fix some of it.</p>
-<p>AI is the most accessible tool we’ve been given. If we use it well, we can start fixing the things that get in the way, and make healthcare better for staff and patients.</p>
+<p>AI is a tool most of us can already open on our phones. What’s missing is knowing how to use it well. Once we do, we can start fixing the things that get in the way, and make healthcare better for staff and patients.</p>
 <p>That’s why I started CI. We teach, design and build things that help.</p>
 <p>One of my colleagues used to write up her long assessments. I showed her how I talk mine through instead. She says it saves her so much time, and she feels her notes are better too. I want to do that for a lot more people.</p>
 <p class="by">Juwon, NHS occupational therapist and founder of CI</p></div></div>
@@ -153,11 +153,11 @@ footer.site-foot{margin-top:0}
   var h=document.querySelector('.site-head'), b=h&&h.querySelector('.sh-menu'), s=document.getElementById('sh-sheet');
   if(!h) return;
   function onS(){ h.classList.toggle('scrolled', window.scrollY>4); } onS(); window.addEventListener('scroll',onS,{passive:true});
-  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus(); } }
+  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus({preventScroll:true}); } }
   b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
   document.addEventListener('keydown',function(e){
     if(s.hidden) return;
-    if(e.key==='Escape'){ set(false); b.focus(); return; }
+    if(e.key==='Escape'){ set(false); b.focus({preventScroll:true}); return; }
     if(e.key==='Tab'){
       var f=[b].concat([].slice.call(s.querySelectorAll('a'))), i=f.indexOf(document.activeElement);
       if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }

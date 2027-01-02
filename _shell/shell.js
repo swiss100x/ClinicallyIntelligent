@@ -3,11 +3,11 @@
   var h=document.querySelector('.site-head'), b=h&&h.querySelector('.sh-menu'), s=document.getElementById('sh-sheet');
   if(!h) return;
   function onS(){ h.classList.toggle('scrolled', window.scrollY>4); } onS(); window.addEventListener('scroll',onS,{passive:true});
-  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus(); } }
+  function set(open){ b.setAttribute('aria-expanded',open); s.hidden=!open; document.body.classList.toggle('sh-open',open); b.firstChild.nodeValue=open?'Close ':'Menu '; if(open){ var f=s.querySelector('a'); if(f) f.focus({preventScroll:true}); } }
   b.addEventListener('click',function(){ set(b.getAttribute('aria-expanded')!=='true'); });
   document.addEventListener('keydown',function(e){
     if(s.hidden) return;
-    if(e.key==='Escape'){ set(false); b.focus(); return; }
+    if(e.key==='Escape'){ set(false); b.focus({preventScroll:true}); return; }
     if(e.key==='Tab'){
       var f=[b].concat([].slice.call(s.querySelectorAll('a'))), i=f.indexOf(document.activeElement);
       if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
