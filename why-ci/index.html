@@ -27,6 +27,16 @@ h1{font:400 clamp(3.2rem,12vw,8.4rem)/.92 var(--serif);letter-spacing:-.04em;mar
 .open p{font:400 clamp(1.25rem,3vw,1.75rem)/1.35 var(--serif);max-width:24em;margin:clamp(24px,4vw,40px) 0 0;font-variation-settings:"opsz" 36,"SOFT" 100}
 .story{max-width:36em;margin-top:clamp(28px,5vw,52px)}.open .story p{font:400 clamp(1.08rem,2.2vw,1.25rem)/1.6 var(--sans);max-width:none;margin:0 0 1em;color:var(--soft)}
 .open .story .by{color:var(--ink);font-weight:600}
+/* what the numbers say: each bar is drawn to scale out of 100 */
+.nums{padding-bottom:clamp(64px,11vw,130px)}.nums h2{color:var(--moss)}
+.nums ul{list-style:none;margin:clamp(28px,5vw,56px) 0 0;padding:0;display:grid;gap:clamp(34px,5vw,52px)}
+.nums li{display:grid;gap:6px 36px}
+.nums b{font:300 clamp(4.6rem,15vw,8.5rem)/.9 var(--serif);letter-spacing:-.045em;font-variation-settings:"opsz" 144,"SOFT" 100}
+.nums li p{margin:0;font-size:clamp(1.15rem,2.5vw,1.45rem);line-height:1.4;max-width:22em}
+.nums i{display:block;height:6px;margin-top:12px;background:var(--line)}.nums u{display:block;height:100%;background:var(--moss)}.nums li:last-child u{background:var(--amber)}
+.nums .sum{font:400 clamp(1.3rem,3.2vw,1.9rem)/1.35 var(--serif);max-width:25em;margin:clamp(40px,6vw,68px) 0 0;font-variation-settings:"opsz" 40,"SOFT" 100}
+.nums .src{margin:20px 0 0;font-size:1rem;max-width:42em;color:var(--soft)}
+@media(min-width:760px){.nums li{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:end}.nums li p{padding-bottom:.5em}.nums i{grid-column:1/-1}}
 .lead{padding-bottom:clamp(40px,6vw,72px)}.lead h2{color:var(--moss)}
 .p{padding-block:clamp(56px,10vw,120px);border-top:1px solid var(--line)}
 .p>.wrap{display:grid;gap:18px 40px}
@@ -113,6 +123,15 @@ footer.site-foot{margin-top:0}
 <p>That’s why I started CI. We teach, design and build things that help.</p>
 <p>One of my colleagues used to write up her long assessments. I showed her how I talk mine through instead. She says it saves her so much time, and she feels her notes are better too. I want to do that for a lot more people.</p>
 <p class="by">Juwon, NHS occupational therapist and founder of CI</p></div></div>
+<section class="nums" aria-labelledby="numsH"><div class="wrap"><h2 id="numsH">What the numbers say.</h2>
+<ul>
+<li><b>58%</b><p>of NHS workers have used generative AI for work.</p><i aria-hidden="true"><u style="width:58%"></u></i></li>
+<li><b>69%</b><p>of NHS employees say their employer has given them no formal training in it.</p><i aria-hidden="true"><u style="width:69%"></u></i></li>
+<li><b>48%</b><p>of NHS workers who’ve used it for work say it hasn’t saved them any time.</p><i aria-hidden="true"><u style="width:48%"></u></i></li>
+</ul>
+<p class="sum">So people are already using AI. Most haven’t been trained by their employer, and for nearly half it isn’t saving any time. That’s the gap we work on.</p>
+<p class="src">Source: <a href="https://www.deloitte.com/uk/en/about/press-room/more-than-half-of-nhs-workers-have-used-genai-at-work-deloitte-research-finds.html">Deloitte UK GenAI Workforce Survey, 2026</a>. Ipsos asked 2,009 NHS workers in May and June 2026. The 69% is from the 1,965 who are NHS employees, and the 48% is from the 1,243 who’ve used it for work.</p></div></section>
+
 <section class="lead"><div class="wrap"><h2>What we believe.</h2><p class="why">Five things we come back to, whatever we’re making.</p></div></section>
 
 <section class="p"><div class="wrap"><div class="n">1</div><div>
